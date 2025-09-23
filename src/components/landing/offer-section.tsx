@@ -12,8 +12,8 @@ const testimonials = [
   {
     quote: "Nunca tinha usado disco, segui o passo a passo e a janta ficou pronta em 12 minutos!",
     author: "Rita S.",
-    avatar: "https://i.postimg.cc/KYHKNqLS/Captura-de-tela-2025-09-23-190055.png",
-    avatarHint: "woman avatar"
+    avatar: "https://i.postimg.cc/pLgbJKTc/whatsapp-image-2023-12-26-at-13-11-13.avif",
+    avatarHint: "person avatar"
   },
   {
     quote: "Receitas simples e muito saborosas. Meu marido viciou na de frango com quiabo!",
@@ -24,8 +24,8 @@ const testimonials = [
   {
     quote: "As dicas de fogo fizeram toda a diferença. Virou tradição aqui em casa no fim de semana.",
     author: "Marcelo A.",
-    avatar: "https://i.postimg.cc/pLgbJKTc/whatsapp-image-2023-12-26-at-13-11-13.avif",
-    avatarHint: "person avatar"
+    avatar: "https://i.postimg.cc/KYHKNqLS/Captura-de-tela-2025-09-23-190055.png",
+    avatarHint: "woman avatar"
   }
 ];
 
