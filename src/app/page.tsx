@@ -5,7 +5,6 @@ import { OfferSection } from '@/components/landing/offer-section';
 import { GuaranteeSection } from '@/components/landing/guarantee-section';
 import { FaqSection } from '@/components/landing/faq-section';
 import { SiteFooter } from '@/components/landing/footer';
-import { StickyCta } from '@/components/landing/sticky-cta';
 import { PlaceHolderImages, type ImagePlaceholder } from '@/lib/placeholder-images';
 import { TimerBar } from '@/components/landing/timer-bar';
 
@@ -44,7 +43,6 @@ export default function Home() {
         <FaqSection checkoutUrl={CHECKOUT_URL} whatsappUrl={WHATSAPP_URL} />
       </main>
       <SiteFooter whatsappUrl={WHATSAPP_URL} />
-      <StickyCta price={PRECO} checkoutUrl={CHECKOUT_URL} />
     </div>
   );
 }
