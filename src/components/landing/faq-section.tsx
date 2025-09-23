@@ -32,6 +32,8 @@ const faqs = [
 ];
 
 export function FaqSection({ checkoutUrl, whatsappUrl }: FaqSectionProps) {
+  const isScrollLink = checkoutUrl.startsWith('#');
+  
   return (
     <section className="py-12 md:py-24 bg-background">
       <div className="container mx-auto px-4 max-w-3xl">
@@ -47,7 +49,7 @@ export function FaqSection({ checkoutUrl, whatsappUrl }: FaqSectionProps) {
           ))}
         </Accordion>
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <Button asChild size="lg" className="h-14 text-lg font-bold" data-fbq-event="purchase">
+          <Button asChild size="lg" className="h-14 text-lg font-bold" data-fbq-event={!isScrollLink ? "purchase" : undefined}>
             <a href={checkoutUrl}>Quero as 100 receitas</a>
           </Button>
           <Button asChild size="lg" variant="secondary" className="h-14 text-lg font-bold">

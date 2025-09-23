@@ -42,7 +42,7 @@ export default function Home() {
           <OfferSection price={PRECO} checkoutUrl={CHECKOUT_URL} />
         </div>
         <GuaranteeSection checkoutUrl="#offer-section" />
-        <FaqSection checkoutUrl={CHECKOUT_URL} whatsappUrl={WHATSAPP_URL} />
+        <FaqSection checkoutUrl="#offer-section" whatsappUrl={WHATSAPP_URL} />
       </main>
       <SiteFooter whatsappUrl={WHATSAPP_URL} />
     </div>
