@@ -26,7 +26,7 @@ export function TimerBar({ duration }: TimerBarProps) {
   const seconds = remainingTime % 60;
 
   return (
-    <div className="sticky top-0 z-50 w-full bg-destructive/90 text-destructive-foreground p-2 text-center backdrop-blur-sm">
+    <div className="w-full bg-destructive/90 text-destructive-foreground p-2 text-center">
         <div className="container mx-auto flex items-center gap-4">
             <div className="flex-grow text-sm font-bold">
                 OFERTA EXPIRA EM: {String(minutes).padStart(2, '0')}:{String(seconds).padStart(2, '0')}
