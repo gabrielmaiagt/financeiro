@@ -7,6 +7,7 @@ import { FaqSection } from '@/components/landing/faq-section';
 import { SiteFooter } from '@/components/landing/footer';
 import { StickyCta } from '@/components/landing/sticky-cta';
 import { PlaceHolderImages, type ImagePlaceholder } from '@/lib/placeholder-images';
+import { TimerBar } from '@/components/landing/timer-bar';
 
 // --- VARIÁVEIS ---
 const CHECKOUT_URL = "https://SEU_CHECKOUT";
@@ -25,6 +26,7 @@ export default function Home() {
 
   return (
     <div className="flex flex-col min-h-screen bg-background">
+      <TimerBar duration={15 * 60} />
       <main className="flex-1">
         <HeroSection 
           price={PRECO} 
