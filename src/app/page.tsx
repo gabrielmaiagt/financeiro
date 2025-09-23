@@ -10,7 +10,7 @@ import { TimerBar } from '@/components/landing/timer-bar';
 
 // --- VARIÁVEIS ---
 const CHECKOUT_URL = "https://SEU_CHECKOUT";
-const WHATSAPP_URL = "https://wa.me/5571999999999?text=Tenho%20d%C3%BAvidas%20sobre%20as%20100%20Receitas";
+const WHATSAPP_URL = "https://wa.me/5571991511702?text=Tenho%20d%C3%BAvidas%20sobre%20as%20100%20Receitas";
 const PRECO = "R$ 10,00";
 // -----------------
 
