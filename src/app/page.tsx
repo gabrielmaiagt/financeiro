@@ -1,3 +1,48 @@
+import { HeroSection } from '@/components/landing/hero-section';
+import { HowItWorksSection } from '@/components/landing/how-it-works-section';
+import { FeaturesSection } from '@/components/landing/features-section';
+import { OfferSection } from '@/components/landing/offer-section';
+import { GuaranteeSection } from '@/components/landing/guarantee-section';
+import { FaqSection } from '@/components/landing/faq-section';
+import { SiteFooter } from '@/components/landing/footer';
+import { StickyCta } from '@/components/landing/sticky-cta';
+import { PlaceHolderImages, type ImagePlaceholder } from '@/lib/placeholder-images';
+
+// --- VARIÁVEIS ---
+const CHECKOUT_URL = "https://SEU_CHECKOUT";
+const WHATSAPP_URL = "https://wa.me/5571999999999?text=Tenho%20d%C3%BAvidas%20sobre%20as%20100%20Receitas";
+const PRECO = "R$ 10,00";
+// -----------------
+
 export default function Home() {
-  return <></>;
+  const heroImage = PlaceHolderImages.find(p => p.id === 'hero-disco');
+  const mockupImage = PlaceHolderImages.find(p => p.id === 'mockup-kit');
+  const avatars = [
+    PlaceHolderImages.find(p => p.id === 'avatar-1'),
+    PlaceHolderImages.find(p => p.id === 'avatar-2'),
+    PlaceHolderImages.find(p => p.id === 'avatar-3'),
+  ].filter((p): p is ImagePlaceholder => Boolean(p));
+
+  return (
+    <div className="flex flex-col min-h-screen bg-background">
+      <main className="flex-1">
+        <HeroSection 
+          price={PRECO} 
+          checkoutUrl={CHECKOUT_URL} 
+          heroImage={heroImage!} 
+          avatars={avatars}
+        />
+        <HowItWorksSection />
+        <FeaturesSection 
+          checkoutUrl={CHECKOUT_URL}
+          mockupImage={mockupImage!}
+        />
+        <OfferSection price={PRECO} checkoutUrl={CHECKOUT_URL} />
+        <GuaranteeSection checkoutUrl={CHECKOUT_URL} />
+        <FaqSection checkoutUrl={CHECKOUT_URL} whatsappUrl={WHATSAPP_URL} />
+      </main>
+      <SiteFooter whatsappUrl={WHATSAPP_URL} />
+      <StickyCta price={PRECO} checkoutUrl={CHECKOUT_URL} />
+    </div>
+  );
 }

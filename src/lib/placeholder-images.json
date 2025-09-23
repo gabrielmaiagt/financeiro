@@ -1,3 +1,34 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-disco",
+      "description": "Food being cooked on a plow disc over a fire.",
+      "imageUrl": "https://images.unsplash.com/photo-1612793463823-bb41ea2ad5b1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxwbG93JTIwZGlzYyUyMGNvb2tpbmd8ZW58MHx8fHwxNzU4NjYzMTQ1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "plow disc cooking"
+    },
+    {
+      "id": "mockup-kit",
+      "description": "Mockup of an ebook on a tablet and phone showing recipes.",
+      "imageUrl": "https://images.unsplash.com/photo-1670421182307-3a9a4189e386?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxlYm9vayUyMG1vY2t1cHxlbnwwfHx8fDE3NTg1OTMzODB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "ebook mockup"
+    },
+    {
+      "id": "avatar-1",
+      "description": "Generic avatar of a woman",
+      "imageUrl": "https://images.unsplash.com/photo-1580489944761-15a19d654956?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx3b21hbiUyMGF2YXRhcnxlbnwwfHx8fDE3NTg1ODQzOTV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "woman avatar"
+    },
+    {
+      "id": "avatar-2",
+      "description": "Generic avatar of a man",
+      "imageUrl": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxtYW4lMjBhdmF0YXJ8ZW58MHx8fHwxNzU4NTkyOTA0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "man avatar"
+    },
+    {
+      "id": "avatar-3",
+      "description": "Generic avatar of a person",
+      "imageUrl": "https://images.unsplash.com/photo-1750535135635-3783825e996c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxwZXJzb24lMjBhdmF0YXJ8ZW58MHx8fHwxNzU4NTgyNDgyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "person avatar"
+    }
+  ]
 }
