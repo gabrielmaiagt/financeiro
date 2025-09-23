@@ -26,12 +26,12 @@ export function TimerBar({ duration }: TimerBarProps) {
   const seconds = remainingTime % 60;
 
   return (
-    <div className="w-full bg-destructive/90 text-destructive-foreground p-2 text-center">
+    <div className="w-full bg-destructive/90 text-destructive-foreground p-3 text-center">
         <div className="container mx-auto flex items-center gap-4">
-            <div className="flex-grow text-sm font-bold">
+            <div className="flex-grow text-base font-bold">
                 OFERTA EXPIRA EM: {String(minutes).padStart(2, '0')}:{String(seconds).padStart(2, '0')}
             </div>
-            <Progress value={progress} variant="danger" className="w-1/4 h-2 bg-white/30" />
+            <Progress value={progress} variant="danger" className="w-1/3 h-3 bg-white/30" />
         </div>
     </div>
   );
