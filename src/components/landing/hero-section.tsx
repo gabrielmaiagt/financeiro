@@ -34,7 +34,7 @@ export function HeroSection({ price, checkoutUrl, heroImage, avatars }: HeroSect
           Aprenda a fazer comida da roça em menos de 15 minutos, mesmo que você não saiba cozinhar. Receitas testadas, passo a passo — sem técnicas complicadas, só o sabor da roça.
         </p>
 
-        <div className="relative w-full max-w-4xl mx-auto mb-8 aspect-video">
+        <div className="relative w-full max-w-4xl mx-auto mb-8 aspect-[4/3]">
             <Image
                 src={heroImage.imageUrl}
                 alt={heroImage.description}
