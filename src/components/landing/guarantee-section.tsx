@@ -22,8 +22,8 @@ export function GuaranteeSection({ checkoutUrl }: GuaranteeSectionProps) {
           <p className="text-lg text-muted-foreground mb-8">
             Se dentro de 7 dias você sentir que as receitas não te ajudaram a cozinhar mais rápido e gostoso no disco, devolvemos 100% do seu dinheiro. Sem perguntas.
           </p>
-          <Button asChild size="lg" variant="ghost" className="text-primary hover:bg-primary/10 hover:text-primary h-12 text-lg" data-fbq-event="purchase">
-            <a href={checkoutUrl}>Quero arriscar zero</a>
+          <Button asChild size="lg" variant="ghost" className="text-primary hover:bg-primary/10 hover:text-primary h-12 text-lg">
+            <a href="#offer-section">Quero arriscar zero</a>
           </Button>
         </div>
       </div>

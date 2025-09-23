@@ -38,7 +38,9 @@ export default function Home() {
           checkoutUrl={CHECKOUT_URL}
           mockupImage={mockupImage!}
         />
-        <OfferSection price={PRECO} checkoutUrl={CHECKOUT_URL} />
+        <div id="offer-section">
+          <OfferSection price={PRECO} checkoutUrl={CHECKOUT_URL} />
+        </div>
         <GuaranteeSection checkoutUrl={CHECKOUT_URL} />
         <FaqSection checkoutUrl={CHECKOUT_URL} whatsappUrl={WHATSAPP_URL} />
       </main>
