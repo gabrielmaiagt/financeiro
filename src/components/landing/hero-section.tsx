@@ -37,8 +37,8 @@ export function HeroSection({ price, checkoutUrl, heroImage, avatars }: HeroSect
           Acesso imediato • Garantia 7 dias
         </Badge>
         <h1 className="text-4xl md:text-6xl font-bold tracking-tighter mb-4 font-headline">
-          100 Receitas {' '}
-          <span className="text-primary">Para Disco de Arado</span>
+          100 Receitas Para {' '}
+          <span className="text-destructive">Disco de Arado</span>
         </h1>
         <p className="max-w-3xl mx-auto text-lg md:text-xl text-neutral-300 mb-8">
           Aprenda a fazer comida da roça em menos de 15 minutos, mesmo que você não saiba cozinhar. Receitas testadas, passo a passo — sem técnicas complicadas, só o sabor da roça.
