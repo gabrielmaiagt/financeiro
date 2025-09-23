@@ -21,28 +21,30 @@ export function HeroSection({ price, checkoutUrl, heroImage, avatars }: HeroSect
   ];
 
   return (
-    <section className="relative w-full pt-20 pb-12 md:pt-32 md:pb-24 overflow-hidden">
-      {/* <!-- VARIÁVEL: IMG_HERO --> */}
-      <Image
-        src={heroImage.imageUrl}
-        alt={heroImage.description}
-        data-ai-hint={heroImage.imageHint}
-        fill
-        priority
-        className="object-cover -z-20"
-      />
-      <div className="absolute inset-0 bg-black/60 -z-10" />
-      <div className="container mx-auto px-4 text-center text-white">
-        <Badge variant="secondary" className="mb-4 bg-white/10 text-white backdrop-blur-sm border-white/20">
+    <section className="w-full pt-20 pb-12 md:pt-32 md:pb-24 bg-background">
+      <div className="container mx-auto px-4 text-center">
+        <Badge variant="secondary" className="mb-4">
           Acesso imediato • Garantia 7 dias
         </Badge>
-        <h1 className="text-4xl md:text-6xl font-bold tracking-tighter mb-4 font-headline">
-          100 Receitas Para {' '}
+        <h1 className="text-4xl md:text-6xl font-bold tracking-tighter mb-4 font-headline text-foreground">
+          100 Receitas Para{' '}
           <span className="text-destructive">Disco de Arado</span>
         </h1>
-        <p className="max-w-3xl mx-auto text-lg md:text-xl text-neutral-300 mb-8">
+        <p className="max-w-3xl mx-auto text-lg md:text-xl text-muted-foreground mb-8">
           Aprenda a fazer comida da roça em menos de 15 minutos, mesmo que você não saiba cozinhar. Receitas testadas, passo a passo — sem técnicas complicadas, só o sabor da roça.
         </p>
+
+        <div className="relative w-full max-w-4xl mx-auto mb-8 aspect-video">
+            <Image
+                src={heroImage.imageUrl}
+                alt={heroImage.description}
+                data-ai-hint={heroImage.imageHint}
+                fill
+                priority
+                className="object-cover rounded-2xl shadow-2xl"
+            />
+        </div>
+
         <Button
           asChild
           size="lg"
@@ -62,15 +64,15 @@ export function HeroSection({ price, checkoutUrl, heroImage, avatars }: HeroSect
               </Avatar>
             ))}
           </div>
-          <p className="text-sm text-neutral-300 font-medium">
+          <p className="text-sm text-muted-foreground font-medium">
             1.000+ cozinheiros iniciantes aprovam
           </p>
         </div>
         <div className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
           {badges.map((badge, index) => (
-            <div key={index} className="flex flex-col items-center gap-2 text-center p-3 rounded-lg bg-white/5 backdrop-blur-sm border border-white/10">
+            <div key={index} className="flex flex-col items-center gap-2 text-center p-3 rounded-lg bg-card border">
               <div className="text-primary">{badge.icon}</div>
-              <p className="text-sm font-semibold">{badge.text}</p>
+              <p className="text-sm font-semibold text-card-foreground">{badge.text}</p>
             </div>
           ))}
         </div>
