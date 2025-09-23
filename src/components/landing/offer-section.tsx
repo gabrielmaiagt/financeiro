@@ -16,16 +16,16 @@ const testimonials = [
     avatarHint: "woman avatar"
   },
   {
-    quote: "As dicas de fogo fizeram toda a diferença. Virou tradição aqui em casa no fim de semana.",
-    author: "Marcelo A.",
-    avatar: "https://i.postimg.cc/pLgbJKTc/whatsapp-image-2023-12-26-at-13-11-13.avif",
-    avatarHint: "person avatar"
-  },
-  {
     quote: "Receitas simples e muito saborosas. Meu marido viciou na de frango com quiabo!",
     author: "Ana Paula",
     avatar: "https://i.postimg.cc/mkRTNCdW/Oncologista-Pamela-Almeida.jpg",
     avatarHint: "woman avatar"
+  },
+  {
+    quote: "As dicas de fogo fizeram toda a diferença. Virou tradição aqui em casa no fim de semana.",
+    author: "Marcelo A.",
+    avatar: "https://i.postimg.cc/pLgbJKTc/whatsapp-image-2023-12-26-at-13-11-13.avif",
+    avatarHint: "person avatar"
   }
 ];
 
