@@ -1,3 +1,4 @@
+import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Check, Quote } from "lucide-react";
@@ -10,15 +11,21 @@ type OfferSectionProps = {
 const testimonials = [
   {
     quote: "Nunca tinha usado disco, segui o passo a passo e a janta ficou pronta em 12 minutos!",
-    author: "Rita S."
+    author: "Rita S.",
+    avatar: "https://i.postimg.cc/KYHKNqLS/Captura-de-tela-2025-09-23-190055.png",
+    avatarHint: "woman avatar"
   },
   {
     quote: "As dicas de fogo fizeram toda a diferença. Virou tradição aqui em casa no fim de semana.",
-    author: "Marcelo A."
+    author: "Marcelo A.",
+    avatar: "https://i.postimg.cc/pLgbJKTc/whatsapp-image-2023-12-26-at-13-11-13.avif",
+    avatarHint: "person avatar"
   },
   {
     quote: "Receitas simples e muito saborosas. Meu marido viciou na de frango com quiabo!",
-    author: "Ana Paula"
+    author: "Ana Paula",
+    avatar: "https://i.postimg.cc/mkRTNCdW/Oncologista-Pamela-Almeida.jpg",
+    avatarHint: "woman avatar"
   }
 ];
 
@@ -62,7 +69,13 @@ export function OfferSection({ price, checkoutUrl }: OfferSectionProps) {
                 <CardContent className="pt-6">
                   <Quote className="size-5 text-primary mb-2" />
                   <p className="text-muted-foreground italic mb-4">"{testimonial.quote}"</p>
-                  <p className="font-bold text-right text-foreground/80">- {testimonial.author}</p>
+                  <div className="flex justify-end items-center gap-3">
+                    <Avatar className="size-10">
+                      <AvatarImage src={testimonial.avatar} alt={testimonial.author} data-ai-hint={testimonial.avatarHint} />
+                      <AvatarFallback>{testimonial.author.charAt(0)}</AvatarFallback>
+                    </Avatar>
+                    <p className="font-bold text-right text-foreground/80">- {testimonial.author}</p>
+                  </div>
                 </CardContent>
               </Card>
             ))}
