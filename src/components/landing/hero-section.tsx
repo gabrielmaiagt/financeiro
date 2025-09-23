@@ -21,7 +21,7 @@ export function HeroSection({ price, checkoutUrl, heroImage, avatars }: HeroSect
   ];
 
   return (
-    <section className="w-full pt-20 pb-12 md:pt-32 md:pb-24 bg-background">
+    <section className="w-full pt-8 pb-12 md:pt-12 md:pb-24 bg-background">
       <div className="container mx-auto px-4 text-center">
         <Badge variant="secondary" className="mb-4">
           Acesso imediato • Garantia 7 dias
