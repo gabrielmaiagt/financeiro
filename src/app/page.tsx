@@ -29,7 +29,7 @@ export default function Home() {
       <main className="flex-1">
         <HeroSection 
           price={PRECO} 
-          checkoutUrl={CHECKOUT_URL} 
+          checkoutUrl="#offer-section" 
           heroImage={heroImage!} 
           avatars={avatars}
         />
@@ -41,7 +41,7 @@ export default function Home() {
         <div id="offer-section">
           <OfferSection price={PRECO} checkoutUrl={CHECKOUT_URL} />
         </div>
-        <GuaranteeSection checkoutUrl={CHECKOUT_URL} />
+        <GuaranteeSection checkoutUrl="#offer-section" />
         <FaqSection checkoutUrl={CHECKOUT_URL} whatsappUrl={WHATSAPP_URL} />
       </main>
       <SiteFooter whatsappUrl={WHATSAPP_URL} />
