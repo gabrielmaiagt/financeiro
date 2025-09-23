@@ -11,7 +11,7 @@ export function GuaranteeSection({ checkoutUrl }: GuaranteeSectionProps) {
       <div className="container mx-auto px-4">
         <div className="max-w-3xl mx-auto text-center border-2 border-dashed border-primary/50 rounded-2xl p-8 md:p-12 bg-primary/5">
           <Image 
-            src="https://i.postimg.cc/635bNQ1x/10002431.jpg" 
+            src="https://i.postimg.cc/sgWgpjmz/Selo-de-Garantia-de-7-Dias-PNG-Transparente-Sem-Fundo-1.png" 
             alt="Selo de garantia de 7 dias" 
             width={100} 
             height={100}
