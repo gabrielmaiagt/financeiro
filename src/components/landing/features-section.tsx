@@ -17,6 +17,8 @@ export function FeaturesSection({ checkoutUrl, mockupImage }: FeaturesSectionPro
     "Lista de compras prática p/ economizar",
   ];
 
+  const isScrollLink = checkoutUrl.startsWith('#');
+
   return (
     <section className="py-12 md:py-24 bg-secondary">
       <div className="container mx-auto px-4">
@@ -31,7 +33,7 @@ export function FeaturesSection({ checkoutUrl, mockupImage }: FeaturesSectionPro
                 </li>
               ))}
             </ul>
-            <Button asChild size="lg" className="w-full sm:w-auto text-lg h-12" data-fbq-event="purchase">
+            <Button asChild size="lg" className="w-full sm:w-auto text-lg h-12" data-fbq-event={!isScrollLink ? "purchase" : undefined}>
               <a href={checkoutUrl}>Quero começar agora</a>
             </Button>
           </div>

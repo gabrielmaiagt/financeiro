@@ -35,7 +35,7 @@ export default function Home() {
         />
         <HowItWorksSection />
         <FeaturesSection 
-          checkoutUrl={CHECKOUT_URL}
+          checkoutUrl="#offer-section"
           mockupImage={mockupImage!}
         />
         <div id="offer-section">
