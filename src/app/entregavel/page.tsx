@@ -1,6 +1,7 @@
+
 // src/app/entregavel/page.tsx
 "use client";
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Progress } from "@/components/ui/progress";
@@ -354,12 +355,29 @@ const recipes = [
 export default function EntregavelPage() {
     const [checkedRecipes, setCheckedRecipes] = useState<CheckedState>({});
 
+    useEffect(() => {
+        try {
+            const savedState = localStorage.getItem('checkedRecipes');
+            if (savedState) {
+                setCheckedRecipes(JSON.parse(savedState));
+            }
+        } catch (error) {
+            console.error("Failed to parse checkedRecipes from localStorage", error);
+        }
+    }, []);
+
     const handleCheckedChange = (recipeId: string, isChecked: boolean) => {
-        setCheckedRecipes(prevState => ({
-          ...prevState,
-          [recipeId]: isChecked,
-        }));
-      };
+        const newState = {
+            ...checkedRecipes,
+            [recipeId]: isChecked,
+        };
+        setCheckedRecipes(newState);
+        try {
+            localStorage.setItem('checkedRecipes', JSON.stringify(newState));
+        } catch (error) {
+            console.error("Failed to save checkedRecipes to localStorage", error);
+        }
+    };
 
     const completedCount = useMemo(() => Object.values(checkedRecipes).filter(Boolean).length, [checkedRecipes]);
     const progressPercentage = (completedCount / recipes.length) * 100;
@@ -385,7 +403,7 @@ export default function EntregavelPage() {
               </div>
           </div>
           <nav className="overflow-x-auto py-2">
-            <div className="container mx-auto px-4 flex justify-center items-center gap-2">
+            <div className="container mx-auto px-4 flex justify-center items-center gap-2 sm:flex-wrap">
               {recipes.map(recipe => (
                 <Button key={recipe.id} variant="ghost" size="sm" asChild>
                   <a href={`#${recipe.id}`} className="flex-shrink-0 text-xs sm:text-sm">{recipe.title.split('. ')[1]}</a>
