@@ -12,7 +12,7 @@ const progressVariants = cva(
     variants: {
       variant: {
         default: "bg-primary",
-        danger: "bg-destructive",
+        danger: "bg-destructive-foreground",
       },
     },
     defaultVariants: {

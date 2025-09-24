@@ -61,13 +61,13 @@ export function TimerBar({ duration }: TimerBarProps) {
         <div className="flex-grow text-xl md:text-2xl font-bold">
             OFERTA EXPIRA EM: {String(minutes).padStart(2, '0')}:{String(seconds).padStart(2, '0')}
         </div>
-        <Progress value={progress} variant="danger" className="w-full md:w-1/3 h-5 bg-destructive/20" />
+        <Progress value={progress} variant="danger" className="w-full md:w-1/3 h-5 bg-background/20" />
       </>
     );
   }
 
   return (
-    <div className="w-full bg-yellow-400 text-yellow-900 p-4 text-center">
+    <div className="w-full bg-destructive text-destructive-foreground p-4 text-center">
         <div className="container mx-auto flex flex-col md:flex-row items-center gap-2 md:gap-4">
             {renderContent()}
         </div>
