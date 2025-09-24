@@ -7,6 +7,13 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Progress } from "@/components/ui/progress";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from '@/components/ui/separator';
+import {
+    Select,
+    SelectContent,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
+} from "@/components/ui/select";
 
 const recipes = [
     {
@@ -379,6 +386,12 @@ export default function EntregavelPage() {
         }
     };
 
+    const handleRecipeSelect = (recipeId: string) => {
+        if (recipeId) {
+            window.location.hash = `#${recipeId}`;
+        }
+    };
+
     const completedCount = useMemo(() => Object.values(checkedRecipes).filter(Boolean).length, [checkedRecipes]);
     const progressPercentage = (completedCount / recipes.length) * 100;
 
@@ -402,17 +415,20 @@ export default function EntregavelPage() {
                   </div>
               </div>
           </div>
-          <nav className="py-2">
-            <div className="container mx-auto px-4">
-              <div className="flex justify-center flex-wrap gap-2">
-                {recipes.map(recipe => (
-                  <Button key={recipe.id} variant="ghost" size="sm" asChild className="text-xs sm:text-sm">
-                    <a href={`#${recipe.id}`}>
-                      {recipe.title.split('. ')[1]}
-                    </a>
-                  </Button>
-                ))}
-              </div>
+          <nav className="py-3 border-t border-border/50">
+            <div className="container mx-auto px-4 max-w-md">
+                <Select onValueChange={handleRecipeSelect}>
+                    <SelectTrigger className="w-full">
+                        <SelectValue placeholder="Navegar para uma receita..." />
+                    </SelectTrigger>
+                    <SelectContent>
+                        {recipes.map(recipe => (
+                        <SelectItem key={recipe.id} value={recipe.id}>
+                            {recipe.title}
+                        </SelectItem>
+                        ))}
+                    </SelectContent>
+                </Select>
             </div>
           </nav>
       </header>
