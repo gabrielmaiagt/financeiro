@@ -29,7 +29,7 @@ export function FeaturesSection({ checkoutUrl, mockupImage }: FeaturesSectionPro
               {features.map((feature, index) => (
                 <li key={index} className="flex items-start gap-3">
                   <Check className="size-6 text-primary flex-shrink-0 mt-1" />
-                  <span className="text-lg text-muted-foreground">{feature}</span>
+                  <span className="text-lg text-foreground">{feature}</span>
                 </li>
               ))}
             </ul>

@@ -9,7 +9,7 @@ import { PlaceHolderImages, type ImagePlaceholder } from '@/lib/placeholder-imag
 import { TimerBar } from '@/components/landing/timer-bar';
 
 // --- VARIÁVEIS ---
-const CHECKOUT_URL = "https://SEU_CHECKOUT";
+const CHECKOUT_URL = "https://pay.lowify.com.br/checkout?product_id=jyPzAI";
 const WHATSAPP_URL = "https://wa.me/5571991511702?text=Tenho%20d%C3%BAvidas%20sobre%20as%20100%20Receitas";
 const PRECO = "R$ 10,00";
 // -----------------

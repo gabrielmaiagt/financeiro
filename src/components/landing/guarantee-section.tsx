@@ -19,7 +19,7 @@ export function GuaranteeSection({ checkoutUrl }: GuaranteeSectionProps) {
             data-ai-hint="guarantee seal"
           />
           <h2 className="text-3xl md:text-4xl font-bold mb-4 font-headline">Garantia incondicional de 7 dias</h2>
-          <p className="text-lg text-muted-foreground mb-8">
+          <p className="text-lg text-foreground mb-8">
             Se dentro de 7 dias você sentir que as receitas não te ajudaram a cozinhar mais rápido e gostoso no disco, devolvemos 100% do seu dinheiro. Sem perguntas.
           </p>
           <Button asChild size="lg" variant="ghost" className="text-primary hover:bg-primary/10 hover:text-primary h-12 text-lg">

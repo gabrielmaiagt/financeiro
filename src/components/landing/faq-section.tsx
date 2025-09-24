@@ -42,7 +42,7 @@ export function FaqSection({ checkoutUrl, whatsappUrl }: FaqSectionProps) {
           {faqs.map((faq, index) => (
             <AccordionItem key={index} value={`item-${index}`}>
               <AccordionTrigger className="text-lg text-left hover:no-underline">{faq.question}</AccordionTrigger>
-              <AccordionContent className="text-base text-muted-foreground">
+              <AccordionContent className="text-base text-foreground">
                 {faq.answer}
               </AccordionContent>
             </AccordionItem>

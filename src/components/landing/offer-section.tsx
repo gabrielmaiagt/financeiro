@@ -42,13 +42,13 @@ export function OfferSection({ price, checkoutUrl }: OfferSectionProps) {
                 </CardTitle>
               </CardHeader>
               <CardContent className="text-center">
-                <ul className="mb-6 space-y-2 text-lg text-muted-foreground flex flex-col items-center">
+                <ul className="mb-6 space-y-2 text-lg text-foreground flex flex-col items-center">
                   <li className="flex items-center gap-2"><Check className="text-primary"/> 100 Receitas</li>
                   <li className="flex items-center gap-2"><Check className="text-primary"/> Garantia 7 dias</li>
                   <li className="flex items-center gap-2"><Check className="text-primary"/> Acesso imediato</li>
                 </ul>
                 <div className="my-6">
-                  <p className="text-xl text-muted-foreground line-through">De R$49,90</p>
+                  <p className="text-xl text-foreground line-through">De R$49,90</p>
                   <p className="text-7xl md:text-8xl font-extrabold text-primary my-2">{price}</p>
                 </div>
                 <Button asChild size="lg" className="w-full h-16 text-2xl font-bold" data-fbq-event="purchase">
@@ -56,7 +56,7 @@ export function OfferSection({ price, checkoutUrl }: OfferSectionProps) {
                 </Button>
               </CardContent>
               <CardFooter>
-                <p className="text-xs text-muted-foreground text-center w-full">
+                <p className="text-xs text-foreground text-center w-full">
                   Pagamento único. Entrega via e-mail imediatamente após a compra.
                 </p>
               </CardFooter>
@@ -68,7 +68,7 @@ export function OfferSection({ price, checkoutUrl }: OfferSectionProps) {
               <Card key={index} className="bg-card border-border/50">
                 <CardContent className="pt-6">
                   <Quote className="size-5 text-primary mb-2" />
-                  <p className="text-muted-foreground italic mb-4">"{testimonial.quote}"</p>
+                  <p className="text-foreground italic mb-4">"{testimonial.quote}"</p>
                   <div className="flex justify-end items-center gap-3">
                     <Avatar className="size-10">
                       <AvatarImage src={testimonial.avatar} alt={testimonial.author} data-ai-hint={testimonial.avatarHint} />

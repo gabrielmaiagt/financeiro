@@ -32,7 +32,7 @@ export function HeroSection({ price, checkoutUrl, heroImage, avatars }: HeroSect
           100 Receitas Para{' '}
           <span className="text-destructive">Disco de Arado</span>
         </h1>
-        <p className="max-w-3xl mx-auto text-lg md:text-xl text-muted-foreground mb-8">
+        <p className="max-w-3xl mx-auto text-lg md:text-xl text-foreground mb-8">
           Aprenda a fazer comida da roça em menos de 15 minutos, mesmo que você não saiba cozinhar. Receitas testadas, passo a passo — sem técnicas complicadas, só o sabor da roça.
         </p>
 
@@ -67,7 +67,7 @@ export function HeroSection({ price, checkoutUrl, heroImage, avatars }: HeroSect
               </Avatar>
             ))}
           </div>
-          <p className="text-sm text-muted-foreground font-medium">
+          <p className="text-sm text-foreground font-medium">
             1.000+ cozinheiros iniciantes aprovam
           </p>
         </div>

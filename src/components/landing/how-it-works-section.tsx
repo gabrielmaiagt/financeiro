@@ -16,7 +16,7 @@ export function HowItWorksSection() {
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-muted-foreground text-base">
+              <p className="text-foreground text-base">
                 Você receberá no e-mail o link para baixar as 100 Receitas para Disco.
               </p>
             </CardContent>
@@ -29,7 +29,7 @@ export function HowItWorksSection() {
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-muted-foreground text-base">
+              <p className="text-foreground text-base">
                 Abra o e-mail, clique em ‘Baixar’ e faça o download direto no seu celular, computador ou tablet.
               </p>
             </CardContent>
