@@ -16,7 +16,7 @@ const FaqSection = dynamic(() =>
 );
 
 // --- VARIÁVEIS ---
-const CHECKOUT_URL = "https://pay.cakto.com.br/87t3jrh_582162";
+const CHECKOUT_URL = "https://seguropagamentos.com.br/arado";
 const WHATSAPP_URL = "https://wa.me/5571991511702?text=Tenho%20d%C3%BAvidas%20sobre%20as%20100%20Receitas";
 const PRECO = "R$ 10,00";
 // -----------------
@@ -36,20 +36,20 @@ export default function Home() {
       <main className="flex-1">
         <HeroSection 
           price={PRECO} 
-          checkoutUrl="#offer-section"
+          checkoutUrl={CHECKOUT_URL}
           heroImage={heroImage!} 
           avatars={avatars}
         />
         <HowItWorksSection />
         <FeaturesSection 
-          checkoutUrl="#offer-section"
+          checkoutUrl={CHECKOUT_URL}
           mockupImage={mockupImage!}
         />
         <div id="offer-section">
           <OfferSection price={PRECO} checkoutUrl={CHECKOUT_URL} />
         </div>
-        <GuaranteeSection checkoutUrl="#offer-section" />
-        <FaqSection checkoutUrl="#offer-section" whatsappUrl={WHATSAPP_URL} />
+        <GuaranteeSection checkoutUrl={CHECKOUT_URL} />
+        <FaqSection checkoutUrl={CHECKOUT_URL} whatsappUrl={WHATSAPP_URL} />
       </main>
       <SiteFooter whatsappUrl={WHATSAPP_URL} />
     </div>
