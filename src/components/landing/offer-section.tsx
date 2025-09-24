@@ -37,26 +37,26 @@ export function OfferSection({ price, checkoutUrl }: OfferSectionProps) {
           <div className="lg:col-span-3">
             <Card className="bg-card border-2 border-yellow-500 shadow-xl shadow-yellow-500/10">
               <CardHeader>
-                <CardTitle className="text-yellow-400 text-center text-xl md:text-2xl font-bold tracking-wider">
+                <CardTitle className="text-yellow-500 text-center text-xl md:text-2xl font-bold tracking-wider">
                   VALOR PROMOCIONAL — SOMENTE HOJE
                 </CardTitle>
               </CardHeader>
               <CardContent className="text-center">
-                <ul className="mb-6 space-y-2 text-lg text-foreground flex flex-col items-center">
+                <ul className="mb-6 space-y-2 text-lg text-card-foreground flex flex-col items-center">
                   <li className="flex items-center gap-2"><Check className="text-primary"/> 100 Receitas</li>
                   <li className="flex items-center gap-2"><Check className="text-primary"/> Garantia 7 dias</li>
                   <li className="flex items-center gap-2"><Check className="text-primary"/> Acesso imediato</li>
                 </ul>
                 <div className="my-6">
-                  <p className="text-xl text-foreground line-through">De R$49,90</p>
-                  <p className="text-7xl md:text-8xl font-extrabold text-primary my-2">{price}</p>
+                  <p className="text-xl text-muted-foreground line-through">De R$49,90</p>
+                  <p className="text-8xl md:text-9xl font-extrabold text-primary my-2">{price}</p>
                 </div>
                 <Button asChild size="lg" className="w-full h-16 text-2xl font-bold" data-fbq-event="purchase">
                   <a href={checkoutUrl}>Comprar agora</a>
                 </Button>
               </CardContent>
               <CardFooter>
-                <p className="text-xs text-foreground text-center w-full">
+                <p className="text-sm text-muted-foreground text-center w-full">
                   Pagamento único. Entrega via e-mail imediatamente após a compra.
                 </p>
               </CardFooter>
@@ -68,13 +68,13 @@ export function OfferSection({ price, checkoutUrl }: OfferSectionProps) {
               <Card key={index} className="bg-card border-border/50">
                 <CardContent className="pt-6">
                   <Quote className="size-5 text-primary mb-2" />
-                  <p className="text-foreground italic mb-4">"{testimonial.quote}"</p>
+                  <p className="text-card-foreground italic mb-4">"{testimonial.quote}"</p>
                   <div className="flex justify-end items-center gap-3">
                     <Avatar className="size-10">
                       <AvatarImage src={testimonial.avatar} alt={testimonial.author} data-ai-hint={testimonial.avatarHint} />
                       <AvatarFallback>{testimonial.author.charAt(0)}</AvatarFallback>
                     </Avatar>
-                    <p className="font-bold text-right text-foreground/80">- {testimonial.author}</p>
+                    <p className="font-bold text-right text-card-foreground/80">- {testimonial.author}</p>
                   </div>
                 </CardContent>
               </Card>

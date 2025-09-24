@@ -37,7 +37,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-BR" className={`${ptSans.variable} dark scroll-smooth`}>
+    <html lang="pt-BR" className={`${ptSans.variable} scroll-smooth`}>
       <head>
         {/* <!-- UTMify --> */}
         <script dangerouslySetInnerHTML={{ __html: `
