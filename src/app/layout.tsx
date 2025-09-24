@@ -36,7 +36,22 @@ export default function RootLayout({
         <link href="https://fonts.googleapis.com/css2?family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet" />
         
         {/* <!-- UTMify --> */}
-        <script src="https://cdn.utmify.com.br/script.js" async></script>
+        <script dangerouslySetInnerHTML={{ __html: `
+          window.pixelId = "68d34b970a9bd29cad8d1da9";
+          var a = document.createElement("script");
+          a.setAttribute("async", "");
+          a.setAttribute("defer", "");
+          a.setAttribute("src", "https://cdn.utmify.com.br/scripts/pixel/pixel.js");
+          document.head.appendChild(a);
+        `}} />
+
+        <script
+          src="https://cdn.utmify.com.br/scripts/utms/latest.js"
+          data-utmify-prevent-xcod-sck
+          data-utmify-prevent-subids
+          async
+          defer
+        ></script>
         
         {/* <!-- Meta Pixel Code: SEU_PIXEL_META_AQUI --> */}
       </head>
