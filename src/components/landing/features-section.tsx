@@ -32,7 +32,7 @@ export function FeaturesSection({ checkoutUrl, mockupImage }: FeaturesSectionPro
               ))}
             </ul>
             <Button asChild size="lg" className="w-full sm:w-auto text-lg h-12" data-fbq-event="purchase">
-              <a href={checkoutUrl}>Quero começar agora</a>
+              <a href="#offer-section">Quero começar agora</a>
             </Button>
           </div>
           <div className="order-1 md:order-2 flex justify-center">

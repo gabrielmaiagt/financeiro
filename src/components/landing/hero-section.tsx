@@ -53,7 +53,7 @@ export function HeroSection({ price, checkoutUrl, heroImage, avatars }: HeroSect
           data-fbq-event="purchase"
         >
           {/* <!-- VARIÁVEL: CHECKOUT_URL --> */}
-          <a href={checkoutUrl}>Garantir por {price}</a>
+          <a href="#offer-section">Garantir por {price}</a>
         </Button>
         <div className="flex items-center justify-center mt-6 space-x-2">
           <div className="flex -space-x-2">

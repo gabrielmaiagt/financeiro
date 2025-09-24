@@ -48,7 +48,7 @@ export function FaqSection({ checkoutUrl, whatsappUrl }: FaqSectionProps) {
         </Accordion>
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
           <Button asChild size="lg" className="h-14 text-lg font-bold" data-fbq-event="purchase">
-            <a href={checkoutUrl}>Quero as 100 receitas</a>
+            <a href="#offer-section">Quero as 100 receitas</a>
           </Button>
           <Button asChild size="lg" variant="secondary" className="h-14 text-lg font-bold">
             <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
