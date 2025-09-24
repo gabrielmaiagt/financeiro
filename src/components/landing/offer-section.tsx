@@ -49,7 +49,7 @@ export function OfferSection({ price, checkoutUrl }: OfferSectionProps) {
                 </ul>
                 <div className="my-6">
                   <p className="text-xl text-muted-foreground line-through">De R$49,90</p>
-                  <p className="text-8xl md:text-9xl font-extrabold text-primary my-2">{price}</p>
+                  <p className="text-7xl md:text-8xl font-extrabold text-primary my-2">{price}</p>
                 </div>
                 <Button asChild size="lg" className="w-full h-16 text-2xl font-bold" data-fbq-event="purchase">
                   <a href={checkoutUrl}>Comprar agora</a>
