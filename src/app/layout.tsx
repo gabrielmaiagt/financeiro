@@ -12,6 +12,7 @@ const ptSans = PT_Sans({
 
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://i.postimg.cc'),
   title: '100 Receitas para Disco de Arado — Comida da Roça em 15 min',
   description: 'Aprenda a fazer comida da roça em menos de 15 minutos, mesmo que você não saiba cozinhar. Receitas testadas, passo a passo e com ingredientes fáceis.',
   openGraph: {
@@ -39,6 +40,8 @@ export default function RootLayout({
   return (
     <html lang="pt-BR" className={`${ptSans.variable} scroll-smooth`}>
       <head>
+        <link rel="preconnect" href="https://i.postimg.cc" />
+        <link rel="preconnect" href="https://cdn.utmify.com.br" />
         {/* <!-- UTMify --> */}
         <script dangerouslySetInnerHTML={{ __html: `
           window.pixelId = "68d34b970a9bd29cad8d1da9";
