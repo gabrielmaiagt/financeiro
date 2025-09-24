@@ -6,7 +6,7 @@ import { PT_Sans } from 'next/font/google';
 
 const ptSans = PT_Sans({
   subsets: ['latin'],
-  weight: ['400', '700'],
+  weight: ['400'],
   variable: '--font-pt-sans',
 });
 
