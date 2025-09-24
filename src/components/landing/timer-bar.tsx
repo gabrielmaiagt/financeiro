@@ -26,12 +26,12 @@ export function TimerBar({ duration }: TimerBarProps) {
 
   if (remainingTime === null) {
     return (
-      <div className="w-full bg-destructive/90 text-destructive-foreground p-3 text-center">
-          <div className="container mx-auto flex items-center gap-4">
-              <div className="flex-grow text-base font-bold">
+      <div className="w-full bg-destructive/90 text-destructive-foreground p-4 text-center">
+          <div className="container mx-auto flex flex-col md:flex-row items-center gap-2 md:gap-4">
+              <div className="flex-grow text-lg md:text-xl font-bold">
                   OFERTA EXPIRA EM: --:--
               </div>
-              <Progress value={100} variant="danger" className="w-1/3 h-3 bg-white/30" />
+              <Progress value={100} variant="danger" className="w-full md:w-1/3 h-4 bg-white/30" />
           </div>
       </div>
     );
@@ -42,12 +42,12 @@ export function TimerBar({ duration }: TimerBarProps) {
   const seconds = remainingTime % 60;
 
   return (
-    <div className="w-full bg-destructive/90 text-destructive-foreground p-3 text-center">
-        <div className="container mx-auto flex items-center gap-4">
-            <div className="flex-grow text-base font-bold">
+    <div className="w-full bg-destructive/90 text-destructive-foreground p-4 text-center">
+        <div className="container mx-auto flex flex-col md:flex-row items-center gap-2 md:gap-4">
+            <div className="flex-grow text-lg md:text-xl font-bold">
                 OFERTA EXPIRA EM: {String(minutes).padStart(2, '0')}:{String(seconds).padStart(2, '0')}
             </div>
-            <Progress value={progress} variant="danger" className="w-1/3 h-3 bg-white/30" />
+            <Progress value={progress} variant="danger" className="w-full md:w-1/3 h-4 bg-white/30" />
         </div>
     </div>
   );
