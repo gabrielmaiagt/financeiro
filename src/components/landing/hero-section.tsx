@@ -20,8 +20,6 @@ export function HeroSection({ price, checkoutUrl, heroImage, avatars }: HeroSect
     { icon: <Disc3 className="size-5" />, text: "Funciona em qualquer disco" },
   ];
 
-  const isScrollLink = checkoutUrl.startsWith('#');
-
   return (
     <section className="w-full pt-8 pb-12 md:pt-12 md:pb-24 bg-background">
       <div className="container mx-auto px-4 text-center">
@@ -52,7 +50,7 @@ export function HeroSection({ price, checkoutUrl, heroImage, avatars }: HeroSect
           asChild
           size="lg"
           className="h-14 text-lg font-bold w-full max-w-sm mx-auto shadow-lg shadow-primary/20 transition-transform hover:scale-105"
-          data-fbq-event={!isScrollLink ? "purchase" : undefined}
+          data-fbq-event="purchase"
         >
           {/* <!-- VARIÁVEL: CHECKOUT_URL --> */}
           <a href={checkoutUrl}>Garantir por {price}</a>
