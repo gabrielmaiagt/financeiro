@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     images: [
       {
         // <!-- VARIÁVEL: OG_IMAGE_URL -->
-        url: 'https://picsum.photos/seed/roca-og/1200/630',
+        url: 'https://i.postimg.cc/g21GJCb7/e4784f2723ee89857143e0df83379f9e.jpg',
         width: 1200,
         height: 630,
         alt: 'Prato de comida sendo preparado em um disco de arado.',
@@ -44,14 +44,6 @@ export default function RootLayout({
           a.setAttribute("src", "https://cdn.utmify.com.br/scripts/pixel/pixel.js");
           document.head.appendChild(a);
         `}} />
-
-        <script
-          src="https://cdn.utmify.com.br/scripts/utms/latest.js"
-          data-utmify-prevent-xcod-sck
-          data-utmify-prevent-subids
-          async
-          defer
-        ></script>
         
         {/* <!-- Meta Pixel Code: SEU_PIXEL_META_AQUI --> */}
       </head>

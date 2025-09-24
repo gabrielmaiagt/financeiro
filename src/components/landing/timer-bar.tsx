@@ -8,20 +8,36 @@ type TimerBarProps = {
 };
 
 export function TimerBar({ duration }: TimerBarProps) {
-  const [remainingTime, setRemainingTime] = useState(duration);
+  const [remainingTime, setRemainingTime] = useState<number | null>(null);
 
   useEffect(() => {
-    if (remainingTime <= 0) return;
+    setRemainingTime(duration);
+  }, [duration]);
+
+  useEffect(() => {
+    if (remainingTime === null || remainingTime <= 0) return;
 
     const intervalId = setInterval(() => {
-      setRemainingTime(prevTime => prevTime - 1);
+      setRemainingTime(prevTime => (prevTime ? prevTime - 1 : 0));
     }, 1000);
 
     return () => clearInterval(intervalId);
   }, [remainingTime]);
 
-  const progress = (remainingTime / duration) * 100;
+  if (remainingTime === null) {
+    return (
+      <div className="w-full bg-destructive/90 text-destructive-foreground p-3 text-center">
+          <div className="container mx-auto flex items-center gap-4">
+              <div className="flex-grow text-base font-bold">
+                  OFERTA EXPIRA EM: --:--
+              </div>
+              <Progress value={100} variant="danger" className="w-1/3 h-3 bg-white/30" />
+          </div>
+      </div>
+    );
+  }
 
+  const progress = (remainingTime / duration) * 100;
   const minutes = Math.floor(remainingTime / 60);
   const seconds = remainingTime % 60;
 

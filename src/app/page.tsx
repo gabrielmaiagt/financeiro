@@ -7,6 +7,7 @@ import { FaqSection } from '@/components/landing/faq-section';
 import { SiteFooter } from '@/components/landing/footer';
 import { PlaceHolderImages, type ImagePlaceholder } from '@/lib/placeholder-images';
 import { TimerBar } from '@/components/landing/timer-bar';
+import { StickyCta } from '@/components/landing/sticky-cta';
 
 // --- VARIÁVEIS ---
 const CHECKOUT_URL = "https://pay.cakto.com.br/87t3jrh_582162";
@@ -45,6 +46,7 @@ export default function Home() {
         <FaqSection checkoutUrl={CHECKOUT_URL} whatsappUrl={WHATSAPP_URL} />
       </main>
       <SiteFooter whatsappUrl={WHATSAPP_URL} />
+      <StickyCta price={PRECO} checkoutUrl={CHECKOUT_URL} />
     </div>
   );
 }
