@@ -1,12 +1,19 @@
+import dynamic from 'next/dynamic';
 import { HeroSection } from '@/components/landing/hero-section';
 import { HowItWorksSection } from '@/components/landing/how-it-works-section';
 import { FeaturesSection } from '@/components/landing/features-section';
 import { OfferSection } from '@/components/landing/offer-section';
-import { GuaranteeSection } from '@/components/landing/guarantee-section';
-import { FaqSection } from '@/components/landing/faq-section';
 import { SiteFooter } from '@/components/landing/footer';
 import { PlaceHolderImages, type ImagePlaceholder } from '@/lib/placeholder-images';
 import { TimerBar } from '@/components/landing/timer-bar';
+
+// Lazy load components that are below the fold
+const GuaranteeSection = dynamic(() =>
+  import('@/components/landing/guarantee-section').then((mod) => mod.GuaranteeSection)
+);
+const FaqSection = dynamic(() =>
+  import('@/components/landing/faq-section').then((mod) => mod.FaqSection)
+);
 
 // --- VARIÁVEIS ---
 const CHECKOUT_URL = "https://pay.cakto.com.br/87t3jrh_582162";
