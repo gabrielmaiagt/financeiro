@@ -1,1 +1,1 @@
-export { CheckCircle } from 'lucide-react';
+export { CheckCircle, Utensils, Users, Disc3 } from 'lucide-react';
