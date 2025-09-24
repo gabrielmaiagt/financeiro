@@ -1,3 +1,4 @@
+
 import dynamic from 'next/dynamic';
 import { HeroSection } from '@/components/landing/hero-section';
 import { HowItWorksSection } from '@/components/landing/how-it-works-section';
@@ -16,7 +17,7 @@ const FaqSection = dynamic(() =>
 );
 
 // --- VARIÁVEIS ---
-const CHECKOUT_URL = "https://seguropagamentos.com.br/arado";
+const CHECKOUT_URL = "https://seguropagamentos.com.br/arado?back_redirect_url=https://SEU_DOMINIO_AQUI/backredirect";
 const WHATSAPP_URL = "https://wa.me/5571991511702?text=Tenho%20d%C3%BAvidas%20sobre%20as%20100%20Receitas";
 const PRECO = "R$ 10,00";
 // -----------------
@@ -36,20 +37,20 @@ export default function Home() {
       <main className="flex-1">
         <HeroSection 
           price={PRECO} 
-          checkoutUrl={CHECKOUT_URL}
+          checkoutUrl="#offer-section"
           heroImage={heroImage!} 
           avatars={avatars}
         />
         <HowItWorksSection />
         <FeaturesSection 
-          checkoutUrl={CHECKOUT_URL}
+          checkoutUrl="#offer-section"
           mockupImage={mockupImage!}
         />
         <div id="offer-section">
           <OfferSection price={PRECO} checkoutUrl={CHECKOUT_URL} />
         </div>
-        <GuaranteeSection checkoutUrl={CHECKOUT_URL} />
-        <FaqSection checkoutUrl={CHECKOUT_URL} whatsappUrl={WHATSAPP_URL} />
+        <GuaranteeSection checkoutUrl="#offer-section" />
+        <FaqSection checkoutUrl="#offer-section" whatsappUrl={WHATSAPP_URL} />
       </main>
       <SiteFooter whatsappUrl={WHATSAPP_URL} />
     </div>
