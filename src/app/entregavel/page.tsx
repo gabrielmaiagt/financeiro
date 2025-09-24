@@ -402,13 +402,17 @@ export default function EntregavelPage() {
                   </div>
               </div>
           </div>
-          <nav className="overflow-x-auto py-2">
-            <div className="container mx-auto px-4 flex justify-center items-center gap-2 sm:flex-wrap">
-              {recipes.map(recipe => (
-                <Button key={recipe.id} variant="ghost" size="sm" asChild>
-                  <a href={`#${recipe.id}`} className="flex-shrink-0 text-xs sm:text-sm">{recipe.title.split('. ')[1]}</a>
-                </Button>
-              ))}
+          <nav className="py-2">
+            <div className="container mx-auto px-4">
+              <div className="flex justify-center flex-wrap gap-2">
+                {recipes.map(recipe => (
+                  <Button key={recipe.id} variant="ghost" size="sm" asChild className="text-xs sm:text-sm">
+                    <a href={`#${recipe.id}`}>
+                      {recipe.title.split('. ')[1]}
+                    </a>
+                  </Button>
+                ))}
+              </div>
             </div>
           </nav>
       </header>
