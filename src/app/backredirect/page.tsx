@@ -20,7 +20,7 @@ const FaqSection = dynamic(() =>
 
 // --- VARIÁVEIS ---
 // IMPORTANTE: Substitua pela sua URL de checkout de R$6,90
-const CHECKOUT_URL = "https://checkout.url.para.6.90"; 
+const CHECKOUT_URL = "https://seguropagamentos.com.br/backarado"; 
 const WHATSAPP_URL = "https://wa.me/5571991511702?text=Tenho%20d%C3%BAvidas%20sobre%20as%20100%20Receitas";
 const PRECO = "R$ 6,90";
 // -----------------
