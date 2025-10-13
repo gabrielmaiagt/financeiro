@@ -11,7 +11,7 @@ import { GuaranteeSection } from '@/components/retro/guarantee-section';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 // --- VARIÁVEIS ---
-const CHECKOUT_URL = "#"; // Substituir pelo link de checkout principal
+const CHECKOUT_URL = "https://seguropagamentos.com.br/arado"; // Substituir pelo link de checkout principal
 const CHECKOUT_URL_COMBO = "#"; // Substituir pelo link de checkout do combo
 // -----------------
 
@@ -32,10 +32,10 @@ export default function Home() {
         <AdvantagesSection />
         <BonusSection checkoutUrl={CHECKOUT_URL} mockupImage={mockupImage!} />
         <GuaranteeSection />
-        <TestimonialsSection testimonials={testimonials} />
         <GameListSection checkoutUrl={CHECKOUT_URL} gameCovers={gameCovers} />
-        <FaqSection checkoutUrl={CHECKOUT_URL} />
         <UpsellSection checkoutUrl={CHECKOUT_URL_COMBO} />
+        <TestimonialsSection testimonials={testimonials} />
+        <FaqSection checkoutUrl={CHECKOUT_URL} />
       </main>
       <SiteFooter />
     </div>
