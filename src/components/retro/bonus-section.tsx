@@ -1,4 +1,3 @@
-import { Button } from '@/components/ui/button';
 import { Gift, Infinity, Smartphone, DownloadCloud, ShieldCheck } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 
@@ -64,16 +63,6 @@ export function BonusSection({ checkoutUrl }: BonusSectionProps) {
                 </div>
             </div>
           ))}
-        </div>
-
-        <div className="text-center mt-12">
-          <Button
-            asChild
-            size="lg"
-            className="w-full sm:w-auto h-16 text-lg sm:text-xl font-bold bg-green-600 hover:bg-green-700 text-white rounded-lg shadow-lg shadow-green-500/50 transition-transform hover:scale-105 animate-pulse"
-          >
-            <a href={checkoutUrl}>QUERO MEU PACOTE COM BÔNUS</a>
-          </Button>
         </div>
       </div>
     </section>
