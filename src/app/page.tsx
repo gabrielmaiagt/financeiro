@@ -32,12 +32,12 @@ export default function Home() {
         <ConsolesSection checkoutUrl={CHECKOUT_URL} />
         <AdvantagesSection />
         <BonusSection checkoutUrl={CHECKOUT_URL} mockupImage={mockupImage!} />
-        <GuaranteeSection />
         <GameListSection checkoutUrl={CHECKOUT_URL} gameCovers={gameCovers} />
         <TestimonialsSection testimonials={testimonials} />
         <FaqSection />
         <OfferSection checkoutUrl={CHECKOUT_URL} />
         <UpsellSection checkoutUrl={CHECKOUT_URL_COMBO} />
+        <GuaranteeSection />
       </main>
       <SiteFooter />
     </div>
