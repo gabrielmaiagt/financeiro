@@ -6,10 +6,6 @@ import {
 } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 
-type FaqSectionProps = {
-  checkoutUrl: string;
-};
-
 const faqs = [
   {
     question: "Como sei se a compra é segura?",
@@ -41,7 +37,7 @@ const faqs = [
   }
 ];
 
-export function FaqSection({ checkoutUrl }: FaqSectionProps) {
+export function FaqSection() {
   return (
     <section className="py-12 md:py-24 bg-gray-800">
       <div className="container mx-auto px-4 max-w-4xl">
@@ -56,11 +52,6 @@ export function FaqSection({ checkoutUrl }: FaqSectionProps) {
             </AccordionItem>
           ))}
         </Accordion>
-        <div className="text-center">
-          <Button asChild size="lg" className="h-16 text-lg sm:text-xl w-full max-w-md font-bold bg-green-600 hover:bg-green-700 text-white rounded-lg shadow-lg shadow-green-500/30">
-            <a href={checkoutUrl}>QUERO OS JOGOS RETRÔ POR R$29,90</a>
-          </Button>
-        </div>
       </div>
     </section>
   );
