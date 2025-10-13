@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button";
+import { Star } from "lucide-react";
 
 const consoles = [
   "Super Nintendo", "Nintendo 64", "Nintendo Ds", "Nintendinho", "Game Boy", "Game Boy Color",
@@ -18,6 +19,18 @@ export function ConsolesSection({ checkoutUrl }: ConsolesSectionProps) {
   return (
     <section className="py-12 md:py-20 bg-gray-800">
       <div className="container mx-auto px-4 text-center">
+
+        <div className="max-w-3xl mx-auto mb-12 text-white">
+          <h3 className="text-3xl md:text-4xl font-black uppercase text-yellow-400">
+            São <span className="text-secondary">100.000</span> Jogos Retrô!
+          </h3>
+          <p className="text-lg md:text-xl mt-2 text-gray-300">Você nunca mais vai precisar comprar jogos na sua vida!</p>
+          <div className="mt-6 bg-gray-900/50 border border-secondary/50 rounded-xl p-4 max-w-lg mx-auto">
+            <p className="font-bold text-lg text-white">Somente hoje você leva <span className="text-yellow-400">BÔNUS ESPECIAIS</span></p>
+            <p className="text-sm mt-2 text-gray-400">Você recebe o Acesso na mesma hora após confirmação do pagamento!</p>
+          </div>
+        </div>
+
         <h2 className="text-3xl md:text-4xl font-black text-yellow-400 uppercase mb-8">Mais Famosos</h2>
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2 md:gap-3 max-w-4xl mx-auto mb-10">
           {consoles.map((consoleName, index) => (
