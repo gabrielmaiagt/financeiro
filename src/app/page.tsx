@@ -1,3 +1,4 @@
+
 import { HeroSection } from '@/components/retro/hero-section';
 import { ConsolesSection } from '@/components/retro/consoles-section';
 import { AdvantagesSection } from '@/components/retro/advantages-section';
@@ -14,8 +15,8 @@ import { TrustBadgesSection } from '@/components/retro/trust-badges-section';
 import Image from 'next/image';
 
 // --- VARIÁVEIS ---
-const CHECKOUT_URL = "https://seguropagamentos.com.br/arado"; // Substituir pelo link de checkout principal
-const CHECKOUT_URL_COMBO = "#"; // Substituir pelo link de checkout do combo
+const CHECKOUT_URL = "https://seguropagamentos.com.br/mario"; // Substituir pelo link de checkout principal
+const CHECKOUT_URL_COMBO = "https://seguropagamentos.com.br/game1"; // Substituir pelo link de checkout do combo
 // -----------------
 
 export default function Home() {
