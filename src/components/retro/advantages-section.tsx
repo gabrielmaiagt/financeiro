@@ -1,5 +1,6 @@
 import { CheckCircle } from 'lucide-react';
 import { Button } from "@/components/ui/button";
+import Image from 'next/image';
 
 const advantages = [
   "GARANTIA ESTENDIDA + 60 DIAS", "O MAIOR E MAIS COMPLETO PACOTE", "100 MIL JOGOS", "JOGUE NA TV BOX",
@@ -29,11 +30,21 @@ export function AdvantagesSection({ checkoutUrl }: AdvantagesSectionProps) {
             </div>
           ))}
         </div>
+        <div className="flex justify-center my-8 md:my-12">
+          <Image
+            src="https://gamestecnologia.com.br/wp-content/uploads/2025/09/Sao-de-25-Mil-Jogos-Retro-2-768x768-1-300x300.webp"
+            alt="Pacote de jogos retrô"
+            width={300}
+            height={300}
+            className="rounded-lg shadow-lg"
+            data-ai-hint="retro games package"
+          />
+        </div>
         <div className="text-center">
             <Button
               asChild
               size="lg"
-              className="w-full max-w-md mx-auto h-16 text-lg sm:text-xl font-bold bg-green-600 hover:bg-green-700 text-white rounded-lg shadow-lg shadow-green-500/30 transition-transform hover:scale-105"
+              className="w-full sm:w-auto h-16 text-lg sm:text-xl font-bold bg-green-600 hover:bg-green-700 text-white rounded-lg shadow-lg shadow-green-500/30 transition-transform hover:scale-105"
             >
               <a href={checkoutUrl}>QUERO OS JOGOS RETRÔ POR R$29,90</a>
             </Button>
