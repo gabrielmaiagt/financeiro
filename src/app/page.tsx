@@ -23,7 +23,7 @@ export default function Home() {
   const gameCovers = PlaceHolderImages.filter(p => p.id.startsWith('game-cover-'));
 
   return (
-    <div className="flex flex-col min-h-screen bg-gray-900">
+    <div className="flex flex-col min-h-screen bg-gradient-to-br from-gray-900 via-purple-900/50 to-gray-900">
       <main className="flex-1">
         <HeroSection 
           checkoutUrl={CHECKOUT_URL}
