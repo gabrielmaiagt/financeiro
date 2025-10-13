@@ -53,7 +53,7 @@ export function ConsolesSection({ checkoutUrl }: ConsolesSectionProps) {
 
         <div className="flex justify-center my-8 md:my-12">
           <Image
-            src="https://i.postimg.cc/HxF2Q4q2/fotor-2023-4-28-1-32-18-768x354-1-300x138.webp"
+            src="https://gamestecnologia.com.br/wp-content/uploads/2023/04/fotor-2023-4-28-1-32-18-768x354-1-300x138.webp"
             alt="Vários consoles de videogame antigos"
             width={300}
             height={138}
