@@ -12,8 +12,8 @@ export function GuaranteeSection() {
                 <Image
                     src="https://gamestecnologia.com.br/wp-content/uploads/2024/01/ChatGPT-Image-16-de-mai.-de-2025-17_30_11-2-1-2-300x300.png"
                     alt="Selo de Garantia"
-                    width={80}
-                    height={80}
+                    width={120}
+                    height={120}
                     className="rounded-full"
                     data-ai-hint="guarantee seal"
                 />
