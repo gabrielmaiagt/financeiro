@@ -9,6 +9,7 @@ import { UpsellSection } from '@/components/retro/upsell-section';
 import { GuaranteeSection } from '@/components/retro/guarantee-section';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { OfferSection } from '@/components/retro/offer-section';
+import { BonusSection } from '@/components/retro/bonus-section';
 
 // --- VARIÁVEIS ---
 const CHECKOUT_URL = "https://seguropagamentos.com.br/arado"; // Substituir pelo link de checkout principal
@@ -31,6 +32,7 @@ export default function Home() {
         <AdvantagesSection checkoutUrl="#oferta" />
         <GameListSection checkoutUrl="#oferta" gameCovers={gameCovers} />
         <TestimonialsSection testimonials={testimonials} checkoutUrl="#oferta" />
+        <BonusSection checkoutUrl="#oferta" />
         <OfferSection checkoutUrl={CHECKOUT_URL} />
         <UpsellSection checkoutUrl={CHECKOUT_URL_COMBO} />
         <GuaranteeSection />
