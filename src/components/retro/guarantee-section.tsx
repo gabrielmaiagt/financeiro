@@ -1,4 +1,4 @@
-import { ShieldCheck } from 'lucide-react';
+import Image from 'next/image';
 
 export function GuaranteeSection() {
   return (
@@ -9,9 +9,14 @@ export function GuaranteeSection() {
           
            <div className="relative z-10">
              <div className="flex justify-center mb-6">
-                <div className="bg-primary/10 border-2 border-primary/50 rounded-full p-4">
-                    <ShieldCheck className="size-12 text-primary" />
-                </div>
+                <Image
+                    src="https://gamestecnologia.com.br/wp-content/uploads/2024/01/ChatGPT-Image-16-de-mai.-de-2025-17_30_11-2-1-2-300x300.png"
+                    alt="Selo de Garantia"
+                    width={80}
+                    height={80}
+                    className="rounded-full"
+                    data-ai-hint="guarantee seal"
+                />
              </div>
             
             <h2 className="text-3xl md:text-4xl font-black mb-4 text-primary uppercase">
