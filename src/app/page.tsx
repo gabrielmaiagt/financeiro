@@ -22,7 +22,7 @@ export default function Home() {
   const gameCovers = PlaceHolderImages.filter(p => p.id.startsWith('game-cover-'));
 
   return (
-    <div className="flex flex-col min-h-screen bg-gradient-to-br from-gray-900 via-purple-900/50 to-gray-900 animate-gradient bg-400%">
+    <div className="flex flex-col min-h-screen bg-gradient-to-br from-blue-900/50 via-green-900/50 to-red-900/50 animate-gradient bg-400%">
       <main className="flex-1">
         <HeroSection 
           checkoutUrl="#oferta"
