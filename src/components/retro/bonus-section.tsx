@@ -22,7 +22,7 @@ export function BonusSection({ checkoutUrl, mockupImage }: BonusSectionProps) {
     <section className="py-12 md:py-24 bg-gray-800">
       <div className="container mx-auto px-4">
         <div className="grid md:grid-cols-2 gap-8 md:gap-16 items-center">
-          <div className="order-2 md:order-1 text-center md:text-left">
+          <div className="md:order-1 text-center md:text-left">
             <h2 className="text-3xl md:text-4xl font-black text-yellow-400 uppercase mb-4">Bônus</h2>
             <p className="text-lg text-white mb-6">Comprando <span className="text-secondary font-bold">Hoje, mas somente hoje!</span> Vamos dar de BRINDE:</p>
             <div className="space-y-4 mb-8 text-left max-w-md mx-auto md:mx-0">
@@ -37,7 +37,7 @@ export function BonusSection({ checkoutUrl, mockupImage }: BonusSectionProps) {
               <a href={checkoutUrl}>QUERO MEUS BÔNUS AGORA</a>
             </Button>
           </div>
-          <div className="order-1 md:order-2 flex justify-center">
+          <div className="order-first md:order-last flex justify-center">
             <Image
               src={mockupImage.imageUrl}
               alt={mockupImage.description}
