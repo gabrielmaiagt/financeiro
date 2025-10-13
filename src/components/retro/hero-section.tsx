@@ -51,7 +51,7 @@ export function HeroSection({ checkoutUrl, heroImage }: HeroSectionProps) {
             variant="secondary"
             className="w-full sm:w-auto h-16 text-lg sm:text-xl font-bold rounded-lg shadow-lg shadow-secondary/50 transition-transform hover:scale-105"
           >
-            <a href={checkoutUrl}>QUERO OS JOGOS POR R$29,90</a>
+            <a href={checkoutUrl}>QUERO OS JOGOS POR R$19,90</a>
           </Button>
         </div>
       </div>

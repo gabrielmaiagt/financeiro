@@ -26,7 +26,7 @@ export function UpsellSection({ checkoutUrl }: UpsellSectionProps) {
                 Desbloqueie a Era PS2
               </h2>
               <p className="text-lg md:text-xl font-bold text-card-foreground my-4">
-                +1.200 clássicos por só <span className="text-secondary">+R$19,90</span> <span className="text-muted-foreground line-through text-base">(de R$69,90)</span>
+                +1.200 clássicos por só <span className="text-secondary">+R$10,00</span> <span className="text-muted-foreground line-through text-base">(de R$69,90)</span>
               </p>
               
               <div className="space-y-2 text-left my-6 max-w-sm mx-auto text-muted-foreground">
@@ -37,7 +37,7 @@ export function UpsellSection({ checkoutUrl }: UpsellSectionProps) {
 
               <div className="bg-background/70 rounded-lg p-4 my-8">
                 <p className="text-2xl font-bold">Total com Desconto:</p>
-                <p className="text-5xl md:text-6xl font-black text-secondary">R$49,80</p>
+                <p className="text-5xl md:text-6xl font-black text-secondary">R$29,90</p>
               </div>
 
               <Button

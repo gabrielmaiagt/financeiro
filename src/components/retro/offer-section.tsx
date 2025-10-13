@@ -46,7 +46,7 @@ export function OfferSection({ checkoutUrl }: OfferSectionProps) {
 
             <div className="text-center mb-4">
                 <p className="text-lg font-bold text-primary uppercase flex items-center justify-center gap-2"><Gift size={20}/> HOJE POR APENAS:</p>
-                <p className="text-6xl sm:text-7xl font-black text-primary my-2">R$29,90</p>
+                <p className="text-6xl sm:text-7xl font-black text-primary my-2">R$19,90</p>
             </div>
             
             <div className="w-full px-2 sm:px-4">
