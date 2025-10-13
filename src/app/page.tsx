@@ -11,6 +11,7 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { OfferSection } from '@/components/retro/offer-section';
 import { BonusSection } from '@/components/retro/bonus-section';
 import { TrustBadgesSection } from '@/components/retro/trust-badges-section';
+import Image from 'next/image';
 
 // --- VARIÁVEIS ---
 const CHECKOUT_URL = "https://seguropagamentos.com.br/arado"; // Substituir pelo link de checkout principal
@@ -33,6 +34,16 @@ export default function Home() {
         <AdvantagesSection checkoutUrl="#oferta" />
         <GameListSection checkoutUrl="#oferta" gameCovers={gameCovers} />
         <TestimonialsSection testimonials={testimonials} checkoutUrl="#oferta" />
+        <div className="flex justify-center py-8 bg-background">
+          <Image
+            src="https://gamestecnologia.com.br/wp-content/uploads/2024/01/Mario-PNG-Download-Image-300x261.png"
+            alt="Mario"
+            width={200}
+            height={174}
+            className="object-contain"
+            data-ai-hint="mario character"
+          />
+        </div>
         <BonusSection checkoutUrl={CHECKOUT_URL} />
         <OfferSection checkoutUrl={CHECKOUT_URL} />
         <UpsellSection checkoutUrl={CHECKOUT_URL_COMBO} />
