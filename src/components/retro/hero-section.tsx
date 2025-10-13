@@ -9,7 +9,7 @@ type HeroSectionProps = {
 
 export function HeroSection({ checkoutUrl, heroImage }: HeroSectionProps) {
   return (
-    <section className="w-full pt-12 md:pt-20 pb-12 bg-card relative overflow-hidden">
+    <section className="w-full pt-12 md:pt-20 pb-12 relative overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-b from-card via-card/80 to-transparent z-10" />
       <div className="absolute inset-0 opacity-30">
         <Image
@@ -31,7 +31,7 @@ export function HeroSection({ checkoutUrl, heroImage }: HeroSectionProps) {
         
         <div className="flex justify-center mb-8">
             <Image 
-                src="https://i.postimg.cc/W1D0KjN2/Mario-PNG-Download-Image-300x261.png"
+                src="https://gamestecnologia.com.br/wp-content/uploads/2024/01/Mario-PNG-Download-Image-300x261.png"
                 alt="Mario"
                 width={200}
                 height={174}
