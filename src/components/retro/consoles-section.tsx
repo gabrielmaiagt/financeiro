@@ -37,10 +37,6 @@ export function ConsolesSection({ checkoutUrl }: ConsolesSectionProps) {
             São <span className="text-secondary">100.000</span> Jogos Retrô!
           </h3>
           <p className="text-lg md:text-xl mt-2 text-muted-foreground">Você nunca mais vai precisar comprar jogos na sua vida!</p>
-          <div className="mt-6 bg-background/50 border border-secondary/50 rounded-xl p-4 max-w-lg mx-auto">
-            <p className="font-bold text-lg text-card-foreground">Somente hoje você leva <span className="text-primary">BÔNUS ESPECIAIS</span></p>
-            <p className="text-sm mt-2 text-muted-foreground">Você recebe o Acesso na mesma hora após confirmação do pagamento!</p>
-          </div>
         </div>
 
         <h2 className="text-3xl md:text-4xl font-black text-primary uppercase mb-8 flex items-center justify-center gap-3">
