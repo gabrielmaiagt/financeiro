@@ -1,16 +1,6 @@
-import { Handshake, Gamepad2, Users } from "lucide-react";
+import { Gamepad2, Users } from "lucide-react";
 
 const badges = [
-    {
-        icon: Handshake,
-        title: "GARANTIA MERCADO PAGO!",
-        description: "Pagamento 100% Seguro pela maior plataforma de pagamentos online.",
-    },
-    {
-        icon: Handshake,
-        title: "GARANTIA PAG SEGURO!",
-        description: "Pagamento 100% Seguro pela maior plataforma de pagamentos online.",
-    },
     {
         icon: Gamepad2,
         title: "MATERIAL 100% TESTADO E APROVADO!",
