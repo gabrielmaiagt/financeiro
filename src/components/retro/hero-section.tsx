@@ -23,7 +23,7 @@ export function HeroSection({ checkoutUrl, heroImage }: HeroSectionProps) {
       </div>
 
       <div className="container mx-auto px-4 text-center relative z-20">
-        <h1 className="text-4xl md:text-7xl font-black tracking-tighter mb-4 text-white uppercase" style={{ textShadow: '0 4px 8px rgba(0,0,0,0.5)' }}>
+        <h1 className="text-4xl sm:text-5xl md:text-7xl font-black tracking-tighter mb-4 text-white uppercase" style={{ textShadow: '0 4px 8px rgba(0,0,0,0.5)' }}>
           JOGOS RETRÔ
         </h1>
         <p className="max-w-3xl mx-auto text-lg md:text-2xl text-yellow-300 font-bold mb-8 uppercase">
@@ -36,12 +36,12 @@ export function HeroSection({ checkoutUrl, heroImage }: HeroSectionProps) {
                 <p className="text-2xl font-bold text-secondary">DIA DAS CRIANÇAS</p>
             </div>
             <p className="text-lg text-gray-300">De <span className="line-through">R$97,00</span> por apenas</p>
-            <p className="text-6xl md:text-7xl font-black text-yellow-400 my-2">R$29,90</p>
+            <p className="text-5xl sm:text-6xl md:text-7xl font-black text-yellow-400 my-2">R$29,90</p>
             
             <Button
               asChild
               size="lg"
-              className="w-full h-16 text-xl font-bold bg-green-600 hover:bg-green-700 text-white rounded-lg shadow-lg shadow-green-500/30 transition-transform hover:scale-105"
+              className="w-full h-16 text-lg md:text-xl font-bold bg-green-600 hover:bg-green-700 text-white rounded-lg shadow-lg shadow-green-500/30 transition-transform hover:scale-105"
             >
               <a href={checkoutUrl}>QUERO OS JOGOS POR R$29,90</a>
             </Button>
@@ -49,10 +49,10 @@ export function HeroSection({ checkoutUrl, heroImage }: HeroSectionProps) {
         </div>
 
         <div className="max-w-3xl mx-auto mt-10">
-           <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">
+           <h2 className="text-xl md:text-3xl font-bold text-white mb-4">
             Já imaginou voltar no tempo e vivenciar aqueles momentos incríveis jogando os melhores Games do passado?
           </h2>
-          <p className="text-yellow-400 font-semibold text-xl">Você terá Diversão Garantida!!!</p>
+          <p className="text-yellow-400 font-semibold text-lg md:text-xl">Você terá Diversão Garantida!!!</p>
         </div>
       </div>
     </section>

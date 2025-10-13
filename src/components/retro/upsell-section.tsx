@@ -14,27 +14,27 @@ export function UpsellSection({ checkoutUrl }: UpsellSectionProps) {
           <h2 className="text-2xl md:text-3xl font-black text-yellow-400 uppercase my-4">
             QUER ADICIONAR + 1200 JOGOS DE (PLAYSTATION 2) POR + R$19,90?
           </h2>
-          <p className="text-gray-300">
+          <p className="text-gray-300 mb-6">
             Só os jogos de Play 2 custam 69,90, mas adquirindo o combo eles saem por apenas +19,90.
           </p>
 
-          <div className="grid grid-cols-2 gap-4 text-left my-8 max-w-sm mx-auto">
+          <div className="grid grid-cols-2 gap-4 text-left my-8 max-w-sm mx-auto text-sm sm:text-base">
               <div className="flex items-center gap-2"><Check className="text-green-500"/> PC</div>
               <div className="flex items-center gap-2"><Check className="text-green-500"/> NOTEBOOK</div>
               <div className="flex items-center gap-2"><Check className="text-green-500"/> CONSOLE PS2</div>
               <div className="flex items-center gap-2"><Check className="text-green-500"/> BÔNUS PRA CELULAR</div>
           </div>
           
-          <div className="bg-gray-900 rounded-lg p-4 my-6">
-            <p className="text-lg line-through text-gray-500">100.000 Jogos Retrô <span className="text-yellow-400">R$29,90</span></p>
-            <p className="text-lg line-through text-gray-500">+ 1200 Jogos de (PlayStation 2) <span className="text-yellow-400">R$19,90</span></p>
-            <p className="text-3xl font-bold text-white mt-2">Total R$49,80</p>
+          <div className="bg-gray-900 rounded-lg p-4 my-8">
+            <p className="text-base sm:text-lg line-through text-gray-500">100.000 Jogos Retrô <span className="text-yellow-400">R$29,90</span></p>
+            <p className="text-base sm:text-lg line-through text-gray-500">+ 1200 Jogos de (PlayStation 2) <span className="text-yellow-400">R$19,90</span></p>
+            <p className="text-2xl sm:text-3xl font-bold text-white mt-2">Total R$49,80</p>
           </div>
 
           <Button
             asChild
             size="lg"
-            className="w-full h-16 text-xl font-bold bg-secondary hover:bg-red-700 text-white rounded-lg shadow-lg shadow-secondary/30 transition-transform hover:scale-105"
+            className="w-full h-16 text-lg md:text-xl font-bold bg-secondary hover:bg-red-700 text-white rounded-lg shadow-lg shadow-secondary/30 transition-transform hover:scale-105"
           >
             <a href={checkoutUrl}>QUERO O COMBO COMPLETO POR R$49,80</a>
           </Button>
