@@ -1,6 +1,7 @@
 import { CheckCircle, Gamepad2, ShieldCheck, Users, Download, Infinity, Smartphone, MonitorSmartphone, Tv, Gamepad, Puzzle, Star, DownloadCloud, LifeBuoy } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { Button } from "@/components/ui/button";
+import Image from "next/image";
 
 const advantages: { icon: LucideIcon; title: string; }[] = [
     {
@@ -61,6 +62,18 @@ export function AdvantagesSection({ checkoutUrl }: AdvantagesSectionProps) {
             </div>
           ))}
         </div>
+
+        <div className="flex justify-center my-8 md:my-12">
+            <Image
+                src="https://i.postimg.cc/Tw5LFFgQ/Sao-de-25-Mil-Jogos-Retro-2-768x768-1-300x300.webp"
+                alt="Coleção de jogos retrô"
+                width={300}
+                height={300}
+                className="rounded-lg shadow-lg"
+                data-ai-hint="retro games collection"
+            />
+        </div>
+
         <div className="text-center">
             <Button
               asChild

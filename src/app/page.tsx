@@ -34,16 +34,6 @@ export default function Home() {
         <AdvantagesSection checkoutUrl="#oferta" />
         <GameListSection checkoutUrl="#oferta" gameCovers={gameCovers} />
         <TestimonialsSection testimonials={testimonials} checkoutUrl="#oferta" />
-        <div className="flex justify-center py-8 bg-background">
-          <Image
-            src="https://gamestecnologia.com.br/wp-content/uploads/2024/01/Mario-PNG-Download-Image-300x261.png"
-            alt="Mario"
-            width={200}
-            height={174}
-            className="object-contain"
-            data-ai-hint="mario character"
-          />
-        </div>
         <BonusSection checkoutUrl={CHECKOUT_URL} />
         <OfferSection checkoutUrl={CHECKOUT_URL} />
         <UpsellSection checkoutUrl={CHECKOUT_URL_COMBO} />
