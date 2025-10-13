@@ -48,8 +48,10 @@ export function FaqSection({ checkoutUrl }: FaqSectionProps) {
         <h2 className="text-3xl md:text-4xl font-black text-center mb-12 uppercase text-primary">Perguntas Frequentes</h2>
         <Accordion type="single" collapsible className="w-full mb-12">
           {faqs.map((faq, index) => (
-            <AccordionItem key={index} value={`item-${index}`} className="border-b-2 border-border">
-              <AccordionTrigger className="text-base sm:text-lg text-left font-bold text-card-foreground hover:no-underline">{faq.question}</AccordionTrigger>
+            <AccordionItem key={index} value={`item-${index}`} className="border-b border-border/50">
+              <AccordionTrigger className="text-base sm:text-lg text-left font-bold text-card-foreground hover:no-underline">
+                {faq.question}
+              </AccordionTrigger>
               <AccordionContent className="text-sm sm:text-base text-muted-foreground pt-2">
                 {faq.answer}
               </AccordionContent>
