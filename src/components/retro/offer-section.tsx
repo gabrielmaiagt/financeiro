@@ -27,20 +27,20 @@ export function OfferSection({ checkoutUrl }: OfferSectionProps) {
 
           <div className="relative z-10 text-card-foreground">
 
-            <h2 className="text-2xl md:text-3xl font-bold text-center mb-6 flex items-center justify-center gap-2">
-              <Zap className="text-primary" /> E O PREÇO?
+            <h2 className="text-2xl md:text-3xl font-bold text-center mb-6 flex items-center justify-center gap-2 uppercase text-primary">
+              <Zap className="text-primary" /> E o Preço?
             </h2>
 
             <div className="space-y-3 mb-6 text-sm sm:text-base">
                 {includedItems.map(item => (
                     <div key={item.name} className="flex justify-between items-center">
-                        <span className="text-muted-foreground">{item.name}</span>
-                        <span className={`font-semibold ${item.price.startsWith('R$') ? 'text-muted-foreground line-through' : 'text-secondary'}`}>{item.price}</span>
+                        <span className="text-foreground/80">{item.name}</span>
+                        <span className={`font-semibold ${item.price.startsWith('R$') ? 'text-foreground/80 line-through' : 'text-secondary'}`}>{item.price}</span>
                     </div>
                 ))}
                 <div className="flex justify-between items-center pt-2 border-t border-border">
-                    <span className="text-muted-foreground font-bold">Total:</span>
-                    <span className="font-semibold text-muted-foreground line-through">R$176,80</span>
+                    <span className="text-foreground/80 font-bold">Total:</span>
+                    <span className="font-semibold text-foreground/80 line-through">R$176,80</span>
                 </div>
             </div>
 
@@ -60,7 +60,7 @@ export function OfferSection({ checkoutUrl }: OfferSectionProps) {
               asChild
               size="lg"
               variant="secondary"
-              className="w-full h-16 mt-6 text-lg md:text-xl font-bold text-white rounded-lg shadow-lg shadow-secondary/50 transition-transform hover:scale-105"
+              className="w-full h-16 mt-6 text-lg md:text-xl font-bold rounded-lg shadow-lg shadow-secondary/50 transition-transform hover:scale-105"
             >
               <a href={checkoutUrl}>
                 <Download className="mr-2"/>
@@ -68,12 +68,12 @@ export function OfferSection({ checkoutUrl }: OfferSectionProps) {
               </a>
             </Button>
             
-            <div className="text-center text-sm text-muted-foreground mt-4 flex items-center justify-center gap-2">
+            <div className="text-center text-sm text-foreground/80 mt-4 flex items-center justify-center gap-2">
                 <Clock size={16} className="text-secondary"/>
                 <span>Só enquanto durarem as 47 vagas: <span className="font-bold text-secondary tabular-nums">03:52</span></span>
             </div>
 
-            <div className="text-center text-xs text-muted-foreground mt-4 flex items-center justify-center gap-2">
+            <div className="text-center text-xs text-foreground/80 mt-4 flex items-center justify-center gap-2">
                 <Lock size={12}/>
                 <span>PAGAMENTO 100% SEGURO</span>
             </div>
