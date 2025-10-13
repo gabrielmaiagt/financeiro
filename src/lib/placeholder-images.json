@@ -1,34 +1,58 @@
 {
   "placeholderImages": [
     {
-      "id": "hero-disco",
-      "description": "Food being cooked on a plow disc over a fire.",
-      "imageUrl": "https://i.postimg.cc/g21GJCb7/e4784f2723ee89857143e0df83379f9e.jpg",
-      "imageHint": "plow disc cooking"
+      "id": "retro-hero",
+      "description": "Montagem com vários personagens de jogos retrô como Mario, Sonic, Donkey Kong e Pikachu",
+      "imageUrl": "https://i.postimg.cc/8cZ9q4p5/retro-games-og.jpg",
+      "imageHint": "retro games montage"
     },
     {
-      "id": "mockup-kit",
-      "description": "Mockup of an ebook on a tablet and phone showing recipes.",
-      "imageUrl": "https://i.postimg.cc/Y2V7bchC/47cb78244e5373a3a914c9f0f11f7c08.jpg",
-      "imageHint": "ebook mockup"
+      "id": "retro-mockup",
+      "description": "Mockup mostrando os jogos retrô rodando em uma TV, um notebook e um celular",
+      "imageUrl": "https://i.postimg.cc/tJ0GzV3z/retro-mockup.png",
+      "imageHint": "games mockup"
     },
     {
-      "id": "avatar-1",
-      "description": "Generic avatar of a woman",
-      "imageUrl": "https://i.postimg.cc/KYHKNqLS/Captura-de-tela-2025-09-23-190055.png",
-      "imageHint": "woman avatar"
+      "id": "testimonial-1",
+      "description": "Depoimento de cliente em texto",
+      "imageUrl": "https://i.postimg.cc/50p2XJNx/WhatsApp-Image-2022-03-03-at-10-21-43.jpg",
+      "imageHint": "customer testimonial"
     },
     {
-      "id": "avatar-2",
-      "description": "Generic avatar of a woman",
-      "imageUrl": "https://i.postimg.cc/mkRTNCdW/Oncologista-Pamela-Almeida.jpg",
-      "imageHint": "woman avatar"
+      "id": "testimonial-2",
+      "description": "Depoimento de cliente em texto",
+      "imageUrl": "https://i.postimg.cc/L8p5N2xT/WhatsApp-Image-2022-03-03-at-10-21-44-1.jpg",
+      "imageHint": "customer testimonial"
     },
     {
-      "id": "avatar-3",
-      "description": "Generic avatar of a person",
-      "imageUrl": "https://i.postimg.cc/pLgbJKTc/whatsapp-image-2023-12-26-at-13-11-13.avif",
-      "imageHint": "person avatar"
+      "id": "testimonial-3",
+      "description": "Depoimento de cliente em texto",
+      "imageUrl": "https://i.postimg.cc/D03y1qgG/WhatsApp-Image-2022-03-03-at-10-21-44.jpg",
+      "imageHint": "customer testimonial"
+    },
+    {
+      "id": "testimonial-4",
+      "description": "Depoimento de cliente em texto",
+      "imageUrl": "https://i.postimg.cc/PqBYgHxL/WhatsApp-Image-2022-03-03-at-10-21-45-1.jpg",
+      "imageHint": "customer testimonial"
+    },
+    {
+      "id": "game-cover-1",
+      "description": "Capa do jogo Mystical Ninja Starring Goemon",
+      "imageUrl": "https://i.postimg.cc/zX83h9yX/Mystical-Ninja-Starring-Goemon-USA-image.png",
+      "imageHint": "game cover"
+    },
+    {
+      "id": "game-cover-2",
+      "description": "Capa do jogo Madden NFL 2002",
+      "imageUrl": "https://i.postimg.cc/VvP3Sj3p/Madden-NFL-2002-USA-image.png",
+      "imageHint": "game cover"
+    },
+    {
+      "id": "game-cover-3",
+      "description": "Capa do jogo Mario Kart 64",
+      "imageUrl": "https://i.postimg.cc/KYSj3w53/Mario-Kart-64-USA-image-1.png",
+      "imageHint": "game cover"
     }
   ]
 }

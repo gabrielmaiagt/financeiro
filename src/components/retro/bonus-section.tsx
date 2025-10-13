@@ -1,0 +1,54 @@
+import Image from 'next/image';
+import { Button } from "@/components/ui/button";
+import type { ImagePlaceholder } from '@/lib/placeholder-images';
+import { Gift } from 'lucide-react';
+
+type BonusSectionProps = {
+  checkoutUrl: string;
+  mockupImage: ImagePlaceholder;
+}
+
+export function BonusSection({ checkoutUrl, mockupImage }: BonusSectionProps) {
+  const bonuses = [
+    "INSTALAÇÃO EM + 10 DISPOSITIVOS",
+    "ACESSO VITALÍCIO",
+    "ATUALIZAÇÕES FUTURAS PS3,PS4,PS5",
+    "ATUALIZAÇÕES FUTURAS, TODOS XBOX",
+    "E MUITO MAIS...",
+    "GARANTIA ESTENDIDA"
+  ];
+
+  return (
+    <section className="py-12 md:py-24 bg-gray-800">
+      <div className="container mx-auto px-4">
+        <div className="grid md:grid-cols-2 gap-8 md:gap-16 items-center">
+          <div className="order-2 md:order-1 text-center md:text-left">
+            <h2 className="text-3xl md:text-4xl font-black text-yellow-400 uppercase mb-4">Bônus</h2>
+            <p className="text-lg text-white mb-6">Comprando <span className="text-secondary font-bold">Hoje, mas somente hoje!</span> Vamos dar de BRINDE:</p>
+            <div className="space-y-4 mb-8 text-left max-w-md mx-auto md:mx-0">
+              {bonuses.map((bonus, index) => (
+                <div key={index} className="flex items-center gap-3 bg-gray-700/50 p-3 rounded-lg">
+                  <Gift className="size-6 text-yellow-400 flex-shrink-0" />
+                  <span className="text-lg font-semibold text-white">{bonus}</span>
+                </div>
+              ))}
+            </div>
+            <Button asChild size="lg" className="w-full sm:w-auto text-lg h-14 bg-green-600 hover:bg-green-700 text-white font-bold" >
+              <a href={checkoutUrl}>QUERO MEUS BÔNUS AGORA</a>
+            </Button>
+          </div>
+          <div className="order-1 md:order-2 flex justify-center">
+            <Image
+              src={mockupImage.imageUrl}
+              alt={mockupImage.description}
+              data-ai-hint={mockupImage.imageHint}
+              width={500}
+              height={400}
+              className="object-contain"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

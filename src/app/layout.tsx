@@ -1,30 +1,27 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
-import { ClickHandler } from "@/components/click-handler";
-import { PT_Sans } from 'next/font/google';
+import { Roboto } from 'next/font/google';
 
-const ptSans = PT_Sans({
+const roboto = Roboto({
   subsets: ['latin'],
-  weight: ['400'],
-  variable: '--font-pt-sans',
+  weight: ['400', '700', '900'],
+  variable: '--font-roboto',
 });
-
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://i.postimg.cc'),
-  title: '100 Receitas para Disco de Arado — Comida da Roça em 15 min',
-  description: 'Aprenda a fazer comida da roça em menos de 15 minutos, mesmo que você não saiba cozinhar. Receitas testadas, passo a passo e com ingredientes fáceis.',
+  title: 'Jogos Retrô - 100.000 Jogos para Reviver a Nostalgia',
+  description: 'Pacote com 100.000 jogos retrô para PC, Android, TV Box e mais. Reviva os clássicos do Super Nintendo, PS1, N64 e muitos outros.',
   openGraph: {
-    title: '100 Receitas para Disco de Arado — Comida da Roça em 15 min',
-    description: 'Aprenda a fazer comida da roça em menos de 15 minutos, mesmo que você não saiba cozinhar.',
+    title: 'Jogos Retrô - 100.000 Jogos para Reviver a Nostalgia',
+    description: 'A promoção de Dia das Crianças que vai te fazer voltar no tempo!',
     images: [
       {
-        // <!-- VARIÁVEL: OG_IMAGE_URL -->
-        url: 'https://i.postimg.cc/g21GJCb7/e4784f2723ee89857143e0df83379f9e.jpg',
+        url: 'https://i.postimg.cc/8cZ9q4p5/retro-games-og.jpg',
         width: 1200,
         height: 630,
-        alt: 'Prato de comida sendo preparado em um disco de arado.',
+        alt: 'Personagens de jogos retrô como Mario e Sonic.',
       },
     ],
     locale: 'pt_BR',
@@ -38,26 +35,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-BR" className={`${ptSans.variable} scroll-smooth`}>
+    <html lang="pt-BR" className={`${roboto.variable} scroll-smooth`}>
       <head>
         <link rel="preconnect" href="https://i.postimg.cc" />
-        <link rel="preconnect" href="https://cdn.utmify.com.br" />
-        {/* <!-- UTMify --> */}
-        <script dangerouslySetInnerHTML={{ __html: `
-          window.pixelId = "68d34b970a9bd29cad8d1da9";
-          var a = document.createElement("script");
-          a.setAttribute("async", "");
-          a.setAttribute("defer", "");
-          a.setAttribute("src", "https://cdn.utmify.com.br/scripts/pixel/pixel.js");
-          document.head.appendChild(a);
-        `}} />
-        
-        {/* <!-- Meta Pixel Code: SEU_PIXEL_META_AQUI --> */}
       </head>
-      <body className="font-body antialiased">
+      <body className="font-body antialiased bg-gray-900 text-gray-200">
         {children}
         <Toaster />
-        <ClickHandler />
       </body>
     </html>
   );

@@ -1,58 +1,43 @@
-
-import dynamic from 'next/dynamic';
-import { HeroSection } from '@/components/landing/hero-section';
-import { HowItWorksSection } from '@/components/landing/how-it-works-section';
-import { FeaturesSection } from '@/components/landing/features-section';
-import { OfferSection } from '@/components/landing/offer-section';
-import { SiteFooter } from '@/components/landing/footer';
-import { PlaceHolderImages, type ImagePlaceholder } from '@/lib/placeholder-images';
-import { TimerBar } from '@/components/landing/timer-bar';
-
-// Lazy load components that are below the fold
-const GuaranteeSection = dynamic(() =>
-  import('@/components/landing/guarantee-section').then((mod) => mod.GuaranteeSection)
-);
-const FaqSection = dynamic(() =>
-  import('@/components/landing/faq-section').then((mod) => mod.FaqSection)
-);
+import { HeroSection } from '@/components/retro/hero-section';
+import { ConsolesSection } from '@/components/retro/consoles-section';
+import { AdvantagesSection } from '@/components/retro/advantages-section';
+import { BonusSection } from '@/components/retro/bonus-section';
+import { TestimonialsSection } from '@/components/retro/testimonials-section';
+import { FaqSection } from '@/components/retro/faq-section';
+import { SiteFooter } from '@/components/retro/footer';
+import { GameListSection } from '@/components/retro/game-list-section';
+import { UpsellSection } from '@/components/retro/upsell-section';
+import { GuaranteeSection } from '@/components/retro/guarantee-section';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 // --- VARIÁVEIS ---
-const CHECKOUT_URL = "https://seguropagamentos.com.br/arado";
-const WHATSAPP_URL = "https://wa.me/5571991511702?text=Tenho%20d%C3%BAvidas%20sobre%20as%20100%20Receitas";
-const PRECO = "R$ 10,00";
+const CHECKOUT_URL = "#"; // Substituir pelo link de checkout principal
+const CHECKOUT_URL_COMBO = "#"; // Substituir pelo link de checkout do combo
 // -----------------
 
 export default function Home() {
-  const heroImage = PlaceHolderImages.find(p => p.id === 'hero-disco');
-  const mockupImage = PlaceHolderImages.find(p => p.id === 'mockup-kit');
-  const avatars = [
-    PlaceHolderImages.find(p => p.id === 'avatar-1'),
-    PlaceHolderImages.find(p => p.id === 'avatar-2'),
-    PlaceHolderImages.find(p => p.id === 'avatar-3'),
-  ].filter((p): p is ImagePlaceholder => Boolean(p));
+  const heroImage = PlaceHolderImages.find(p => p.id === 'retro-hero');
+  const mockupImage = PlaceHolderImages.find(p => p.id === 'retro-mockup');
+  const testimonials = PlaceHolderImages.filter(p => p.id.startsWith('testimonial-'));
+  const gameCovers = PlaceHolderImages.filter(p => p.id.startsWith('game-cover-'));
 
   return (
-    <div className="flex flex-col min-h-screen bg-background">
-      <TimerBar duration={15 * 60} />
+    <div className="flex flex-col min-h-screen bg-gray-900">
       <main className="flex-1">
         <HeroSection 
-          price={PRECO} 
-          checkoutUrl="#offer-section"
-          heroImage={heroImage!} 
-          avatars={avatars}
+          checkoutUrl={CHECKOUT_URL}
+          heroImage={heroImage!}
         />
-        <HowItWorksSection />
-        <FeaturesSection 
-          checkoutUrl="#offer-section"
-          mockupImage={mockupImage!}
-        />
-        <div id="offer-section">
-          <OfferSection price={PRECO} checkoutUrl={CHECKOUT_URL} />
-        </div>
-        <GuaranteeSection checkoutUrl="#offer-section" />
-        <FaqSection checkoutUrl="#offer-section" whatsappUrl={WHATSAPP_URL} />
+        <ConsolesSection checkoutUrl={CHECKOUT_URL} />
+        <AdvantagesSection />
+        <BonusSection checkoutUrl={CHECKOUT_URL} mockupImage={mockupImage!} />
+        <GuaranteeSection />
+        <TestimonialsSection testimonials={testimonials} />
+        <GameListSection checkoutUrl={CHECKOUT_URL} gameCovers={gameCovers} />
+        <FaqSection checkoutUrl={CHECKOUT_URL} />
+        <UpsellSection checkoutUrl={CHECKOUT_URL_COMBO} />
       </main>
-      <SiteFooter whatsappUrl={WHATSAPP_URL} />
+      <SiteFooter />
     </div>
   );
 }

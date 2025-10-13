@@ -5,29 +5,20 @@ export default {
   content: [
     './src/pages/**/*.{js,ts,jsx,tsx,mdx}',
     './src/components/**/*.{js,ts,jsx,tsx,mdx}',
-    './src/app/**/*.{js,ts,jsx,tsx,mdx}',
+    'src/app/**/*.{js,ts,jsx,tsx,mdx}',
   ],
   theme: {
-    fontSize: {
-      xs: ['0.875rem', { lineHeight: '1.5rem' }],
-      sm: ['1rem', { lineHeight: '1.5rem' }],
-      base: ['1.125rem', { lineHeight: '1.75rem' }],
-      lg: ['1.25rem', { lineHeight: '1.75rem' }],
-      xl: ['1.5rem', { lineHeight: '2rem' }],
-      '2xl': ['1.75rem', { lineHeight: '2rem' }],
-      '3xl': ['2rem', { lineHeight: '2.25rem' }],
-      '4xl': ['2.5rem', { lineHeight: '2.5rem' }],
-      '5xl': ['3.25rem', { lineHeight: '1' }],
-      '6xl': ['4rem', { lineHeight: '1' }],
-      '7xl': ['4.75rem', { lineHeight: '1' }],
-      '8xl': ['6.5rem', { lineHeight: '1' }],
-      '9xl': ['8.25rem', { lineHeight: '1' }],
+    container: {
+      center: true,
+      padding: '1rem',
+      screens: {
+        '2xl': '1200px',
+      },
     },
     extend: {
       fontFamily: {
-        body: ['var(--font-pt-sans)', 'sans-serif'],
-        headline: ['var(--font-pt-sans)', 'sans-serif'],
-        code: ['monospace'],
+        body: ['var(--font-roboto)', 'sans-serif'],
+        headline: ['var(--font-roboto)', 'sans-serif'],
       },
       colors: {
         background: 'hsl(var(--background))',
@@ -63,23 +54,6 @@ export default {
         border: 'hsl(var(--border))',
         input: 'hsl(var(--input))',
         ring: 'hsl(var(--ring))',
-        chart: {
-          '1': 'hsl(var(--chart-1))',
-          '2': 'hsl(var(--chart-2))',
-          '3': 'hsl(var(--chart-3))',
-          '4': 'hsl(var(--chart-4))',
-          '5': 'hsl(var(--chart-5))',
-        },
-        sidebar: {
-          DEFAULT: 'hsl(var(--sidebar-background))',
-          foreground: 'hsl(var(--sidebar-foreground))',
-          primary: 'hsl(var(--sidebar-primary))',
-          'primary-foreground': 'hsl(var(--sidebar-primary-foreground))',
-          accent: 'hsl(var(--sidebar-accent))',
-          'accent-foreground': 'hsl(var(--sidebar-accent-foreground))',
-          border: 'hsl(var(--sidebar-border))',
-          ring: 'hsl(var(--sidebar-ring))',
-        },
       },
       borderRadius: {
         lg: 'var(--radius)',
@@ -103,10 +77,15 @@ export default {
             height: '0',
           },
         },
+        'shine': {
+          'from': { backgroundPosition: '200% 0' },
+          'to': { backgroundPosition: '-200% 0' },
+        }
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
+        'shine': 'shine 2s linear infinite',
       },
     },
   },
