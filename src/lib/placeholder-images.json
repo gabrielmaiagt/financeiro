@@ -37,24 +37,6 @@
       "imageHint": "customer testimonial"
     },
     {
-      "id": "game-cover-1",
-      "description": "Capa do jogo Mystical Ninja Starring Goemon",
-      "imageUrl": "https://i.postimg.cc/zX83h9yX/Mystical-Ninja-Starring-Goemon-USA-image.png",
-      "imageHint": "game cover"
-    },
-    {
-      "id": "game-cover-2",
-      "description": "Capa do jogo Madden NFL 2002",
-      "imageUrl": "https://i.postimg.cc/VvP3Sj3p/Madden-NFL-2002-USA-image.png",
-      "imageHint": "game cover"
-    },
-    {
-      "id": "game-cover-3",
-      "description": "Capa do jogo Mario Kart 64",
-      "imageUrl": "https://i.postimg.cc/KYSj3w53/Mario-Kart-64-USA-image-1.png",
-      "imageHint": "game cover"
-    },
-    {
       "id": "game-cover-4",
       "description": "Capa do jogo Blast Corps",
       "imageUrl": "https://gamestecnologia.com.br/wp-content/uploads/2025/09/Blast-Corps-USA-image-150x150.png",
