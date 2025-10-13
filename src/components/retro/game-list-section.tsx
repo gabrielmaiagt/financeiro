@@ -1,3 +1,5 @@
+"use client";
+
 import Image from 'next/image';
 import type { ImagePlaceholder } from '@/lib/placeholder-images';
 import { Button } from "@/components/ui/button";
