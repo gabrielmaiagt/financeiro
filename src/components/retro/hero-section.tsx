@@ -26,9 +26,20 @@ export function HeroSection({ checkoutUrl, heroImage }: HeroSectionProps) {
         <h1 className="text-4xl sm:text-5xl md:text-7xl font-black tracking-tighter mb-4 text-white uppercase" style={{ textShadow: '0 4px 8px rgba(0,0,0,0.5)' }}>
           JOGOS RETRÔ
         </h1>
-        <p className="max-w-3xl mx-auto text-lg md:text-2xl text-yellow-300 font-bold mb-8 uppercase">
+        <p className="max-w-3xl mx-auto text-lg md:text-2xl text-yellow-300 font-bold mb-4 uppercase">
           REVIVA ESSA NOSTALGIA NOVAMENTE
         </p>
+        
+        <div className="flex justify-center mb-8">
+            <Image 
+                src="https://gamestecnologia.com.br/wp-content/uploads/2024/01/Mario-PNG-Download-Image-300x261.png"
+                alt="Mario"
+                width={200}
+                height={174}
+                className="object-contain"
+                data-ai-hint="mario character"
+            />
+        </div>
 
         <div className="max-w-2xl mx-auto bg-black/50 backdrop-blur-sm border-2 border-yellow-400 rounded-2xl p-6 md:p-8 shadow-lg shadow-yellow-500/20">
             <div className="text-center mb-4">
