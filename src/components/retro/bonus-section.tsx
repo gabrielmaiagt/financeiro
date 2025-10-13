@@ -27,8 +27,8 @@ const bonuses: { icon: LucideIcon; title: string; description: string; value: st
       icon: ShieldCheck,
       title: "Garantia Estendida de 60 Dias",
       description: "Sua satisfação ou seu dinheiro de volta, sem burocracia. O risco é todo nosso.",
-      value: "R$19,90",
-      isExclusive: false,
+      value: "Incalculável",
+      isExclusive: true,
     },
 ];
 
