@@ -1,3 +1,4 @@
+
 import { Button } from "@/components/ui/button";
 import { Check, PlusCircle, Star } from "lucide-react";
 
@@ -31,7 +32,7 @@ export function UpsellSection({ checkoutUrl }: UpsellSectionProps) {
               
               <div className="space-y-2 text-left my-6 max-w-sm mx-auto text-muted-foreground">
                   <div className="flex items-center gap-2"><Check className="text-green-500 size-5"/> Tudo do pacote retrô incluso</div>
-                  <div className="flex items-center gap-2"><Check className="text-green-500 size-5"/> Compatível com PC/Notebook e PS2</div>
+                  <div className="flex items-center gap-2"><Check className="text-green-500 size-5"/> Compatível com PC/Notebook, PS2, Celular e Tablet</div>
                   <div className="flex items-center gap-2"><Check className="text-green-500 size-5"/> Instalação simples • Jogue offline</div>
               </div>
 
