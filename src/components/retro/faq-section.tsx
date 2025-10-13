@@ -4,7 +4,6 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { Button } from "@/components/ui/button";
 
 const faqs = [
   {
@@ -46,7 +45,7 @@ export function FaqSection({ checkoutUrl }: FaqSectionProps) {
     <section className="py-12 md:py-24 bg-card">
       <div className="container mx-auto px-4 max-w-4xl">
         <h2 className="text-3xl md:text-4xl font-black text-center mb-12 uppercase text-primary">Perguntas Frequentes</h2>
-        <Accordion type="single" collapsible className="w-full mb-12">
+        <Accordion type="single" collapsible className="w-full">
           {faqs.map((faq, index) => (
             <AccordionItem key={index} value={`item-${index}`} className="border-b border-border/50">
               <AccordionTrigger className="text-base sm:text-lg text-left font-bold text-card-foreground hover:no-underline">
