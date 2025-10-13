@@ -17,15 +17,28 @@ type TestimonialsSectionProps = {
   checkoutUrl: string;
 }
 
+const demoVideos = [
+  "https://www.youtube.com/embed/cGhzUvlhyZo",
+  "https://www.youtube.com/embed/u8SkwaAuZuk",
+  "https://www.youtube.com/embed/94rRuVqJ9LU",
+]
+
 export function TestimonialsSection({ testimonials, checkoutUrl }: TestimonialsSectionProps) {
   return (
     <section className="py-12 md:py-20 bg-card">
       <div className="container mx-auto px-4">
         <h2 className="text-3xl md:text-4xl font-black text-primary uppercase text-center mb-10">Vídeos Demonstrativos</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto mb-16">
-            {[1, 2].map(i => (
-                <div key={i} className="aspect-video bg-background rounded-lg flex items-center justify-center border-2 border-border">
-                    <PlayCircle className="size-16 text-muted-foreground" />
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto mb-16">
+            {demoVideos.map((videoSrc, index) => (
+                <div key={index} className="aspect-video bg-background rounded-lg overflow-hidden border-2 border-border">
+                    <iframe
+                      src={videoSrc}
+                      title={`Vídeo Demonstrativo ${index + 1}`}
+                      frameBorder="0"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
+                      className="w-full h-full"
+                    ></iframe>
                 </div>
             ))}
         </div>
