@@ -1,7 +1,6 @@
 import { HeroSection } from '@/components/retro/hero-section';
 import { ConsolesSection } from '@/components/retro/consoles-section';
 import { AdvantagesSection } from '@/components/retro/advantages-section';
-import { BonusSection } from '@/components/retro/bonus-section';
 import { TestimonialsSection } from '@/components/retro/testimonials-section';
 import { FaqSection } from '@/components/retro/faq-section';
 import { SiteFooter } from '@/components/retro/footer';
@@ -18,7 +17,6 @@ const CHECKOUT_URL_COMBO = "#"; // Substituir pelo link de checkout do combo
 
 export default function Home() {
   const heroImage = PlaceHolderImages.find(p => p.id === 'retro-hero');
-  const mockupImage = PlaceHolderImages.find(p => p.id === 'retro-mockup');
   const testimonials = PlaceHolderImages.filter(p => p.id.startsWith('testimonial-'));
   const gameCovers = PlaceHolderImages.filter(p => p.id.startsWith('game-cover-'));
 
@@ -31,7 +29,6 @@ export default function Home() {
         />
         <ConsolesSection checkoutUrl="#oferta" />
         <AdvantagesSection checkoutUrl="#oferta" />
-        <BonusSection checkoutUrl="#oferta" mockupImage={mockupImage!} />
         <GameListSection checkoutUrl="#oferta" gameCovers={gameCovers} />
         <TestimonialsSection testimonials={testimonials} checkoutUrl="#oferta" />
         <OfferSection checkoutUrl={CHECKOUT_URL} />
