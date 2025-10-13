@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import type { ImagePlaceholder } from '@/lib/placeholder-images';
+import { Button } from '@/components/ui/button';
 
 type HeroSectionProps = {
   checkoutUrl: string;
@@ -43,7 +44,14 @@ export function HeroSection({ checkoutUrl, heroImage }: HeroSectionProps) {
            <h2 className="text-xl md:text-3xl font-bold text-white mb-4">
             Já imaginou voltar no tempo e vivenciar aqueles momentos incríveis jogando os melhores Games do passado?
           </h2>
-          <p className="text-yellow-400 font-semibold text-lg md:text-xl">Você terá Diversão Garantida!!!</p>
+          <p className="text-yellow-400 font-semibold text-lg md:text-xl mb-8">Você terá Diversão Garantida!!!</p>
+          <Button
+            asChild
+            size="lg"
+            className="w-full max-w-md mx-auto h-16 text-lg sm:text-xl font-bold bg-green-600 hover:bg-green-700 text-white rounded-lg shadow-lg shadow-green-500/30 transition-transform hover:scale-105"
+          >
+            <a href={checkoutUrl}>QUERO OS JOGOS POR R$29,90</a>
+          </Button>
         </div>
       </div>
     </section>
