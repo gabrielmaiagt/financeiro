@@ -25,11 +25,11 @@ export function BonusSection({ checkoutUrl, mockupImage }: BonusSectionProps) {
           <div className="text-center md:text-left">
              <div className="flex justify-center md:hidden mb-8">
               <Image
-                src={mockupImage.imageUrl}
-                alt={mockupImage.description}
-                data-ai-hint={mockupImage.imageHint}
-                width={500}
-                height={400}
+                src="https://gamestecnologia.com.br/wp-content/uploads/2024/01/Mario-PNG-Download-Image-300x261.png"
+                alt="Mario"
+                data-ai-hint="mario character"
+                width={200}
+                height={174}
                 className="object-contain"
               />
             </div>
@@ -53,11 +53,11 @@ export function BonusSection({ checkoutUrl, mockupImage }: BonusSectionProps) {
           </div>
           <div className="hidden md:flex justify-center">
             <Image
-              src={mockupImage.imageUrl}
-              alt={mockupImage.description}
-              data-ai-hint={mockupImage.imageHint}
-              width={500}
-              height={400}
+              src="https://gamestecnologia.com.br/wp-content/uploads/2024/01/Mario-PNG-Download-Image-300x261.png"
+              alt="Mario"
+              data-ai-hint="mario character"
+              width={300}
+              height={261}
               className="object-contain"
             />
           </div>
