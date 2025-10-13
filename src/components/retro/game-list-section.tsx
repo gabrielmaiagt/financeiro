@@ -1,6 +1,12 @@
 import Image from 'next/image';
 import type { ImagePlaceholder } from '@/lib/placeholder-images';
 import { Button } from "@/components/ui/button";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+} from "@/components/ui/carousel";
+import Autoplay from "embla-carousel-autoplay";
 
 type GameListSectionProps = {
   checkoutUrl: string;
@@ -12,20 +18,38 @@ export function GameListSection({ checkoutUrl, gameCovers }: GameListSectionProp
     <section className="py-12 md:py-20 bg-background">
       <div className="container mx-auto px-4 text-center">
         <h2 className="text-3xl md:text-4xl font-black text-primary uppercase mb-10">Lista de Alguns Jogos</h2>
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 md:gap-6 max-w-2xl mx-auto">
-          {gameCovers.map((cover, index) => (
-            <div key={index} className="rounded-lg overflow-hidden shadow-lg border-2 border-border">
-              <Image
-                src={cover.imageUrl}
-                alt={cover.description}
-                data-ai-hint={cover.imageHint}
-                width={200}
-                height={150}
-                className="w-full h-auto object-cover"
-              />
-            </div>
-          ))}
-        </div>
+
+        <Carousel
+          plugins={[
+            Autoplay({
+              delay: 2000,
+              stopOnInteraction: true,
+            }),
+          ]}
+          opts={{
+            align: "start",
+            loop: true,
+          }}
+          className="w-full max-w-6xl mx-auto"
+        >
+          <CarouselContent className="-ml-4">
+            {gameCovers.map((cover, index) => (
+              <CarouselItem key={index} className="pl-4 basis-1/2 sm:basis-1/3 md:basis-1/4 lg:basis-1/5 xl:basis-1/6">
+                <div className="rounded-lg overflow-hidden shadow-lg border-2 border-border">
+                  <Image
+                    src={cover.imageUrl}
+                    alt={cover.description}
+                    data-ai-hint={cover.imageHint}
+                    width={200}
+                    height={150}
+                    className="w-full h-auto object-cover aspect-[3/4]"
+                  />
+                </div>
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+        </Carousel>
+
         <Button variant="link" className="text-primary hover:text-primary/80 text-base sm:text-lg mt-8">
           CLIQUE AQUI PARA VER A LISTA DE MAIS JOGOS
         </Button>
