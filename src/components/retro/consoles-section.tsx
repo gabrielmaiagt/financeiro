@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button";
+import { Gamepad } from "lucide-react";
 import Image from "next/image";
 
 const consoles = [
@@ -42,7 +43,10 @@ export function ConsolesSection({ checkoutUrl }: ConsolesSectionProps) {
           </div>
         </div>
 
-        <h2 className="text-3xl md:text-4xl font-black text-primary uppercase mb-8">Mais Famosos</h2>
+        <h2 className="text-3xl md:text-4xl font-black text-primary uppercase mb-8 flex items-center justify-center gap-3">
+          <Gamepad className="size-8"/>
+          Mais Famosos
+        </h2>
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 md:gap-4 max-w-4xl mx-auto mb-10">
           {consoles.map((consoleName, index) => (
             <div key={index} className="border border-primary/30 bg-transparent text-primary font-semibold py-2 px-4 rounded-lg text-xs sm:text-sm shadow-lg shadow-primary/10 transition-all hover:bg-primary/10 hover:shadow-primary/30 hover:scale-105">
