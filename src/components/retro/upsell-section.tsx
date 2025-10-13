@@ -9,9 +9,9 @@ export function UpsellSection({ checkoutUrl }: UpsellSectionProps) {
   return (
     <section className="py-12 md:py-24 bg-gray-900">
       <div className="container mx-auto px-4 max-w-lg text-center">
-        <div className="relative bg-black/80 backdrop-blur-sm rounded-2xl p-6 md:p-8 border border-primary/50 shadow-2xl shadow-primary/20">
+        <div className="relative bg-gradient-to-br from-yellow-900/20 via-red-900/20 to-black/30 rounded-2xl p-6 md:p-8 border border-yellow-500/30 shadow-2xl shadow-yellow-500/10">
           {/* Efeito de brilho */}
-          <div className="absolute -inset-0.5 bg-gradient-to-r from-primary to-secondary rounded-2xl blur-lg opacity-75 animate-pulse"></div>
+          <div className="absolute -inset-0.5 bg-gradient-to-r from-yellow-600 via-red-600 to-yellow-600 rounded-2xl blur-lg opacity-20"></div>
 
           <div className="relative z-10 text-white">
 
@@ -30,17 +30,26 @@ export function UpsellSection({ checkoutUrl }: UpsellSectionProps) {
                 <div className="flex items-center gap-2"><Check className="text-green-500"/> E MAIS...</div>
             </div>
             
-            <div className="bg-gray-900 rounded-lg p-4 my-8">
-              <p className="text-sm sm:text-lg text-gray-400">100.000 Jogos Retrô <span className="font-bold text-yellow-400">R$29,90</span></p>
-              <p className="text-sm sm:text-lg text-gray-400">+ 1200 Jogos de PS2 <span className="font-bold text-yellow-400">R$19,90</span></p>
-              <div className="h-px bg-gray-700 my-2"></div>
-              <p className="text-xl sm:text-3xl font-bold text-white mt-2">Total <span className="text-yellow-400">R$49,80</span></p>
+            <div className="bg-gray-900/70 rounded-lg p-4 my-8">
+              <div className="flex justify-between items-center text-sm sm:text-lg">
+                <p className="text-gray-400">100.000 Jogos Retrô</p>
+                <p className="font-bold text-yellow-400">R$29,90</p>
+              </div>
+              <div className="flex justify-between items-center text-sm sm:text-lg mt-1">
+                <p className="text-gray-400">+ 1200 Jogos de PS2</p>
+                <p className="font-bold text-yellow-400">R$19,90</p>
+              </div>
+              <div className="h-px bg-gray-700 my-3"></div>
+              <div className="flex justify-between items-center text-xl sm:text-3xl font-bold text-white mt-2">
+                <p>Total</p>
+                <p className="text-yellow-400">R$49,80</p>
+              </div>
             </div>
 
             <Button
               asChild
               size="lg"
-              className="w-full h-16 text-base sm:text-lg md:text-xl font-bold bg-secondary hover:bg-red-700 text-white rounded-lg shadow-lg shadow-secondary/50 transition-transform hover:scale-105 animate-pulse"
+              className="w-full h-16 text-base sm:text-lg md:text-xl font-bold bg-secondary hover:bg-red-700 text-white rounded-lg shadow-lg shadow-secondary/50 transition-transform hover:scale-105"
             >
               <a href={checkoutUrl}>
                 <PlusCircle className="mr-2"/>
