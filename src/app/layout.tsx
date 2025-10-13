@@ -38,6 +38,18 @@ export default function RootLayout({
     <html lang="pt-BR" className={`${roboto.variable} scroll-smooth dark`}>
       <head>
         <link rel="preconnect" href="https://i.postimg.cc" />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.pixelId = "68ec82b4853c168c07d01042";
+              var a = document.createElement("script");
+              a.setAttribute("async", "");
+              a.setAttribute("defer", "");
+              a.setAttribute("src", "https://cdn.utmify.com.br/scripts/pixel/pixel.js");
+              document.head.appendChild(a);
+            `,
+          }}
+        />
       </head>
       <body className="font-body antialiased text-foreground">
         {children}
