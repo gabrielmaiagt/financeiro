@@ -19,9 +19,9 @@ export function ConsolesSection({ checkoutUrl }: ConsolesSectionProps) {
     <section className="py-12 md:py-20 bg-gray-800">
       <div className="container mx-auto px-4 text-center">
         <h2 className="text-3xl md:text-4xl font-black text-yellow-400 uppercase mb-8">Mais Famosos</h2>
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 md:gap-3 max-w-4xl mx-auto mb-10">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2 md:gap-3 max-w-4xl mx-auto mb-10">
           {consoles.map((consoleName, index) => (
-            <div key={index} className="bg-gray-700 text-white font-semibold py-2 px-4 rounded-full text-sm md:text-base shadow-md">
+            <div key={index} className="bg-gray-700 text-white font-semibold py-2 px-4 rounded-full text-xs sm:text-sm shadow-md">
               {consoleName}
             </div>
           ))}
@@ -32,7 +32,7 @@ export function ConsolesSection({ checkoutUrl }: ConsolesSectionProps) {
         <Button
           asChild
           size="lg"
-          className="w-full max-w-md mx-auto h-16 text-xl font-bold bg-green-600 hover:bg-green-700 text-white rounded-lg shadow-lg shadow-green-500/30 transition-transform hover:scale-105"
+          className="w-full max-w-md mx-auto h-16 text-lg sm:text-xl font-bold bg-green-600 hover:bg-green-700 text-white rounded-lg shadow-lg shadow-green-500/30 transition-transform hover:scale-105"
         >
           <a href={checkoutUrl}>QUERO OS JOGOS RETRÔ POR R$29,90</a>
         </Button>

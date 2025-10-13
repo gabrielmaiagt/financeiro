@@ -20,7 +20,7 @@ export function AdvantagesSection() {
           {advantages.map((advantage, index) => (
             <div key={index} className="flex items-center gap-3">
               <CheckCircle className="size-6 text-green-500 flex-shrink-0" />
-              <span className="font-semibold text-white">{advantage}</span>
+              <span className="font-semibold text-white text-sm sm:text-base">{advantage}</span>
             </div>
           ))}
         </div>

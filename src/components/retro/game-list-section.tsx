@@ -26,14 +26,14 @@ export function GameListSection({ checkoutUrl, gameCovers }: GameListSectionProp
             </div>
           ))}
         </div>
-        <Button variant="link" className="text-yellow-400 hover:text-yellow-300 text-lg mt-8">
+        <Button variant="link" className="text-yellow-400 hover:text-yellow-300 text-base sm:text-lg mt-8">
           CLIQUE AQUI PARA VER A LISTA DE MAIS JOGOS
         </Button>
         <div className="mt-10">
           <Button
             asChild
             size="lg"
-            className="w-full max-w-md mx-auto h-16 text-xl font-bold bg-green-600 hover:bg-green-700 text-white rounded-lg shadow-lg shadow-green-500/30 transition-transform hover:scale-105"
+            className="w-full max-w-md mx-auto h-16 text-lg sm:text-xl font-bold bg-green-600 hover:bg-green-700 text-white rounded-lg shadow-lg shadow-green-500/30 transition-transform hover:scale-105"
           >
             <a href={checkoutUrl}>QUERO OS JOGOS RETRÔ POR R$29,90</a>
           </Button>
