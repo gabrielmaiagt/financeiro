@@ -21,21 +21,21 @@ export function OfferSection({ checkoutUrl }: OfferSectionProps) {
       <div className="container mx-auto px-4">
         
         {/* Card de Oferta */}
-        <div className="relative max-w-lg mx-auto bg-card rounded-2xl p-6 md:p-8 border border-secondary/50 shadow-2xl shadow-secondary/20">
+        <div className="relative max-w-lg mx-auto bg-card rounded-2xl p-6 md:p-8 border border-primary/20 shadow-xl shadow-primary/10">
           {/* Efeito de brilho */}
-          <div className="absolute -inset-0.5 bg-gradient-to-r from-secondary to-purple-600 rounded-2xl blur-lg opacity-75"></div>
+          <div className="absolute -inset-0.5 bg-gradient-to-r from-primary to-purple-600 rounded-2xl blur-lg opacity-30"></div>
 
           <div className="relative z-10 text-card-foreground">
 
             <h2 className="text-2xl md:text-3xl font-bold text-center mb-6 flex items-center justify-center gap-2 uppercase text-primary">
-              <Zap className="text-primary" /> E o Preço?
+              <Zap className="text-primary" /> Oferta Principal
             </h2>
 
             <div className="space-y-3 mb-6 text-sm sm:text-base">
                 {includedItems.map(item => (
                     <div key={item.name} className="flex justify-between items-center">
                         <span className="text-foreground/80">{item.name}</span>
-                        <span className={`font-semibold ${item.price.startsWith('R$') ? 'text-foreground/80 line-through' : 'text-secondary'}`}>{item.price}</span>
+                        <span className={`font-semibold ${item.price.startsWith('R$') ? 'text-foreground/80 line-through' : 'text-primary'}`}>{item.price}</span>
                     </div>
                 ))}
                 <div className="flex justify-between items-center pt-2 border-t border-border">
@@ -46,21 +46,21 @@ export function OfferSection({ checkoutUrl }: OfferSectionProps) {
 
             <div className="text-center mb-4">
                 <p className="text-lg font-bold text-primary uppercase flex items-center justify-center gap-2"><Gift size={20}/> HOJE POR APENAS:</p>
-                <p className="text-6xl sm:text-7xl font-black text-secondary my-2">R$29,90</p>
+                <p className="text-6xl sm:text-7xl font-black text-primary my-2">R$29,90</p>
             </div>
             
             <div className="w-full px-2 sm:px-4">
               <div className="text-center text-xs text-primary mb-1">
                 <span>47 de 100 acessos disponíveis</span>
               </div>
-              <Progress value={47} className="h-2 bg-secondary/30" indicatorClassName="bg-secondary" />
+              <Progress value={47} className="h-2 bg-primary/30" indicatorClassName="bg-primary" />
             </div>
 
             <Button
               asChild
               size="lg"
-              variant="secondary"
-              className="w-full h-16 mt-6 text-lg md:text-xl font-bold rounded-lg shadow-lg shadow-secondary/50 transition-transform hover:scale-105"
+              variant="default"
+              className="w-full h-16 mt-6 text-lg md:text-xl font-bold rounded-lg shadow-lg shadow-primary/50 transition-transform hover:scale-105"
             >
               <a href={checkoutUrl}>
                 <Download className="mr-2"/>
@@ -69,8 +69,8 @@ export function OfferSection({ checkoutUrl }: OfferSectionProps) {
             </Button>
             
             <div className="text-center text-sm text-foreground/80 mt-4 flex items-center justify-center gap-2">
-                <Clock size={16} className="text-secondary"/>
-                <span>Só enquanto durarem as 47 vagas: <span className="font-bold text-secondary tabular-nums">03:52</span></span>
+                <Clock size={16} className="text-primary"/>
+                <span>Só enquanto durarem as 47 vagas: <span className="font-bold text-primary tabular-nums">03:52</span></span>
             </div>
 
             <div className="text-center text-xs text-foreground/80 mt-4 flex items-center justify-center gap-2">
