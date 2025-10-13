@@ -53,6 +53,96 @@
       "description": "Capa do jogo Mario Kart 64",
       "imageUrl": "https://i.postimg.cc/KYSj3w53/Mario-Kart-64-USA-image-1.png",
       "imageHint": "game cover"
+    },
+    {
+      "id": "game-cover-4",
+      "description": "Capa do jogo Blast Corps",
+      "imageUrl": "https://gamestecnologia.com.br/wp-content/uploads/2025/09/Blast-Corps-USA-image-150x150.png",
+      "imageHint": "game cover"
+    },
+    {
+      "id": "game-cover-5",
+      "description": "Capa do jogo Bassmasters 2000",
+      "imageUrl": "https://gamestecnologia.com.br/wp-content/uploads/2025/09/Bassmasters-2000-USA-image-150x150.png",
+      "imageHint": "game cover"
+    },
+    {
+      "id": "game-cover-6",
+      "description": "Capa do jogo Banjo-Tooie",
+      "imageUrl": "https://gamestecnologia.com.br/wp-content/uploads/2025/09/Banjo-Tooie-USA-image-150x150.png",
+      "imageHint": "game cover"
+    },
+    {
+      "id": "game-cover-7",
+      "description": "Capa do jogo Automobili Lamborghini",
+      "imageUrl": "https://gamestecnologia.com.br/wp-content/uploads/2025/09/Automobili-Lamborghini-USA-image-150x150.png",
+      "imageHint": "game cover"
+    },
+    {
+      "id": "game-cover-8",
+      "description": "Capa do jogo Asteroids Hyper 64",
+      "imageUrl": "https://gamestecnologia.com.br/wp-content/uploads/2025/09/Asteroids-Hyper-64-USA-image-150x150.png",
+      "imageHint": "game cover"
+    },
+    {
+      "id": "game-cover-9",
+      "description": "Capa do jogo All-Star Baseball 2000",
+      "imageUrl": "https://gamestecnologia.com.br/wp-content/uploads/2025/09/All-Star-Baseball-2000-USA-image-150x150.png",
+      "imageHint": "game cover"
+    },
+    {
+      "id": "game-cover-10",
+      "description": "Capa do jogo 007: The World Is Not Enough",
+      "imageUrl": "https://gamestecnologia.com.br/wp-content/uploads/2025/09/007-The-World-Is-Not-Enough-USA-image-2-150x150.png",
+      "imageHint": "game cover"
+    },
+    {
+      "id": "game-cover-11",
+      "description": "Capa do jogo 1080 Snowboarding",
+      "imageUrl": "https://gamestecnologia.com.br/wp-content/uploads/2025/09/1080-TenEighty-Snowboarding-Japan-USA-EnJa-image-150x150.png",
+      "imageHint": "game cover"
+    },
+    {
+      "id": "game-cover-12",
+      "description": "Capa do jogo 007: Tomorrow Never Dies",
+      "imageUrl": "https://gamestecnologia.com.br/wp-content/uploads/2025/09/007-Tomorrow-Never-Dies-image-1-150x150.png",
+      "imageHint": "game cover"
+    },
+    {
+      "id": "game-cover-13",
+      "description": "Capa do jogo Gran Turismo",
+      "imageUrl": "https://gamestecnologia.com.br/wp-content/uploads/2025/09/Gran-Turismo-image-150x150.png",
+      "imageHint": "game cover"
+    },
+    {
+      "id": "game-cover-14",
+      "description": "Capa do jogo Grand Theft Auto 2",
+      "imageUrl": "https://gamestecnologia.com.br/wp-content/uploads/2025/09/Grand-Theft-Auto-2-image-150x150.png",
+      "imageHint": "game cover"
+    },
+    {
+      "id": "game-cover-15",
+      "description": "Capa do jogo ISS Pro Evolution",
+      "imageUrl": "https://gamestecnologia.com.br/wp-content/uploads/2025/09/ISS-Pro-Evolution-image-150x150.png",
+      "imageHint": "game cover"
+    },
+    {
+      "id": "game-cover-16",
+      "description": "Capa do jogo Gex 3: Deep Cover Gecko",
+      "imageUrl": "https://gamestecnologia.com.br/wp-content/uploads/2025/09/Gex-3-Deep-Cover-Gecko-image-150x150.png",
+      "imageHint": "game cover"
+    },
+    {
+      "id": "game-cover-17",
+      "description": "Capa do jogo Front Mission 3",
+      "imageUrl": "https://gamestecnologia.com.br/wp-content/uploads/2025/09/Front-Mission-3-image-150x150.png",
+      "imageHint": "game cover"
+    },
+    {
+      "id": "game-cover-18",
+      "description": "Capa do jogo Final Fantasy VIII",
+      "imageUrl": "https://gamestecnologia.com.br/wp-content/uploads/2025/09/Final-Fantasy-VIII-image-150x150.png",
+      "imageHint": "game cover"
     }
   ]
 }
