@@ -81,7 +81,7 @@ export default {
           '0%': { backgroundPosition: '200% 0' },
           '100%': { backgroundPosition: '-200% 0' },
         },
-        'gradient-animation': {
+        'gradient': {
           '0%': { backgroundPosition: '0% 50%' },
           '50%': { backgroundPosition: '100% 50%' },
           '100%': { backgroundPosition: '0% 50%' },
@@ -91,11 +91,8 @@ export default {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
         'shine': 'shine 4s linear infinite',
-        'gradient': 'gradient-animation 15s ease infinite',
+        'gradient': 'gradient 15s ease infinite',
       },
-      backgroundSize: {
-        '400%': '400% 400%',
-      }
     },
   },
   plugins: [require('tailwindcss-animate')],
