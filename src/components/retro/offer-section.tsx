@@ -6,7 +6,7 @@ type OfferSectionProps = {
 
 export function OfferSection({ checkoutUrl }: OfferSectionProps) {
   return (
-    <section className="py-12 md:py-20 bg-gray-900">
+    <section id="oferta" className="py-12 md:py-20 bg-gray-900 scroll-mt-20">
       <div className="container mx-auto px-4">
         <div className="max-w-2xl mx-auto bg-black/50 backdrop-blur-sm border-2 border-yellow-400 rounded-2xl p-6 md:p-8 shadow-lg shadow-yellow-500/20">
           <div className="text-center mb-4">

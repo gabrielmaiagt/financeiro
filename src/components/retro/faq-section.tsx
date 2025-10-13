@@ -37,7 +37,11 @@ const faqs = [
   }
 ];
 
-export function FaqSection() {
+type FaqSectionProps = {
+  checkoutUrl: string;
+};
+
+export function FaqSection({ checkoutUrl }: FaqSectionProps) {
   return (
     <section className="py-12 md:py-24 bg-gray-800">
       <div className="container mx-auto px-4 max-w-4xl">
@@ -52,6 +56,15 @@ export function FaqSection() {
             </AccordionItem>
           ))}
         </Accordion>
+        <div className="text-center">
+            <Button
+              asChild
+              size="lg"
+              className="w-full max-w-md mx-auto h-16 text-lg sm:text-xl font-bold bg-green-600 hover:bg-green-700 text-white rounded-lg shadow-lg shadow-green-500/30 transition-transform hover:scale-105"
+            >
+              <a href={checkoutUrl}>QUERO OS JOGOS RETRÔ POR R$29,90</a>
+            </Button>
+        </div>
       </div>
     </section>
   );

@@ -29,15 +29,15 @@ export default function Home() {
           checkoutUrl={CHECKOUT_URL}
           heroImage={heroImage!}
         />
-        <ConsolesSection checkoutUrl={CHECKOUT_URL} />
-        <AdvantagesSection />
-        <BonusSection checkoutUrl={CHECKOUT_URL} mockupImage={mockupImage!} />
-        <GameListSection checkoutUrl={CHECKOUT_URL} gameCovers={gameCovers} />
-        <TestimonialsSection testimonials={testimonials} />
+        <ConsolesSection checkoutUrl="#oferta" />
+        <AdvantagesSection checkoutUrl="#oferta" />
+        <BonusSection checkoutUrl="#oferta" mockupImage={mockupImage!} />
+        <GameListSection checkoutUrl="#oferta" gameCovers={gameCovers} />
+        <TestimonialsSection testimonials={testimonials} checkoutUrl="#oferta" />
         <OfferSection checkoutUrl={CHECKOUT_URL} />
         <UpsellSection checkoutUrl={CHECKOUT_URL_COMBO} />
         <GuaranteeSection />
-        <FaqSection />
+        <FaqSection checkoutUrl="#oferta" />
       </main>
       <SiteFooter />
     </div>

@@ -2,12 +2,14 @@ import Image from 'next/image';
 import type { ImagePlaceholder } from '@/lib/placeholder-images';
 import { Card, CardContent } from "@/components/ui/card";
 import { PlayCircle } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 
 type TestimonialsSectionProps = {
   testimonials: ImagePlaceholder[];
+  checkoutUrl: string;
 }
 
-export function TestimonialsSection({ testimonials }: TestimonialsSectionProps) {
+export function TestimonialsSection({ testimonials, checkoutUrl }: TestimonialsSectionProps) {
   return (
     <section className="py-12 md:py-20 bg-gray-800">
       <div className="container mx-auto px-4">
@@ -36,6 +38,15 @@ export function TestimonialsSection({ testimonials }: TestimonialsSectionProps) 
               </CardContent>
             </Card>
           ))}
+        </div>
+        <div className="text-center mt-12">
+            <Button
+              asChild
+              size="lg"
+              className="w-full max-w-md mx-auto h-16 text-lg sm:text-xl font-bold bg-green-600 hover:bg-green-700 text-white rounded-lg shadow-lg shadow-green-500/30 transition-transform hover:scale-105"
+            >
+              <a href={checkoutUrl}>QUERO OS JOGOS RETRÔ POR R$29,90</a>
+            </Button>
         </div>
       </div>
     </section>

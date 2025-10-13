@@ -29,7 +29,7 @@ export function BonusSection({ checkoutUrl, mockupImage }: BonusSectionProps) {
               {bonuses.map((bonus, index) => (
                 <div key={index} className="flex items-center gap-3 bg-gray-700/50 p-3 rounded-lg">
                   <Gift className="size-6 text-yellow-400 flex-shrink-0" />
-                  <span className="text-sm sm:text-base font-semibold text-white">{bonus}</span>
+                  <span className="flex-1 text-sm sm:text-base font-semibold text-white">{bonus}</span>
                 </div>
               ))}
             </div>
