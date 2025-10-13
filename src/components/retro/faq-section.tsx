@@ -45,7 +45,7 @@ export function FaqSection({ checkoutUrl }: FaqSectionProps) {
   return (
     <section className="py-12 md:py-24 bg-gray-800">
       <div className="container mx-auto px-4 max-w-4xl">
-        <h2 className="text-3xl md:text-4xl font-black text-center mb-12 uppercase text-yellow-400 shine-effect bg-gradient-to-r from-yellow-300 via-yellow-500 to-yellow-300">Perguntas Frequentes</h2>
+        <h2 className="text-3xl md:text-4xl font-black text-center mb-12 uppercase text-yellow-400">Perguntas Frequentes</h2>
         <Accordion type="single" collapsible className="w-full mb-12">
           {faqs.map((faq, index) => (
             <AccordionItem key={index} value={`item-${index}`} className="border-b-2 border-gray-700">

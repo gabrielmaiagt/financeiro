@@ -22,7 +22,7 @@ export function HeroSection({ checkoutUrl, heroImage }: HeroSectionProps) {
       </div>
 
       <div className="container mx-auto px-4 text-center relative z-20">
-        <h1 className="text-4xl sm:text-5xl md:text-7xl font-black tracking-tighter mb-4 text-white uppercase shine-effect bg-gradient-to-r from-yellow-300 via-yellow-500 to-yellow-300 bg-clip-text text-transparent">
+        <h1 className="text-4xl sm:text-5xl md:text-7xl font-black tracking-tighter mb-4 text-white uppercase bg-clip-text text-transparent bg-gradient-to-r from-yellow-300 via-yellow-500 to-yellow-300">
           JOGOS RETRÔ
         </h1>
         <p className="max-w-3xl mx-auto text-lg md:text-2xl text-yellow-300 font-bold mb-4 uppercase">

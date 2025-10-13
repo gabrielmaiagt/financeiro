@@ -11,7 +11,7 @@ export function GameListSection({ checkoutUrl, gameCovers }: GameListSectionProp
   return (
     <section className="py-12 md:py-20 bg-gray-900">
       <div className="container mx-auto px-4 text-center">
-        <h2 className="text-3xl md:text-4xl font-black text-yellow-400 uppercase mb-10 shine-effect bg-gradient-to-r from-yellow-300 via-yellow-500 to-yellow-300">Lista de Alguns Jogos</h2>
+        <h2 className="text-3xl md:text-4xl font-black text-yellow-400 uppercase mb-10">Lista de Alguns Jogos</h2>
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 md:gap-6 max-w-2xl mx-auto">
           {gameCovers.map((cover, index) => (
             <div key={index} className="rounded-lg overflow-hidden shadow-lg border-2 border-gray-700">
