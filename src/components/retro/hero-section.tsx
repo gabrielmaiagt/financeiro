@@ -22,7 +22,7 @@ export function HeroSection({ checkoutUrl, heroImage }: HeroSectionProps) {
       </div>
 
       <div className="container mx-auto px-4 text-center relative z-20">
-        <h1 className="text-4xl sm:text-5xl md:text-7xl font-black tracking-tighter mb-4 text-card-foreground uppercase bg-clip-text text-transparent bg-gradient-to-r from-primary via-yellow-500 to-primary">
+        <h1 className="text-4xl sm:text-5xl md:text-7xl font-black tracking-tighter mb-4 text-card-foreground uppercase bg-clip-text text-transparent bg-gradient-to-b from-primary via-yellow-300 to-primary">
           JOGOS RETRÔ
         </h1>
         <p className="max-w-3xl mx-auto text-lg md:text-2xl text-primary font-bold mb-4 uppercase">
@@ -48,7 +48,8 @@ export function HeroSection({ checkoutUrl, heroImage }: HeroSectionProps) {
           <Button
             asChild
             size="lg"
-            className="w-full sm:w-auto h-16 text-lg sm:text-xl font-bold bg-green-600 hover:bg-green-700 text-white rounded-lg shadow-lg shadow-green-500/50 transition-transform hover:scale-105"
+            variant="secondary"
+            className="w-full sm:w-auto h-16 text-lg sm:text-xl font-bold rounded-lg shadow-lg shadow-secondary/50 transition-transform hover:scale-105"
           >
             <a href={checkoutUrl}>QUERO OS JOGOS POR R$29,90</a>
           </Button>

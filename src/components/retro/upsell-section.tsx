@@ -11,7 +11,7 @@ export function UpsellSection({ checkoutUrl }: UpsellSectionProps) {
       <div className="container mx-auto px-4 max-w-lg text-center">
         <div className="relative bg-card rounded-2xl p-6 md:p-8 border border-primary/30 shadow-2xl shadow-primary/10">
           {/* Efeito de brilho */}
-          <div className="absolute -inset-0.5 bg-gradient-to-r from-primary via-red-600 to-primary rounded-2xl blur-lg opacity-20"></div>
+          <div className="absolute -inset-0.5 bg-gradient-to-r from-primary via-secondary to-primary rounded-2xl blur-lg opacity-20"></div>
 
           <div className="relative z-10 text-card-foreground">
 
@@ -24,10 +24,10 @@ export function UpsellSection({ checkoutUrl }: UpsellSectionProps) {
             </p>
 
             <div className="grid grid-cols-2 gap-4 text-left my-8 max-w-sm mx-auto text-sm sm:text-base">
-                <div className="flex items-center gap-2"><Check className="text-green-500"/> PC & NOTEBOOK</div>
-                <div className="flex items-center gap-2"><Check className="text-green-500"/> CONSOLE PS2</div>
-                <div className="flex items-center gap-2"><Check className="text-green-500"/> BÔNUS P/ CELULAR</div>
-                <div className="flex items-center gap-2"><Check className="text-green-500"/> E MAIS...</div>
+                <div className="flex items-center gap-2"><Check className="text-secondary"/> PC & NOTEBOOK</div>
+                <div className="flex items-center gap-2"><Check className="text-secondary"/> CONSOLE PS2</div>
+                <div className="flex items-center gap-2"><Check className="text-secondary"/> BÔNUS P/ CELULAR</div>
+                <div className="flex items-center gap-2"><Check className="text-secondary"/> E MAIS...</div>
             </div>
             
             <div className="bg-background/70 rounded-lg p-4 my-8">
@@ -49,7 +49,8 @@ export function UpsellSection({ checkoutUrl }: UpsellSectionProps) {
             <Button
               asChild
               size="lg"
-              className="w-full h-16 text-base sm:text-lg md:text-xl font-bold bg-secondary hover:bg-red-700 text-white rounded-lg shadow-lg shadow-secondary/50 transition-transform hover:scale-105"
+              variant="secondary"
+              className="w-full h-16 text-base sm:text-lg md:text-xl font-bold text-white rounded-lg shadow-lg shadow-secondary/50 transition-transform hover:scale-105"
             >
               <a href={checkoutUrl}>
                 <PlusCircle className="mr-2"/>

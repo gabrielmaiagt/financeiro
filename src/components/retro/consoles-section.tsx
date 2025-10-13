@@ -62,13 +62,14 @@ export function ConsolesSection({ checkoutUrl }: ConsolesSectionProps) {
           />
         </div>
 
-        <h3 className="text-4xl md:text-5xl font-black text-card-foreground uppercase my-8" style={{ textShadow: '0 2px 4px rgba(255,255,0,0.5)' }}>
+        <h3 className="text-4xl md:text-5xl font-black text-card-foreground uppercase my-8" style={{ textShadow: '0 2px 4px hsla(var(--primary), 0.5)' }}>
           Viva essa nostalgia!
         </h3>
         <Button
           asChild
           size="lg"
-          className="w-full sm:w-auto h-16 text-lg sm:text-xl font-bold bg-green-600 hover:bg-green-700 text-white rounded-lg shadow-lg shadow-green-500/50 transition-transform hover:scale-105"
+          variant="secondary"
+          className="w-full sm:w-auto h-16 text-lg sm:text-xl font-bold rounded-lg shadow-lg shadow-secondary/50 transition-transform hover:scale-105"
         >
           <a href={checkoutUrl}>QUERO OS JOGOS RETRÔ POR R$29,90</a>
         </Button>
