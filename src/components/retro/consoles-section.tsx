@@ -50,6 +50,18 @@ export function ConsolesSection({ checkoutUrl }: ConsolesSectionProps) {
             </div>
           ))}
         </div>
+
+        <div className="flex justify-center my-8 md:my-12">
+          <Image
+            src="https://gamestecnologia.com.br/wp-content/uploads/2025/09/fotor_2023-4-28_1_32_18-768x354-1-300x138.webp"
+            alt="Vários consoles de videogame antigos"
+            width={300}
+            height={138}
+            className="rounded-lg shadow-lg"
+            data-ai-hint="retro consoles"
+          />
+        </div>
+
         <h3 className="text-4xl md:text-5xl font-black text-white uppercase my-8" style={{ textShadow: '0 2px 4px rgba(255,255,0,0.5)' }}>
           Viva essa nostalgia!
         </h3>
