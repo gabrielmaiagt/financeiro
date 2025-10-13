@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { Star } from "lucide-react";
+import Image from "next/image";
 
 const consoles = [
   "Super Nintendo", "Nintendo 64", "Nintendo Ds", "Nintendinho", "Game Boy", "Game Boy Color",
@@ -19,6 +19,17 @@ export function ConsolesSection({ checkoutUrl }: ConsolesSectionProps) {
   return (
     <section className="py-12 md:py-20 bg-gray-800">
       <div className="container mx-auto px-4 text-center">
+        
+        <div className="flex justify-center mb-8 md:mb-12">
+            <Image 
+                src="https://i.postimg.cc/zvKBtpJD/os-games-ajudam-no-desenvolvimento.jpg"
+                alt="Montagem de personagens de video game"
+                width={700}
+                height={200}
+                className="rounded-lg shadow-lg w-full max-w-3xl object-cover"
+                data-ai-hint="retro games montage"
+            />
+        </div>
 
         <div className="max-w-3xl mx-auto mb-12 text-white">
           <h3 className="text-3xl md:text-4xl font-black uppercase text-yellow-400">
