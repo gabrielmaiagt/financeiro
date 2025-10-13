@@ -32,7 +32,7 @@ export function AdvantagesSection({ checkoutUrl }: AdvantagesSectionProps) {
         </div>
         <div className="flex justify-center my-8 md:my-12">
           <Image
-            src="https://gamestecnologia.com.br/wp-content/uploads/2025/09/Sao-de-25-Mil-Jogos-Retro-2-768x768-1-300x300.webp"
+            src="https://i.postimg.cc/mD4T3T2P/Sao-de-25-Mil-Jogos-Retro-2-768x768-1-300x300.webp"
             alt="Pacote de jogos retrô"
             width={300}
             height={300}

@@ -31,7 +31,7 @@ export function HeroSection({ checkoutUrl, heroImage }: HeroSectionProps) {
         
         <div className="flex justify-center mb-8">
             <Image 
-                src="https://gamestecnologia.com.br/wp-content/uploads/2024/01/Mario-PNG-Download-Image-300x261.png"
+                src="https://i.postimg.cc/W1D0KjN2/Mario-PNG-Download-Image-300x261.png"
                 alt="Mario"
                 width={200}
                 height={174}
