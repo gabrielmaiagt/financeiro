@@ -26,7 +26,7 @@ export default function Home() {
     <div className="flex flex-col min-h-screen bg-gradient-to-br from-gray-900 via-purple-900/50 to-gray-900">
       <main className="flex-1">
         <HeroSection 
-          checkoutUrl={CHECKOUT_URL}
+          checkoutUrl="#oferta"
           heroImage={heroImage!}
         />
         <ConsolesSection checkoutUrl="#oferta" />
