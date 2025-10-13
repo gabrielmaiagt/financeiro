@@ -43,14 +43,14 @@ type FaqSectionProps = {
 
 export function FaqSection({ checkoutUrl }: FaqSectionProps) {
   return (
-    <section className="py-12 md:py-24 bg-gray-800">
+    <section className="py-12 md:py-24 bg-card">
       <div className="container mx-auto px-4 max-w-4xl">
-        <h2 className="text-3xl md:text-4xl font-black text-center mb-12 uppercase text-yellow-400">Perguntas Frequentes</h2>
+        <h2 className="text-3xl md:text-4xl font-black text-center mb-12 uppercase text-primary">Perguntas Frequentes</h2>
         <Accordion type="single" collapsible className="w-full mb-12">
           {faqs.map((faq, index) => (
-            <AccordionItem key={index} value={`item-${index}`} className="border-b-2 border-gray-700">
-              <AccordionTrigger className="text-base sm:text-lg text-left font-bold text-white hover:no-underline">{faq.question}</AccordionTrigger>
-              <AccordionContent className="text-sm sm:text-base text-gray-300 pt-2">
+            <AccordionItem key={index} value={`item-${index}`} className="border-b-2 border-border">
+              <AccordionTrigger className="text-base sm:text-lg text-left font-bold text-card-foreground hover:no-underline">{faq.question}</AccordionTrigger>
+              <AccordionContent className="text-sm sm:text-base text-muted-foreground pt-2">
                 {faq.answer}
               </AccordionContent>
             </AccordionItem>
@@ -60,7 +60,7 @@ export function FaqSection({ checkoutUrl }: FaqSectionProps) {
             <Button
               asChild
               size="lg"
-              className="w-full sm:w-auto h-16 text-lg sm:text-xl font-bold bg-green-600 hover:bg-green-700 text-white rounded-lg shadow-lg shadow-green-500/50 transition-transform hover:scale-105 animate-pulse"
+              className="w-full sm:w-auto h-16 text-lg sm:text-xl font-bold bg-green-600 hover:bg-green-700 text-white rounded-lg shadow-lg shadow-green-500/50 transition-transform hover:scale-105"
             >
               <a href={checkoutUrl}>QUERO OS JOGOS RETRÔ POR R$29,90</a>
             </Button>

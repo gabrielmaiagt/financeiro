@@ -38,25 +38,25 @@ type BonusSectionProps = {
 
 export function BonusSection({ checkoutUrl }: BonusSectionProps) {
   return (
-    <section className="py-12 md:py-20 bg-gray-900">
+    <section className="py-12 md:py-20 bg-background">
       <div className="container mx-auto px-4">
-        <h2 className="text-3xl md:text-4xl font-black text-yellow-400 uppercase text-center mb-12">
+        <h2 className="text-3xl md:text-4xl font-black text-primary uppercase text-center mb-12">
             Bônus Para Quem Comprar Hoje
         </h2>
         
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
           {bonuses.map((bonus, index) => (
-            <div key={index} className="relative bg-black/50 border border-secondary/30 rounded-xl overflow-hidden p-6 group">
-                <div className="absolute inset-0 bg-gradient-to-br from-gray-900 via-purple-900/10 to-transparent opacity-50 group-hover:opacity-100 transition-opacity"></div>
+            <div key={index} className="relative bg-card/50 border border-secondary/30 rounded-xl overflow-hidden p-6 group">
+                <div className="absolute inset-0 bg-gradient-to-br from-card via-purple-900/10 to-transparent opacity-50 group-hover:opacity-100 transition-opacity"></div>
                 <Gift className="absolute -top-2 -right-2 size-10 text-secondary/30" />
                 <div className="relative z-10 flex gap-6 items-center">
                     <div className="flex-shrink-0 bg-gradient-to-br from-secondary/80 to-purple-800/80 rounded-lg p-4">
                         <bonus.icon className="size-8 text-white" />
                     </div>
                     <div className="flex-grow">
-                        <h3 className="font-bold text-lg text-white uppercase">{bonus.title}</h3>
-                        <p className="text-sm text-gray-300 mt-1 mb-2">{bonus.description}</p>
-                        <span className={`text-xs font-semibold ${bonus.isExclusive ? 'text-secondary' : 'text-gray-400'}`}>
+                        <h3 className="font-bold text-lg text-card-foreground uppercase">{bonus.title}</h3>
+                        <p className="text-sm text-muted-foreground mt-1 mb-2">{bonus.description}</p>
+                        <span className={`text-xs font-semibold ${bonus.isExclusive ? 'text-secondary' : 'text-muted-foreground'}`}>
                             {bonus.isExclusive ? bonus.value : `Vale ${bonus.value}`}
                         </span>
                     </div>

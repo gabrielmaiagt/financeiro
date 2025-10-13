@@ -23,7 +23,7 @@ export default function Home() {
   const gameCovers = PlaceHolderImages.filter(p => p.id.startsWith('game-cover-'));
 
   return (
-    <div className="flex flex-col min-h-screen bg-gradient-to-br from-blue-900/50 via-green-900/50 to-red-900/50 animate-gradient bg-[length:400%_400%]">
+    <div className="flex flex-col min-h-screen">
       <main className="flex-1">
         <HeroSection 
           checkoutUrl="#oferta"
@@ -33,7 +33,7 @@ export default function Home() {
         <AdvantagesSection checkoutUrl="#oferta" />
         <GameListSection checkoutUrl="#oferta" gameCovers={gameCovers} />
         <TestimonialsSection testimonials={testimonials} checkoutUrl="#oferta" />
-        <BonusSection />
+        <BonusSection checkoutUrl={CHECKOUT_URL} />
         <OfferSection checkoutUrl={CHECKOUT_URL} />
         <UpsellSection checkoutUrl={CHECKOUT_URL_COMBO} />
         <GuaranteeSection />

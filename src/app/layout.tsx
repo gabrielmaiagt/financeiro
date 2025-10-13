@@ -39,7 +39,7 @@ export default function RootLayout({
       <head>
         <link rel="preconnect" href="https://i.postimg.cc" />
       </head>
-      <body className="font-body antialiased bg-gray-900 text-gray-200">
+      <body className="font-body antialiased text-foreground">
         {children}
         <Toaster />
       </body>

@@ -19,18 +19,18 @@ type TestimonialsSectionProps = {
 
 export function TestimonialsSection({ testimonials, checkoutUrl }: TestimonialsSectionProps) {
   return (
-    <section className="py-12 md:py-20 bg-gray-800">
+    <section className="py-12 md:py-20 bg-card">
       <div className="container mx-auto px-4">
-        <h2 className="text-3xl md:text-4xl font-black text-yellow-400 uppercase text-center mb-10">Vídeos Demonstrativos</h2>
+        <h2 className="text-3xl md:text-4xl font-black text-primary uppercase text-center mb-10">Vídeos Demonstrativos</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto mb-16">
             {[1, 2].map(i => (
-                <div key={i} className="aspect-video bg-black rounded-lg flex items-center justify-center border-2 border-gray-600">
-                    <PlayCircle className="size-16 text-gray-400" />
+                <div key={i} className="aspect-video bg-background rounded-lg flex items-center justify-center border-2 border-border">
+                    <PlayCircle className="size-16 text-muted-foreground" />
                 </div>
             ))}
         </div>
 
-        <h2 className="text-3xl md:text-4xl font-black text-yellow-400 uppercase text-center mb-10">Depoimentos</h2>
+        <h2 className="text-3xl md:text-4xl font-black text-primary uppercase text-center mb-10">Depoimentos</h2>
         
         <div className="flex justify-center">
             <Carousel
@@ -43,7 +43,7 @@ export function TestimonialsSection({ testimonials, checkoutUrl }: TestimonialsS
               <CarouselContent>
                 {testimonials.map((testimonial, index) => (
                   <CarouselItem key={index} className="sm:basis-1/2 md:basis-1/3 lg:basis-1/4 p-2">
-                    <Card className="bg-gray-700 border-gray-600 overflow-hidden h-full">
+                    <Card className="bg-muted border-border overflow-hidden h-full">
                       <CardContent className="p-0 flex h-full">
                         <Image
                           src={testimonial.imageUrl}
@@ -67,7 +67,7 @@ export function TestimonialsSection({ testimonials, checkoutUrl }: TestimonialsS
             <Button
               asChild
               size="lg"
-              className="w-full sm:w-auto h-16 text-lg sm:text-xl font-bold bg-green-600 hover:bg-green-700 text-white rounded-lg shadow-lg shadow-green-500/50 transition-transform hover:scale-105 animate-pulse"
+              className="w-full sm:w-auto h-16 text-lg sm:text-xl font-bold bg-green-600 hover:bg-green-700 text-white rounded-lg shadow-lg shadow-green-500/50 transition-transform hover:scale-105"
             >
               <a href={checkoutUrl}>QUERO OS JOGOS RETRÔ POR R$29,90</a>
             </Button>

@@ -17,7 +17,7 @@ type ConsolesSectionProps = {
 
 export function ConsolesSection({ checkoutUrl }: ConsolesSectionProps) {
   return (
-    <section className="py-12 md:py-20 bg-gray-800">
+    <section className="py-12 md:py-20 bg-card">
       <div className="container mx-auto px-4 text-center">
         
         <div className="flex justify-center mb-8 md:mb-12">
@@ -31,21 +31,21 @@ export function ConsolesSection({ checkoutUrl }: ConsolesSectionProps) {
             />
         </div>
 
-        <div className="max-w-3xl mx-auto mb-12 text-white">
-          <h3 className="text-3xl md:text-4xl font-black uppercase text-yellow-400">
+        <div className="max-w-3xl mx-auto mb-12 text-card-foreground">
+          <h3 className="text-3xl md:text-4xl font-black uppercase text-primary">
             São <span className="text-secondary">100.000</span> Jogos Retrô!
           </h3>
-          <p className="text-lg md:text-xl mt-2 text-gray-300">Você nunca mais vai precisar comprar jogos na sua vida!</p>
-          <div className="mt-6 bg-gray-900/50 border border-secondary/50 rounded-xl p-4 max-w-lg mx-auto">
-            <p className="font-bold text-lg text-white">Somente hoje você leva <span className="text-yellow-400">BÔNUS ESPECIAIS</span></p>
-            <p className="text-sm mt-2 text-gray-400">Você recebe o Acesso na mesma hora após confirmação do pagamento!</p>
+          <p className="text-lg md:text-xl mt-2 text-muted-foreground">Você nunca mais vai precisar comprar jogos na sua vida!</p>
+          <div className="mt-6 bg-background/50 border border-secondary/50 rounded-xl p-4 max-w-lg mx-auto">
+            <p className="font-bold text-lg text-card-foreground">Somente hoje você leva <span className="text-primary">BÔNUS ESPECIAIS</span></p>
+            <p className="text-sm mt-2 text-muted-foreground">Você recebe o Acesso na mesma hora após confirmação do pagamento!</p>
           </div>
         </div>
 
-        <h2 className="text-3xl md:text-4xl font-black text-yellow-400 uppercase mb-8">Mais Famosos</h2>
+        <h2 className="text-3xl md:text-4xl font-black text-primary uppercase mb-8">Mais Famosos</h2>
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2 md:gap-3 max-w-4xl mx-auto mb-10">
           {consoles.map((consoleName, index) => (
-            <div key={index} className="bg-gray-700 text-white font-semibold py-2 px-4 rounded-full text-xs sm:text-sm shadow-md">
+            <div key={index} className="bg-muted text-muted-foreground font-semibold py-2 px-4 rounded-full text-xs sm:text-sm shadow-md">
               {consoleName}
             </div>
           ))}
@@ -62,13 +62,13 @@ export function ConsolesSection({ checkoutUrl }: ConsolesSectionProps) {
           />
         </div>
 
-        <h3 className="text-4xl md:text-5xl font-black text-white uppercase my-8" style={{ textShadow: '0 2px 4px rgba(255,255,0,0.5)' }}>
+        <h3 className="text-4xl md:text-5xl font-black text-card-foreground uppercase my-8" style={{ textShadow: '0 2px 4px rgba(255,255,0,0.5)' }}>
           Viva essa nostalgia!
         </h3>
         <Button
           asChild
           size="lg"
-          className="w-full sm:w-auto h-16 text-lg sm:text-xl font-bold bg-green-600 hover:bg-green-700 text-white rounded-lg shadow-lg shadow-green-500/50 transition-transform hover:scale-105 animate-pulse"
+          className="w-full sm:w-auto h-16 text-lg sm:text-xl font-bold bg-green-600 hover:bg-green-700 text-white rounded-lg shadow-lg shadow-green-500/50 transition-transform hover:scale-105"
         >
           <a href={checkoutUrl}>QUERO OS JOGOS RETRÔ POR R$29,90</a>
         </Button>
