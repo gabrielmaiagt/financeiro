@@ -17,7 +17,7 @@ const FaqSection = dynamic(() =>
 );
 
 // --- VARIÁVEIS ---
-const CHECKOUT_URL = "https://seguropagamentos.com.br/arado?back_redirect_url=https://SEU_DOMINIO_AQUI/backredirect";
+const CHECKOUT_URL = "https://seguropagamentos.com.br/arado";
 const WHATSAPP_URL = "https://wa.me/5571991511702?text=Tenho%20d%C3%BAvidas%20sobre%20as%20100%20Receitas";
 const PRECO = "R$ 10,00";
 // -----------------
