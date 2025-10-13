@@ -7,7 +7,7 @@ export function GuaranteeSection() {
       <div className="container mx-auto px-4">
         <div className="max-w-4xl mx-auto text-center border-4 border-dashed border-yellow-500 rounded-2xl p-6 sm:p-8 md:p-12 bg-gray-800">
            <Image 
-            src="https://i.postimg.cc/W3h3s0Cg/garantia.png" 
+            src="https://gamestecnologia.com.br/wp-content/uploads/2024/01/ChatGPT-Image-16-de-mai.-de-2025-17_30_11-2-1-2-300x300.png"
             alt="Selo de garantia estendida" 
             width={120} 
             height={120}
