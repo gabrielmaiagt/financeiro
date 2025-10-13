@@ -39,6 +39,12 @@ const nextConfig: NextConfig = {
         hostname: 'gamestecnologia.com.br',
         port: '',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'portaln10.com.br',
+        port: '',
+        pathname: '/**',
       }
     ],
   },
