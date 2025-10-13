@@ -57,3 +57,15 @@
     @apply bg-background text-foreground;
   }
 }
+
+@layer components {
+  .shine-effect {
+    @apply relative overflow-hidden bg-clip-text;
+  }
+  .shine-effect::after {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-r from-transparent via-white/80 to-transparent;
+    animation: shine 4s ease-in-out infinite;
+    background-size: 200% 100%;
+  }
+}

@@ -23,7 +23,7 @@ export function OfferSection({ checkoutUrl }: OfferSectionProps) {
         {/* Card de Oferta */}
         <div className="relative max-w-lg mx-auto bg-black/80 backdrop-blur-sm rounded-2xl p-6 md:p-8 border border-red-500/50 shadow-2xl shadow-red-500/20">
           {/* Efeito de brilho */}
-          <div className="absolute -inset-0.5 bg-gradient-to-r from-red-600 to-purple-600 rounded-2xl blur-lg opacity-60 animate-pulse"></div>
+          <div className="absolute -inset-0.5 bg-gradient-to-r from-red-600 to-purple-600 rounded-2xl blur-lg opacity-75 animate-pulse"></div>
 
           <div className="relative z-10 text-white">
 
@@ -59,7 +59,7 @@ export function OfferSection({ checkoutUrl }: OfferSectionProps) {
             <Button
               asChild
               size="lg"
-              className="w-full h-16 mt-6 text-lg md:text-xl font-bold bg-red-600 hover:bg-red-700 text-white rounded-lg shadow-lg shadow-red-500/30 transition-transform hover:scale-105"
+              className="w-full h-16 mt-6 text-lg md:text-xl font-bold bg-red-600 hover:bg-red-700 text-white rounded-lg shadow-lg shadow-red-500/50 transition-transform hover:scale-105 animate-pulse"
             >
               <a href={checkoutUrl}>
                 <Download className="mr-2"/>

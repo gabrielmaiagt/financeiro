@@ -11,7 +11,7 @@ export function UpsellSection({ checkoutUrl }: UpsellSectionProps) {
       <div className="container mx-auto px-4 max-w-lg text-center">
         <div className="relative bg-black/80 backdrop-blur-sm rounded-2xl p-6 md:p-8 border border-primary/50 shadow-2xl shadow-primary/20">
           {/* Efeito de brilho */}
-          <div className="absolute -inset-0.5 bg-gradient-to-r from-primary to-secondary rounded-2xl blur-lg opacity-70 animate-pulse"></div>
+          <div className="absolute -inset-0.5 bg-gradient-to-r from-primary to-secondary rounded-2xl blur-lg opacity-75 animate-pulse"></div>
 
           <div className="relative z-10 text-white">
 
@@ -40,7 +40,7 @@ export function UpsellSection({ checkoutUrl }: UpsellSectionProps) {
             <Button
               asChild
               size="lg"
-              className="w-full h-16 text-base sm:text-lg md:text-xl font-bold bg-secondary hover:bg-red-700 text-white rounded-lg shadow-lg shadow-secondary/30 transition-transform hover:scale-105"
+              className="w-full h-16 text-base sm:text-lg md:text-xl font-bold bg-secondary hover:bg-red-700 text-white rounded-lg shadow-lg shadow-secondary/50 transition-transform hover:scale-105 animate-pulse"
             >
               <a href={checkoutUrl}>
                 <PlusCircle className="mr-2"/>

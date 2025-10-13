@@ -21,7 +21,7 @@ export function AdvantagesSection({ checkoutUrl }: AdvantagesSectionProps) {
   return (
     <section className="py-12 md:py-20 bg-gray-900">
       <div className="container mx-auto px-4">
-        <h2 className="text-3xl md:text-4xl font-black text-yellow-400 uppercase text-center mb-10">Vantagens</h2>
+        <h2 className="text-3xl md:text-4xl font-black text-yellow-400 uppercase text-center mb-10 shine-effect bg-gradient-to-r from-yellow-300 via-yellow-500 to-yellow-300">Vantagens</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-x-6 gap-y-4 max-w-6xl mx-auto mb-12">
           {advantages.map((advantage, index) => (
             <div key={index} className="flex items-center gap-3">
@@ -44,7 +44,7 @@ export function AdvantagesSection({ checkoutUrl }: AdvantagesSectionProps) {
             <Button
               asChild
               size="lg"
-              className="w-full sm:w-auto h-16 text-lg sm:text-xl font-bold bg-green-600 hover:bg-green-700 text-white rounded-lg shadow-lg shadow-green-500/30 transition-transform hover:scale-105"
+              className="w-full sm:w-auto h-16 text-lg sm:text-xl font-bold bg-green-600 hover:bg-green-700 text-white rounded-lg shadow-lg shadow-green-500/50 transition-transform hover:scale-105 animate-pulse"
             >
               <a href={checkoutUrl}>QUERO OS JOGOS RETRÔ POR R$29,90</a>
             </Button>

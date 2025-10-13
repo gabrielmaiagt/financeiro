@@ -22,7 +22,7 @@ export function HeroSection({ checkoutUrl, heroImage }: HeroSectionProps) {
       </div>
 
       <div className="container mx-auto px-4 text-center relative z-20">
-        <h1 className="text-4xl sm:text-5xl md:text-7xl font-black tracking-tighter mb-4 text-white uppercase" style={{ textShadow: '0 4px 8px rgba(0,0,0,0.5)' }}>
+        <h1 className="text-4xl sm:text-5xl md:text-7xl font-black tracking-tighter mb-4 text-white uppercase shine-effect bg-gradient-to-r from-yellow-300 via-yellow-500 to-yellow-300 bg-clip-text text-transparent">
           JOGOS RETRÔ
         </h1>
         <p className="max-w-3xl mx-auto text-lg md:text-2xl text-yellow-300 font-bold mb-4 uppercase">
@@ -48,7 +48,7 @@ export function HeroSection({ checkoutUrl, heroImage }: HeroSectionProps) {
           <Button
             asChild
             size="lg"
-            className="w-full sm:w-auto h-16 text-lg sm:text-xl font-bold bg-green-600 hover:bg-green-700 text-white rounded-lg shadow-lg shadow-green-500/30 transition-transform hover:scale-105"
+            className="w-full sm:w-auto h-16 text-lg sm:text-xl font-bold bg-green-600 hover:bg-green-700 text-white rounded-lg shadow-lg shadow-green-500/50 transition-transform hover:scale-105 animate-pulse"
           >
             <a href={checkoutUrl}>QUERO OS JOGOS POR R$29,90</a>
           </Button>

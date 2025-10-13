@@ -32,7 +32,7 @@ export function ConsolesSection({ checkoutUrl }: ConsolesSectionProps) {
         </div>
 
         <div className="max-w-3xl mx-auto mb-12 text-white">
-          <h3 className="text-3xl md:text-4xl font-black uppercase text-yellow-400">
+          <h3 className="text-3xl md:text-4xl font-black uppercase text-yellow-400 shine-effect bg-gradient-to-r from-yellow-300 via-yellow-500 to-yellow-300 bg-clip-text text-transparent">
             São <span className="text-secondary">100.000</span> Jogos Retrô!
           </h3>
           <p className="text-lg md:text-xl mt-2 text-gray-300">Você nunca mais vai precisar comprar jogos na sua vida!</p>
@@ -42,7 +42,7 @@ export function ConsolesSection({ checkoutUrl }: ConsolesSectionProps) {
           </div>
         </div>
 
-        <h2 className="text-3xl md:text-4xl font-black text-yellow-400 uppercase mb-8">Mais Famosos</h2>
+        <h2 className="text-3xl md:text-4xl font-black text-yellow-400 uppercase mb-8 shine-effect bg-gradient-to-r from-yellow-300 via-yellow-500 to-yellow-300">Mais Famosos</h2>
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2 md:gap-3 max-w-4xl mx-auto mb-10">
           {consoles.map((consoleName, index) => (
             <div key={index} className="bg-gray-700 text-white font-semibold py-2 px-4 rounded-full text-xs sm:text-sm shadow-md">
@@ -68,7 +68,7 @@ export function ConsolesSection({ checkoutUrl }: ConsolesSectionProps) {
         <Button
           asChild
           size="lg"
-          className="w-full sm:w-auto h-16 text-lg sm:text-xl font-bold bg-green-600 hover:bg-green-700 text-white rounded-lg shadow-lg shadow-green-500/30 transition-transform hover:scale-105"
+          className="w-full sm:w-auto h-16 text-lg sm:text-xl font-bold bg-green-600 hover:bg-green-700 text-white rounded-lg shadow-lg shadow-green-500/50 transition-transform hover:scale-105 animate-pulse"
         >
           <a href={checkoutUrl}>QUERO OS JOGOS RETRÔ POR R$29,90</a>
         </Button>

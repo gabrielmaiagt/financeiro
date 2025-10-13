@@ -21,7 +21,7 @@ export function TestimonialsSection({ testimonials, checkoutUrl }: TestimonialsS
   return (
     <section className="py-12 md:py-20 bg-gray-800">
       <div className="container mx-auto px-4">
-        <h2 className="text-3xl md:text-4xl font-black text-yellow-400 uppercase text-center mb-10">Vídeos Demonstrativos</h2>
+        <h2 className="text-3xl md:text-4xl font-black text-yellow-400 uppercase text-center mb-10 shine-effect bg-gradient-to-r from-yellow-300 via-yellow-500 to-yellow-300">Vídeos Demonstrativos</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto mb-16">
             {[1, 2].map(i => (
                 <div key={i} className="aspect-video bg-black rounded-lg flex items-center justify-center border-2 border-gray-600">
@@ -30,7 +30,7 @@ export function TestimonialsSection({ testimonials, checkoutUrl }: TestimonialsS
             ))}
         </div>
 
-        <h2 className="text-3xl md:text-4xl font-black text-yellow-400 uppercase text-center mb-10">Depoimentos</h2>
+        <h2 className="text-3xl md:text-4xl font-black text-yellow-400 uppercase text-center mb-10 shine-effect bg-gradient-to-r from-yellow-300 via-yellow-500 to-yellow-300">Depoimentos</h2>
         
         <div className="flex justify-center">
             <Carousel
@@ -67,7 +67,7 @@ export function TestimonialsSection({ testimonials, checkoutUrl }: TestimonialsS
             <Button
               asChild
               size="lg"
-              className="w-full sm:w-auto h-16 text-lg sm:text-xl font-bold bg-green-600 hover:bg-green-700 text-white rounded-lg shadow-lg shadow-green-500/30 transition-transform hover:scale-105"
+              className="w-full sm:w-auto h-16 text-lg sm:text-xl font-bold bg-green-600 hover:bg-green-700 text-white rounded-lg shadow-lg shadow-green-500/50 transition-transform hover:scale-105 animate-pulse"
             >
               <a href={checkoutUrl}>QUERO OS JOGOS RETRÔ POR R$29,90</a>
             </Button>
