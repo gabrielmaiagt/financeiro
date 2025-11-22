@@ -186,7 +186,7 @@ const OperationsTable = ({
                                     <AlertDialogDescription>
                                         Essa ação não pode ser desfeita. Isso excluirá permanentemente o lançamento.
                                     </AlertDialogDescription>
-                                    </_AlertDialogHeader>
+                                    </AlertDialogHeader>
                                     <AlertDialogFooter>
                                     <AlertDialogCancel>Cancelar</AlertDialogCancel>
                                     <AlertDialogAction onClick={() => op.id && onDelete(op.id)} className="bg-red-600 hover:bg-red-700">Excluir</AlertDialogAction>
