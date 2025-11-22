@@ -48,6 +48,7 @@ const TaskCard = ({ task, profile, onStatusChange, onDelete, onEdit }: TaskCardP
     transform: CSS.Transform.toString(transform),
     transition,
     zIndex: isDragging ? 10 : 'auto',
+    position: 'relative' as const,
   };
 
   return (
