@@ -17,6 +17,7 @@
  * - /metas/{metaId}: Contains user-defined goals.
  * - /ofertasEscaladas/{ofertaId}: Contains scaled offer links.
  * - /despesas/{despesaId}: Contains business expenses.
+ * - /logins/{loginId}: Contains service login credentials.
  *
  * ## Key Security Decisions
  * - **Public Read Access**: Anyone with access to the application can read all
@@ -151,6 +152,14 @@ service cloud.firestore {
       allow get, list: if true;
       allow create, update: if isSignedIn();
       allow delete: if false; // Prevent clients from deleting notifications
+    }
+
+    /**
+     * @description Manages service login credentials.
+     */
+    match /logins/{loginId} {
+      allow get, list: if true;
+      allow create, update, delete: if isSignedIn();
     }
   }
 }

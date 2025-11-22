@@ -22,6 +22,7 @@ import InsightsBoard from '@/components/dashboard/InsightsBoard';
 import ProfilesBoard from '@/components/dashboard/ProfilesBoard';
 import QuotesBoard from '@/components/dashboard/QuotesBoard';
 import ExpensesBoard from '@/components/dashboard/ExpensesBoard';
+import LoginsBoard from '@/components/dashboard/LoginsBoard';
 import { DateRangePicker } from '@/components/ui/date-range-picker';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -155,6 +156,7 @@ export default function Home() {
                   <TabsTrigger value="insights">Insights</TabsTrigger>
                   <TabsTrigger value="perfis">Perfis</TabsTrigger>
                   <TabsTrigger value="frases">Frases</TabsTrigger>
+                  <TabsTrigger value="logins">Logins</TabsTrigger>
               </TabsList>
               <div className="hidden sm:block">
                   <DateRangePicker date={dateRange} onDateChange={setDateRange} />
@@ -203,6 +205,9 @@ export default function Home() {
           </TabsContent>
           <TabsContent value="frases">
             <QuotesBoard />
+          </TabsContent>
+          <TabsContent value="logins">
+            <LoginsBoard />
           </TabsContent>
         </Tabs>
     </div>

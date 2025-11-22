@@ -238,6 +238,20 @@
         "type": { "type": "string", "description": "The type of event that triggered the notification (e.g., 'goal_completed')." }
       },
       "required": ["id", "message", "createdAt", "read", "type"]
+    },
+    "Login": {
+      "title": "Login",
+      "type": "object",
+      "description": "Represents a set of credentials for a service.",
+      "properties": {
+        "id": { "type": "string", "description": "Unique identifier for the login entry." },
+        "title": { "type": "string", "description": "The name of the service or login." },
+        "websiteUrl": { "type": "string", "format": "uri", "description": "The URL of the login page." },
+        "username": { "type": "string", "description": "The username or email for the login." },
+        "password": { "type": "string", "description": "The password for the login." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "The date the login was added." }
+      },
+      "required": ["id", "title", "username", "password", "createdAt"]
     }
   },
   "auth": {
@@ -407,8 +421,22 @@
             }
           ]
         }
+      },
+      {
+        "path": "logins/{loginId}",
+        "definition": {
+          "entityName": "Login",
+          "schema": { "$ref": "#/backend/entities/Login" },
+          "description": "Stores encrypted login credentials for various services.",
+          "params": [
+            {
+              "name": "loginId",
+              "description": "Unique identifier for the login document."
+            }
+          ]
+        }
       }
     ],
-    "reasoning": "The Firestore data structure is designed for a multi-purpose internal dashboard. It includes collections for financial operations (`operacoesSocios`), task management (`tarefas`), creative asset tracking (`criativos`), general notes (`anotacoes`), goal tracking (`metas`), scaled offers (`ofertasEscaladas`), insights (`insights`), user profiles (`perfis`), and expenses (`despesas`). The structure for each is a flat collection to maintain simplicity and ease of querying. All authenticated users are treated as trusted partners with equal access to create, read, and modify data within these collections, supporting the collaborative nature of the dashboard."
+    "reasoning": "The Firestore data structure is designed for a multi-purpose internal dashboard. It includes collections for financial operations (`operacoesSocios`), task management (`tarefas`), creative asset tracking (`criativos`), general notes (`anotacoes`), goal tracking (`metas`), scaled offers (`ofertasEscaladas`), insights (`insights`), user profiles (`perfis`), expenses (`despesas`), and a new collection for service credentials (`logins`). The structure for each is a flat collection to maintain simplicity and ease of querying. All authenticated users are treated as trusted partners with equal access to create, read, and modify data within these collections, supporting the collaborative nature of the dashboard."
   }
 }
