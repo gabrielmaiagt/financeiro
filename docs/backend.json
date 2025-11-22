@@ -212,6 +212,19 @@
         "id",
         "text"
       ]
+    },
+    "Despesa": {
+      "title": "Despesa",
+      "type": "object",
+      "description": "Represents a business expense.",
+      "properties": {
+        "id": { "type": "string", "description": "Unique identifier for the expense." },
+        "descricao": { "type": "string", "description": "Description of the expense." },
+        "valor": { "type": "number", "description": "The value of the expense." },
+        "data": { "type": "string", "format": "date-time", "description": "The date of the expense." },
+        "categoria": { "type": "string", "description": "Category of the expense (e.g., Ferramenta, Assinatura)." }
+      },
+      "required": ["id", "descricao", "valor", "data", "categoria"]
     }
   },
   "auth": {
@@ -351,8 +364,24 @@
             }
           ]
         }
+      },
+      {
+        "path": "despesas/{despesaId}",
+        "definition": {
+          "entityName": "Despesa",
+          "schema": {
+            "$ref": "#/backend/entities/Despesa"
+          },
+          "description": "Stores business expenses.",
+          "params": [
+            {
+              "name": "despesaId",
+              "description": "Unique identifier for the expense document."
+            }
+          ]
+        }
       }
     ],
-    "reasoning": "The Firestore data structure is designed for a multi-purpose internal dashboard. It includes collections for financial operations (`operacoesSocios`), task management (`tarefas`), creative asset tracking (`criativos`), general notes (`anotacoes`), goal tracking (`metas`), scaled offers (`ofertasEscaladas`), insights (`insights`), and user profiles (`perfis`). The structure for each is a flat collection to maintain simplicity and ease of querying. All authenticated users are treated as trusted partners with equal access to create, read, and modify data within these collections, supporting the collaborative nature of the dashboard."
+    "reasoning": "The Firestore data structure is designed for a multi-purpose internal dashboard. It includes collections for financial operations (`operacoesSocios`), task management (`tarefas`), creative asset tracking (`criativos`), general notes (`anotacoes`), goal tracking (`metas`), scaled offers (`ofertasEscaladas`), insights (`insights`), user profiles (`perfis`), and expenses (`despesas`). The structure for each is a flat collection to maintain simplicity and ease of querying. All authenticated users are treated as trusted partners with equal access to create, read, and modify data within these collections, supporting the collaborative nature of the dashboard."
   }
 }

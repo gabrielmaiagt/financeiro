@@ -16,6 +16,7 @@
  * - /anotacoes/{anotacaoId}: Contains general user notes.
  * - /metas/{metaId}: Contains user-defined goals.
  * - /ofertasEscaladas/{ofertaId}: Contains scaled offer links.
+ * - /despesas/{despesaId}: Contains business expenses.
  *
  * ## Key Security Decisions
  * - **Public Read Access**: Anyone with access to the application can read all
@@ -131,6 +132,14 @@ service cloud.firestore {
      * @description Manages quotes of the day.
      */
     match /frases/{fraseId} {
+      allow get, list: if true;
+      allow create, update, delete: if isSignedIn();
+    }
+
+    /**
+     * @description Manages business expenses.
+     */
+    match /despesas/{despesaId} {
       allow get, list: if true;
       allow create, update, delete: if isSignedIn();
     }
