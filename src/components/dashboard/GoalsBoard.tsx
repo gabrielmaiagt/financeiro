@@ -2,10 +2,10 @@
 import { useState } from 'react';
 import { useFirestore, useCollection } from '@/firebase';
 import { collection, query, orderBy, doc, updateDoc } from 'firebase/firestore';
-import { useMemoFirebase } from '@/firebase/provider';
+import { useMemoFirebase, useUser } from '@/firebase/provider';
 import { Button } from '@/components/ui/button';
 import { PlusCircle, Award } from 'lucide-react';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogTrigger } from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import GoalForm from './GoalForm';
 import { addDocumentNonBlocking, deleteDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 import GoalCard from './GoalCard';
@@ -23,6 +23,8 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import Confetti from '@/components/ui/Confetti';
+import { useSound } from '@/hooks/use-sound';
+import { UserProfile } from './ProfileCard';
 
 
 export interface Meta {
@@ -37,6 +39,8 @@ export interface Meta {
 
 const GoalsBoard = () => {
   const firestore = useFirestore();
+  const { user } = useUser();
+  const { play } = useSound();
   const [isGoalDialogOpen, setIsGoalDialogOpen] = useState(false);
   const [isPhotosDialogOpen, setIsPhotosDialogOpen] = useState(false);
   const [itemToDelete, setItemToDelete] = useState<string | null>(null);
@@ -49,8 +53,14 @@ const GoalsBoard = () => {
     () => (firestore ? query(collection(firestore, 'metas'), orderBy('title')) : null),
     [firestore]
   );
+  
+  const profilesQuery = useMemoFirebase(
+    () => (firestore ? query(collection(firestore, 'perfis')) : null),
+    [firestore]
+  );
 
   const { data: goals, isLoading } = useCollection<Meta>(goalsQuery);
+  const { data: profiles, isLoading: isLoadingProfiles } = useCollection<UserProfile>(profilesQuery);
 
   const handleSaveGoal = (goalData: Omit<Meta, 'id'>) => {
     if (!firestore) return;
@@ -61,8 +71,7 @@ const GoalsBoard = () => {
       const goalsRef = collection(firestore, 'metas');
       addDocumentNonBlocking(goalsRef, goalData);
     }
-    setIsGoalDialogOpen(false);
-    setEditingGoal(null);
+    handleGoalDialogChange(false);
   };
   
   const handleDeleteGoal = (id: string) => {
@@ -79,7 +88,11 @@ const GoalsBoard = () => {
           const isNowCompleted = newCurrentValue >= goal.targetValue;
           if (!wasCompleted && isNowCompleted) {
             setShowConfetti(true);
-        }
+            const userProfile = profiles?.find(p => p.id === user?.uid);
+            if(userProfile?.sounds?.goalCompleted) {
+                play(userProfile.sounds.goalCompleted);
+            }
+          }
           await updateDoc(goalRef, { currentValue: newCurrentValue, completed: isNowCompleted });
       }
   };
@@ -123,7 +136,7 @@ const GoalsBoard = () => {
   const activeGoals = goals?.filter(g => !g.completed) || [];
   const achievements = goals?.filter(g => g.completed) || [];
 
-  if (isLoading) {
+  if (isLoading || isLoadingProfiles) {
     return <div>Carregando metas...</div>;
   }
 
@@ -133,11 +146,9 @@ const GoalsBoard = () => {
       <div className="flex justify-between items-center">
         <h2 className="text-2xl font-bold">Painel de Metas</h2>
         <Dialog open={isGoalDialogOpen} onOpenChange={handleGoalDialogChange}>
-          <DialogTrigger asChild>
-            <Button onClick={handleOpenNew}>
-              <PlusCircle className="mr-2 h-4 w-4" /> Nova Meta
-            </Button>
-          </DialogTrigger>
+          <Button onClick={handleOpenNew}>
+            <PlusCircle className="mr-2 h-4 w-4" /> Nova Meta
+          </Button>
           <DialogContent className="sm:max-w-lg p-0 flex flex-col">
             <DialogHeader className="p-6 pb-0">
               <DialogTitle>{editingGoal ? 'Editar Meta' : 'Adicionar Nova Meta'}</DialogTitle>

@@ -3,11 +3,11 @@
 import { useState, useMemo, useCallback } from 'react';
 import { useFirestore, useCollection } from '@/firebase';
 import { collection, doc, query, updateDoc, writeBatch } from 'firebase/firestore';
-import { useMemoFirebase } from '@/firebase/provider';
+import { useMemoFirebase, useUser } from '@/firebase/provider';
 import TaskColumn from './TaskColumn';
 import { Button } from '@/components/ui/button';
 import { PlusCircle } from 'lucide-react';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogTrigger } from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import TaskForm from './TaskForm';
 import { addDocumentNonBlocking, deleteDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 import {
@@ -25,6 +25,7 @@ import { UserProfile } from './ProfileCard';
 import { DndContext, closestCenter, DragEndEvent, DragOverlay, Active, DragStartEvent, UniqueIdentifier, KeyboardSensor, PointerSensor, useSensor, useSensors } from '@dnd-kit/core';
 import { arrayMove, SortableContext, sortableKeyboardCoordinates } from '@dnd-kit/sortable';
 import TaskCard from './TaskCard';
+import { useSound } from '@/hooks/use-sound';
 
 export type Urgency = 'Baixa' | 'Média' | 'Alta' | 'Crítica';
 export type TaskStatus = 'A Fazer' | 'Em Progresso' | 'Concluído';
@@ -45,6 +46,8 @@ const assignees: Assignee[] = ['Cabral', 'Biel', 'Soares', 'Geral'];
 
 const TasksBoard = () => {
   const firestore = useFirestore();
+  const { user } = useUser();
+  const { play } = useSound();
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [itemToDelete, setItemToDelete] = useState<string | null>(null);
   const [editingTask, setEditingTask] = useState<Task | null>(null);
@@ -115,8 +118,7 @@ const TasksBoard = () => {
         addDocumentNonBlocking(tasksRef, { ...taskData, status: 'A Fazer', order: maxOrder + 1 });
     }
 
-    setIsDialogOpen(false);
-    setEditingTask(null);
+    handleDialogChange(false);
   };
   
   const handleStatusChange = (taskId: string, newStatus: TaskStatus) => {
@@ -124,6 +126,13 @@ const TasksBoard = () => {
     
     const taskToMove = tasks.find(t => t.id === taskId);
     if (!taskToMove) return;
+
+    if (newStatus === 'Concluído') {
+      const userProfile = profiles?.find(p => p.id === user?.uid);
+      if(userProfile?.sounds?.taskCompleted) {
+          play(userProfile.sounds.taskCompleted);
+      }
+    }
 
     const tasksInNewColumn = tasks.filter(t => t.status === newStatus && t.assignee === taskToMove.assignee);
     const maxOrder = tasksInNewColumn.reduce((max, t) => Math.max(max, t.order || 0), -1);
@@ -233,11 +242,9 @@ const TasksBoard = () => {
             <div className="flex justify-between items-center">
                 <h2 className="text-2xl font-bold">Quadro de Tarefas</h2>
                 <Dialog open={isDialogOpen} onOpenChange={handleDialogChange}>
-                <DialogTrigger asChild>
                     <Button onClick={handleOpenNew}>
                         <PlusCircle className="mr-2 h-4 w-4" /> Nova Tarefa
                     </Button>
-                </DialogTrigger>
                 <DialogContent className="sm:max-w-lg p-0 flex flex-col">
                     <DialogHeader className="p-6 pb-0">
                     <DialogTitle>{editingTask ? 'Editar Tarefa' : 'Adicionar Nova Tarefa'}</DialogTitle>

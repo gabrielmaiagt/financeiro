@@ -24,7 +24,11 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import OperationForm from './OperationForm';
 import { addDocumentNonBlocking, updateDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 import { collection, doc, Timestamp } from 'firebase/firestore';
-import { useFirestore } from '@/firebase';
+import { useFirestore, useUser } from '@/firebase';
+import { useSound } from '@/hooks/use-sound';
+import { UserProfile } from './ProfileCard';
+import { useCollection } from '@/firebase';
+import { useMemoFirebase } from '@/firebase/provider';
 
 interface OperationsTableProps {
   operacoes: Operacao[];
@@ -41,6 +45,8 @@ const formatCurrency = (value: number) => {
   }).format(value);
 };
 
+const RECORD_FATURAMENTO = 828.40;
+
 const OperationsTable = ({
   operacoes,
   isLoading,
@@ -50,11 +56,26 @@ const OperationsTable = ({
 }: OperationsTableProps) => {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const firestore = useFirestore();
+  const { user } = useUser();
+  const { play } = useSound();
   const [itemToDelete, setItemToDelete] = useState<string | null>(null);
   const [editingOperation, setEditingOperation] = useState<Operacao | null>(null);
+  
+  const profilesQuery = useMemoFirebase(
+    () => (firestore ? collection(firestore, 'perfis') : null),
+    [firestore]
+  );
+  const { data: profiles } = useCollection<UserProfile>(profilesQuery);
 
   const handleSaveOperation = (operation: Omit<Operacao, 'id'>) => {
     if (!firestore) return;
+
+    if (operation.faturamentoLiquido > RECORD_FATURAMENTO) {
+        const userProfile = profiles?.find(p => p.id === user?.uid);
+        if(userProfile?.sounds?.recordBroken) {
+            play(userProfile.sounds.recordBroken);
+        }
+    }
 
     if (editingOperation) {
       const docRef = doc(firestore, 'operacoesSocios', editingOperation.id!);
@@ -64,8 +85,7 @@ const OperationsTable = ({
       addDocumentNonBlocking(operacoesRef, operation);
     }
     
-    setIsDialogOpen(false);
-    setEditingOperation(null);
+    handleDialogChange(false);
   };
 
   const handleEdit = (op: Operacao) => {

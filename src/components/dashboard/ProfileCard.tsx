@@ -2,25 +2,31 @@
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
-import { Edit } from 'lucide-react';
+import { Edit, Music } from 'lucide-react';
 
 export interface UserProfile {
   id: string;
   name: string;
   role: string;
   photoUrl: string;
+  sounds?: {
+    goalCompleted?: string;
+    taskCompleted?: string;
+    recordBroken?: string;
+  }
 }
 
 interface ProfileCardProps {
   profile: UserProfile;
   onEdit: () => void;
+  onEditSounds: () => void;
 }
 
 const getInitials = (name: string) => {
   return name.split(' ').map(n => n[0]).join('');
 };
 
-const ProfileCard = ({ profile, onEdit }: ProfileCardProps) => {
+const ProfileCard = ({ profile, onEdit, onEditSounds }: ProfileCardProps) => {
   return (
     <Card className="border-neutral-800 bg-transparent text-center h-full flex flex-col">
       <CardHeader className="items-center">
@@ -34,10 +40,14 @@ const ProfileCard = ({ profile, onEdit }: ProfileCardProps) => {
       <CardContent className="flex-grow">
         {/* Placeholder for more profile details in the future */}
       </CardContent>
-      <CardFooter>
+      <CardFooter className="flex flex-col gap-2">
         <Button variant="outline" className="w-full" onClick={onEdit}>
           <Edit className="w-4 h-4 mr-2" />
           Editar Perfil
+        </Button>
+        <Button variant="outline" className="w-full" onClick={onEditSounds}>
+          <Music className="w-4 h-4 mr-2" />
+          Configurar Sons
         </Button>
       </CardFooter>
     </Card>

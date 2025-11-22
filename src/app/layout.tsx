@@ -3,6 +3,7 @@ import { Inter } from 'next/font/google';
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 import { FirebaseClientProvider } from '@/firebase/client-provider';
+import { SoundProvider } from '@/providers/SoundProvider';
 
 const inter = Inter({ subsets: ['latin'] });
 
@@ -23,7 +24,9 @@ export default function RootLayout({
     <html lang="pt-BR" className="dark">
       <body className={inter.className}>
         <FirebaseClientProvider>
-          {children}
+          <SoundProvider>
+            {children}
+          </SoundProvider>
         </FirebaseClientProvider>
         <Toaster />
       </body>

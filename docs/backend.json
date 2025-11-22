@@ -177,7 +177,16 @@
         "id": { "type": "string", "description": "Unique identifier for the profile, usually the auth UID." },
         "name": { "type": "string", "description": "The name of the partner." },
         "role": { "type": "string", "description": "The partner's role or title in the team." },
-        "photoUrl": { "type": "string", "format": "uri", "description": "URL of the partner's profile picture." }
+        "photoUrl": { "type": "string", "format": "uri", "description": "URL of the partner's profile picture." },
+        "sounds": {
+          "type": "object",
+          "description": "URLs for personalized sound effects.",
+          "properties": {
+            "goalCompleted": { "type": "string", "format": "uri", "description": "Sound for when a goal is completed." },
+            "taskCompleted": { "type": "string", "format": "uri", "description": "Sound for when a task is completed." },
+            "recordBroken": { "type": "string", "format": "uri", "description": "Sound for when a record is broken." }
+          }
+        }
       },
       "required": ["id", "name", "role", "photoUrl"]
     },

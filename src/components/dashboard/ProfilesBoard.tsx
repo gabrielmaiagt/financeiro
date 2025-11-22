@@ -6,6 +6,7 @@ import { useMemoFirebase } from '@/firebase/provider';
 import ProfileCard, { UserProfile } from './ProfileCard';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import ProfileForm from './ProfileForm';
+import SoundSettings from './SoundSettings';
 import { addDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 
 const initialProfiles: Omit<UserProfile, 'id'>[] = [
@@ -16,7 +17,8 @@ const initialProfiles: Omit<UserProfile, 'id'>[] = [
 
 const ProfilesBoard = () => {
   const firestore = useFirestore();
-  const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [isProfileDialogOpen, setIsProfileDialogOpen] = useState(false);
+  const [isSoundDialogOpen, setIsSoundDialogOpen] = useState(false);
   const [editingProfile, setEditingProfile] = useState<UserProfile | null>(null);
 
   const profilesQuery = useMemoFirebase(
@@ -34,16 +36,28 @@ const ProfilesBoard = () => {
     }
   }, [firestore, isLoading, profiles]);
   
-  const handleEdit = (profile: UserProfile) => {
+  const handleEditProfile = (profile: UserProfile) => {
     setEditingProfile(profile);
-    setIsDialogOpen(true);
+    setIsProfileDialogOpen(true);
+  };
+  
+  const handleEditSounds = (profile: UserProfile) => {
+    setEditingProfile(profile);
+    setIsSoundDialogOpen(true);
   };
 
-  const handleDialogChange = (open: boolean) => {
+  const handleProfileDialogChange = (open: boolean) => {
     if (!open) {
       setEditingProfile(null);
     }
-    setIsDialogOpen(open);
+    setIsProfileDialogOpen(open);
+  }
+  
+  const handleSoundDialogChange = (open: boolean) => {
+    if (!open) {
+      setEditingProfile(null);
+    }
+    setIsSoundDialogOpen(open);
   }
 
   const handleSaveProfile = (profileData: Omit<UserProfile, 'id'>) => {
@@ -52,8 +66,16 @@ const ProfilesBoard = () => {
     const profileRef = doc(firestore, 'perfis', editingProfile.id);
     updateDoc(profileRef, profileData);
     
-    setIsDialogOpen(false);
-    setEditingProfile(null);
+    handleProfileDialogChange(false)
+  };
+  
+  const handleSaveSounds = (soundData: UserProfile['sounds']) => {
+    if (!firestore || !editingProfile) return;
+    
+    const profileRef = doc(firestore, 'perfis', editingProfile.id);
+    updateDoc(profileRef, { sounds: soundData });
+    
+    handleSoundDialogChange(false)
   };
 
   if (isLoading) {
@@ -71,12 +93,13 @@ const ProfilesBoard = () => {
           <ProfileCard 
             key={profile.id} 
             profile={profile}
-            onEdit={() => handleEdit(profile)}
+            onEdit={() => handleEditProfile(profile)}
+            onEditSounds={() => handleEditSounds(profile)}
           />
         ))}
       </div>
       
-       <Dialog open={isDialogOpen} onOpenChange={handleDialogChange}>
+       <Dialog open={isProfileDialogOpen} onOpenChange={handleProfileDialogChange}>
           <DialogContent className="sm:max-w-lg p-0 flex flex-col">
             <DialogHeader className="p-6 pb-0">
               <DialogTitle>Editar Perfil</DialogTitle>
@@ -86,7 +109,23 @@ const ProfilesBoard = () => {
             </DialogHeader>
             <ProfileForm 
               onSave={handleSaveProfile} 
-              onClose={() => handleDialogChange(false)}
+              onClose={() => handleProfileDialogChange(false)}
+              existingProfile={editingProfile} 
+            />
+          </DialogContent>
+        </Dialog>
+        
+       <Dialog open={isSoundDialogOpen} onOpenChange={handleSoundDialogChange}>
+          <DialogContent className="sm:max-w-lg p-0 flex flex-col">
+            <DialogHeader className="p-6 pb-0">
+              <DialogTitle>Configurar Sons de Comemoração</DialogTitle>
+              <DialogDescription>
+                Personalize os sons para cada evento. Cole a URL de um arquivo de áudio (.mp3, .wav).
+              </DialogDescription>
+            </DialogHeader>
+            <SoundSettings
+              onSave={handleSaveSounds} 
+              onClose={() => handleSoundDialogChange(false)}
               existingProfile={editingProfile} 
             />
           </DialogContent>
