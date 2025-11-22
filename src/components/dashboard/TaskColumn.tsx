@@ -8,9 +8,10 @@ interface TaskColumnProps {
   tasks: Task[];
   onStatusChange: (taskId: string, newStatus: TaskStatus) => void;
   onDeleteTask: (taskId: string) => void;
+  onEditTask: (task: Task) => void;
 }
 
-const TaskColumn = ({ status, tasks, onStatusChange, onDeleteTask }: TaskColumnProps) => {
+const TaskColumn = ({ status, tasks, onStatusChange, onDeleteTask, onEditTask }: TaskColumnProps) => {
   return (
     <Card className="border-neutral-800 bg-transparent h-full">
       <CardHeader>
@@ -28,6 +29,7 @@ const TaskColumn = ({ status, tasks, onStatusChange, onDeleteTask }: TaskColumnP
             task={task} 
             onStatusChange={(newStatus) => onStatusChange(task.id, newStatus)}
             onDelete={() => onDeleteTask(task.id)}
+            onEdit={() => onEditTask(task)}
           />
         ))}
       </CardContent>

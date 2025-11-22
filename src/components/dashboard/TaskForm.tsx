@@ -1,4 +1,5 @@
 'use client';
+import { useEffect } from 'react';
 import { useForm, Controller } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
@@ -8,7 +9,7 @@ import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { SheetFooter, SheetClose } from '@/components/ui/sheet';
-import { Assignee, Urgency } from './TasksBoard';
+import { Assignee, Urgency, Task } from './TasksBoard';
 
 const formSchema = z.object({
   title: z.string().min(1, 'O título é obrigatório.'),
@@ -22,18 +23,26 @@ type FormData = z.infer<typeof formSchema>;
 interface TaskFormProps {
   onSave: (data: Omit<FormData, 'id' | 'status'>) => void;
   onClose: () => void;
+  existingTask: Omit<Task, 'id' | 'status'> | null;
 }
 
-const TaskForm = ({ onSave, onClose }: TaskFormProps) => {
+const TaskForm = ({ onSave, onClose, existingTask }: TaskFormProps) => {
   const { control, handleSubmit, reset, formState: { errors } } = useForm<FormData>({
     resolver: zodResolver(formSchema),
-    defaultValues: {
-      title: '',
-      assignee: undefined,
-      urgency: 'Média',
-      dueDate: '',
-    },
   });
+
+  useEffect(() => {
+    if (existingTask) {
+      reset(existingTask);
+    } else {
+      reset({
+        title: '',
+        assignee: undefined,
+        urgency: 'Média',
+        dueDate: '',
+      });
+    }
+  }, [existingTask, reset]);
 
   const onSubmit = (data: FormData) => {
     onSave(data);
@@ -58,7 +67,7 @@ const TaskForm = ({ onSave, onClose }: TaskFormProps) => {
                 name="assignee"
                 control={control}
                 render={({ field }) => (
-                  <Select onValueChange={field.onChange} defaultValue={field.value}>
+                  <Select onValueChange={field.onChange} value={field.value}>
                     <SelectTrigger><SelectValue placeholder="Selecione..." /></SelectTrigger>
                     <SelectContent>
                       <SelectItem value="Cabral">Cabral</SelectItem>
@@ -77,7 +86,7 @@ const TaskForm = ({ onSave, onClose }: TaskFormProps) => {
                 name="urgency"
                 control={control}
                 render={({ field }) => (
-                  <Select onValueChange={field.onChange} defaultValue={field.value}>
+                  <Select onValueChange={field.onChange} value={field.value}>
                     <SelectTrigger><SelectValue placeholder="Defina a urgência" /></SelectTrigger>
                     <SelectContent>
                       <SelectItem value="Baixa">Baixa</SelectItem>
@@ -103,7 +112,7 @@ const TaskForm = ({ onSave, onClose }: TaskFormProps) => {
         <SheetClose asChild>
           <Button variant="outline">Cancelar</Button>
         </SheetClose>
-        <Button type="submit">Salvar Tarefa</Button>
+        <Button type="submit">{existingTask ? 'Atualizar Tarefa' : 'Salvar Tarefa'}</Button>
       </SheetFooter>
     </form>
   );

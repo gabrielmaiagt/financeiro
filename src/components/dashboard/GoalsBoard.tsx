@@ -5,7 +5,7 @@ import { collection, query, orderBy, doc, updateDoc } from 'firebase/firestore';
 import { useMemoFirebase } from '@/firebase/provider';
 import { Button } from '@/components/ui/button';
 import { PlusCircle, Award } from 'lucide-react';
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription, SheetTrigger } from '@/components/ui/sheet';
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from '@/components/ui/sheet';
 import GoalForm from './GoalForm';
 import { addDocumentNonBlocking, deleteDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 import GoalCard from './GoalCard';
@@ -35,6 +35,7 @@ const GoalsBoard = () => {
   const firestore = useFirestore();
   const [isSheetOpen, setIsSheetOpen] = useState(false);
   const [itemToDelete, setItemToDelete] = useState<string | null>(null);
+  const [editingGoal, setEditingGoal] = useState<Meta | null>(null);
 
   const goalsQuery = useMemoFirebase(
     () => (firestore ? query(collection(firestore, 'metas'), orderBy('title')) : null),
@@ -45,9 +46,15 @@ const GoalsBoard = () => {
 
   const handleSaveGoal = (goalData: Omit<Meta, 'id'>) => {
     if (!firestore) return;
-    const goalsRef = collection(firestore, 'metas');
-    addDocumentNonBlocking(goalsRef, goalData);
+    if (editingGoal) {
+      const goalRef = doc(firestore, 'metas', editingGoal.id);
+      updateDoc(goalRef, goalData);
+    } else {
+      const goalsRef = collection(firestore, 'metas');
+      addDocumentNonBlocking(goalsRef, goalData);
+    }
     setIsSheetOpen(false);
+    setEditingGoal(null);
   };
   
   const handleDeleteGoal = (id: string) => {
@@ -55,7 +62,7 @@ const GoalsBoard = () => {
     deleteDocumentNonBlocking(doc(firestore, 'metas', id));
   };
   
-  const handleUpdateGoal = async (id: string, newCurrentValue: number) => {
+  const handleUpdateGoalValue = async (id: string, newCurrentValue: number) => {
       if (!firestore) return;
       const goalRef = doc(firestore, 'metas', id);
       const goal = goals?.find(g => g.id === id);
@@ -64,6 +71,23 @@ const GoalsBoard = () => {
           await updateDoc(goalRef, { currentValue: newCurrentValue, completed });
       }
   };
+
+  const handleEdit = (goal: Meta) => {
+    setEditingGoal(goal);
+    setIsSheetOpen(true);
+  };
+
+  const handleOpenNew = () => {
+    setEditingGoal(null);
+    setIsSheetOpen(true);
+  }
+
+  const handleSheetChange = (open: boolean) => {
+    if (!open) {
+      setEditingGoal(null);
+    }
+    setIsSheetOpen(open);
+  }
 
   const activeGoals = goals?.filter(g => !g.completed) || [];
   const achievements = goals?.filter(g => g.completed) || [];
@@ -76,20 +100,22 @@ const GoalsBoard = () => {
     <div className="flex flex-col gap-8">
       <div className="flex justify-between items-center">
         <h2 className="text-2xl font-bold">Painel de Metas</h2>
-        <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
-          <SheetTrigger asChild>
-            <Button>
-              <PlusCircle className="mr-2 h-4 w-4" /> Nova Meta
-            </Button>
-          </SheetTrigger>
+        <Sheet open={isSheetOpen} onOpenChange={handleSheetChange}>
+          <Button onClick={handleOpenNew}>
+            <PlusCircle className="mr-2 h-4 w-4" /> Nova Meta
+          </Button>
           <SheetContent className="sm:max-w-lg p-0 flex flex-col">
             <SheetHeader>
-              <SheetTitle>Adicionar Nova Meta</SheetTitle>
+              <SheetTitle>{editingGoal ? 'Editar Meta' : 'Adicionar Nova Meta'}</SheetTitle>
               <SheetDescription>
-                Defina um objetivo, seu valor alvo e acompanhe seu progresso.
+                {editingGoal ? 'Ajuste os detalhes da sua meta.' : 'Defina um objetivo, seu valor alvo e acompanhe seu progresso.'}
               </SheetDescription>
             </SheetHeader>
-            <GoalForm onSave={handleSaveGoal} onClose={() => setIsSheetOpen(false)} />
+            <GoalForm 
+              onSave={handleSaveGoal} 
+              onClose={() => handleSheetChange(false)}
+              existingGoal={editingGoal} 
+            />
           </SheetContent>
         </Sheet>
       </div>
@@ -102,8 +128,9 @@ const GoalsBoard = () => {
                     <GoalCard 
                         key={goal.id} 
                         goal={goal} 
-                        onUpdate={handleUpdateGoal} 
+                        onUpdateValue={handleUpdateGoalValue} 
                         onDelete={() => setItemToDelete(goal.id)}
+                        onEdit={() => handleEdit(goal)}
                     />
                 ))
             ) : (
@@ -154,5 +181,3 @@ const GoalsBoard = () => {
 };
 
 export default GoalsBoard;
-
-    

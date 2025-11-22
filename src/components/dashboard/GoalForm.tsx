@@ -1,4 +1,5 @@
 'use client';
+import { useEffect } from 'react';
 import { useForm, Controller } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
@@ -7,6 +8,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { SheetFooter, SheetClose } from '@/components/ui/sheet';
+import type { Meta } from './GoalsBoard';
 
 const formSchema = z.object({
   title: z.string().min(1, 'O título é obrigatório.'),
@@ -20,18 +22,33 @@ type FormData = z.infer<typeof formSchema>;
 interface GoalFormProps {
   onSave: (data: any) => void;
   onClose: () => void;
+  existingGoal: Omit<Meta, 'id'> | null;
 }
 
-const GoalForm = ({ onSave, onClose }: GoalFormProps) => {
+const GoalForm = ({ onSave, onClose, existingGoal }: GoalFormProps) => {
   const { control, handleSubmit, reset, formState: { errors } } = useForm<FormData>({
     resolver: zodResolver(formSchema),
-    defaultValues: {
+    defaultValues: existingGoal || {
       title: '',
       currentValue: 0,
       targetValue: 10000,
       unit: 'R$',
     },
   });
+
+  useEffect(() => {
+    if (existingGoal) {
+      reset(existingGoal);
+    } else {
+      reset({
+        title: '',
+        currentValue: 0,
+        targetValue: 10000,
+        unit: 'R$',
+      });
+    }
+  }, [existingGoal, reset]);
+
 
   const onSubmit = (data: FormData) => {
     onSave({
@@ -87,12 +104,10 @@ const GoalForm = ({ onSave, onClose }: GoalFormProps) => {
         <SheetClose asChild>
           <Button variant="outline">Cancelar</Button>
         </SheetClose>
-        <Button type="submit">Salvar Meta</Button>
+        <Button type="submit">{existingGoal ? 'Atualizar Meta' : 'Salvar Meta'}</Button>
       </SheetFooter>
     </form>
   );
 };
 
 export default GoalForm;
-
-    

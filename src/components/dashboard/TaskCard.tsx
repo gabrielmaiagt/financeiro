@@ -1,6 +1,6 @@
 'use client';
 import { Task, Urgency, TaskStatus } from './TasksBoard';
-import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
+import { Card, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuSub, DropdownMenuSubTrigger, DropdownMenuSubContent, DropdownMenuPortal } from '@/components/ui/dropdown-menu';
@@ -11,6 +11,7 @@ interface TaskCardProps {
   task: Task;
   onStatusChange: (newStatus: TaskStatus) => void;
   onDelete: () => void;
+  onEdit: () => void;
 }
 
 const urgencyColors: Record<Urgency, string> = {
@@ -26,7 +27,7 @@ const getInitials = (name: string) => {
 
 const allStatuses: TaskStatus[] = ['A Fazer', 'Em Progresso', 'Concluído'];
 
-const TaskCard = ({ task, onStatusChange, onDelete }: TaskCardProps) => {
+const TaskCard = ({ task, onStatusChange, onDelete, onEdit }: TaskCardProps) => {
   const otherStatuses = allStatuses.filter(s => s !== task.status);
   
   return (
@@ -58,7 +59,7 @@ const TaskCard = ({ task, onStatusChange, onDelete }: TaskCardProps) => {
                 </DropdownMenuSubContent>
               </DropdownMenuPortal>
             </DropdownMenuSub>
-            <DropdownMenuItem disabled>Editar</DropdownMenuItem>
+            <DropdownMenuItem onSelect={onEdit}>Editar</DropdownMenuItem>
             <DropdownMenuItem className="text-destructive" onClick={onDelete}>Excluir</DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>

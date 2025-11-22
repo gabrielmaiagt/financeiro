@@ -20,10 +20,10 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
-import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/components/ui/sheet';
 import OperationForm from './OperationForm';
-import { addDocumentNonBlocking } from '@/firebase/non-blocking-updates';
-import { collection, Timestamp } from 'firebase/firestore';
+import { addDocumentNonBlocking, updateDocumentNonBlocking } from '@/firebase/non-blocking-updates';
+import { collection, doc, Timestamp } from 'firebase/firestore';
 import { useFirestore } from '@/firebase';
 
 interface OperationsTableProps {
@@ -51,14 +51,40 @@ const OperationsTable = ({
   const [isSheetOpen, setIsSheetOpen] = useState(false);
   const firestore = useFirestore();
   const [itemToDelete, setItemToDelete] = useState<string | null>(null);
-
+  const [editingOperation, setEditingOperation] = useState<Operacao | null>(null);
 
   const handleSaveOperation = (operation: Omit<Operacao, 'id'>) => {
     if (!firestore) return;
-    const operacoesRef = collection(firestore, 'operacoesSocios');
-    addDocumentNonBlocking(operacoesRef, operation);
-    setIsSheetOpen(false); // Close sheet on save
+
+    if (editingOperation) {
+      const docRef = doc(firestore, 'operacoesSocios', editingOperation.id!);
+      updateDocumentNonBlocking(docRef, operation);
+    } else {
+      const operacoesRef = collection(firestore, 'operacoesSocios');
+      addDocumentNonBlocking(operacoesRef, operation);
+    }
+    
+    setIsSheetOpen(false);
+    setEditingOperation(null);
   };
+
+  const handleEdit = (op: Operacao) => {
+    setEditingOperation(op);
+    setIsSheetOpen(true);
+  };
+
+  const handleOpenNew = () => {
+    setEditingOperation(null);
+    setIsSheetOpen(true);
+  }
+
+  const handleSheetChange = (open: boolean) => {
+    if (!open) {
+      setEditingOperation(null);
+    }
+    setIsSheetOpen(open);
+  }
+
 
   const summary = operacoes.reduce(
     (acc, op) => {
@@ -92,20 +118,18 @@ const OperationsTable = ({
               onChange={(e) => setSearchTerm(e.target.value)}
               className="w-full sm:w-[250px]"
             />
-             <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
-              <SheetTrigger asChild>
-                <Button className="w-full sm:w-auto">
+             <Sheet open={isSheetOpen} onOpenChange={handleSheetChange}>
+                <Button onClick={handleOpenNew}>
                   <PlusCircle className="mr-2 h-4 w-4" /> Novo Lançamento
                 </Button>
-              </SheetTrigger>
               <SheetContent className="sm:max-w-lg p-0 flex flex-col">
                 <SheetHeader>
-                  <SheetTitle>Novo lançamento</SheetTitle>
+                  <SheetTitle>{editingOperation ? 'Editar Lançamento' : 'Novo Lançamento'}</SheetTitle>
                   <SheetDescription>
-                    Preencha os dados da operação para calcular a divisão.
+                    {editingOperation ? 'Ajuste os dados da operação.' : 'Preencha os dados da operação para calcular a divisão.'}
                   </SheetDescription>
                 </SheetHeader>
-                <OperationForm onSave={handleSaveOperation} onClose={() => setIsSheetOpen(false)} />
+                <OperationForm onSave={handleSaveOperation} onClose={() => handleSheetChange(false)} existingOperation={editingOperation} />
               </SheetContent>
             </Sheet>
           </div>
@@ -155,7 +179,7 @@ const OperationsTable = ({
                           </Button>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="end">
-                          <DropdownMenuItem disabled>Editar</DropdownMenuItem>
+                          <DropdownMenuItem onClick={() => handleEdit(op)}>Editar</DropdownMenuItem>
                           <DropdownMenuItem onClick={() => setItemToDelete(op.id!)} className="text-destructive">
                             Excluir
                           </DropdownMenuItem>

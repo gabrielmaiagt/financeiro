@@ -8,8 +8,9 @@ import { Meta } from './GoalsBoard';
 
 interface GoalCardProps {
   goal: Meta;
-  onUpdate: (id: string, newCurrentValue: number) => void;
+  onUpdateValue: (id: string, newCurrentValue: number) => void;
   onDelete: (id: string) => void;
+  onEdit: () => void;
 }
 
 const formatValue = (value: number, unit?: string) => {
@@ -19,19 +20,19 @@ const formatValue = (value: number, unit?: string) => {
     return `${value.toLocaleString('pt-BR')} ${unit || ''}`.trim();
   };
 
-const GoalCard = ({ goal, onUpdate, onDelete }: GoalCardProps) => {
+const GoalCard = ({ goal, onUpdateValue, onDelete, onEdit }: GoalCardProps) => {
   const [isEditing, setIsEditing] = useState(false);
   const [currentValue, setCurrentValue] = useState(goal.currentValue);
 
   const progress = Math.min((goal.currentValue / goal.targetValue) * 100, 100);
 
   const handleUpdate = () => {
-    onUpdate(goal.id, currentValue);
+    onUpdateValue(goal.id, currentValue);
     setIsEditing(false);
   };
   
   const handleMarkAsComplete = () => {
-    onUpdate(goal.id, goal.targetValue);
+    onUpdateValue(goal.id, goal.targetValue);
   }
 
   return (
@@ -43,7 +44,7 @@ const GoalCard = ({ goal, onUpdate, onDelete }: GoalCardProps) => {
                 {goal.title}
             </CardTitle>
             <div className="flex gap-1">
-                 <Button variant="ghost" size="icon" className="w-8 h-8" onClick={() => setIsEditing(!isEditing)}>
+                 <Button variant="ghost" size="icon" className="w-8 h-8" onClick={onEdit}>
                     <Edit className="w-4 h-4" />
                 </Button>
                 <Button variant="ghost" size="icon" className="w-8 h-8 text-destructive" onClick={() => onDelete(goal.id)}>
@@ -88,5 +89,3 @@ const GoalCard = ({ goal, onUpdate, onDelete }: GoalCardProps) => {
 };
 
 export default GoalCard;
-
-    

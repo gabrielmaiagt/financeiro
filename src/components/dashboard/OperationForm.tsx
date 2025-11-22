@@ -1,13 +1,13 @@
 'use client';
 
-import { useMemo } from 'react';
+import { useMemo, useEffect } from 'react';
 import { useForm, Controller } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { Timestamp } from 'firebase/firestore';
 
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Calendar } from '@/components/ui/calendar';
@@ -19,6 +19,7 @@ import { ptBR } from 'date-fns/locale';
 import { useToast } from '@/hooks/use-toast';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { SheetFooter, SheetClose } from '@/components/ui/sheet';
+import type { Operacao } from '@/app/page';
 
 const formSchema = z.object({
   data: z.date({ required_error: 'A data é obrigatória.' }),
@@ -36,6 +37,7 @@ type FormData = z.infer<typeof formSchema>;
 interface OperationFormProps {
   onSave: (data: any) => void;
   onClose: () => void;
+  existingOperation: Operacao | null;
 }
 
 const formatCurrency = (value: number) => {
@@ -46,7 +48,7 @@ const formatCurrency = (value: number) => {
   }).format(value);
 };
 
-const OperationForm = ({ onSave, onClose }: OperationFormProps) => {
+const OperationForm = ({ onSave, onClose, existingOperation }: OperationFormProps) => {
   const { toast } = useToast();
   const {
     control,
@@ -56,17 +58,27 @@ const OperationForm = ({ onSave, onClose }: OperationFormProps) => {
     formState: { errors },
   } = useForm<FormData>({
     resolver: zodResolver(formSchema),
-    defaultValues: {
-      data: new Date(),
-      descricao: '',
-      faturamentoLiquido: 0,
-      gastoAnuncio: 0,
-      taxaGateway: 4.0,
-      percentualCabral: 65,
-      percentualBiel: 25,
-      percentualSoares: 10,
-    },
   });
+
+  useEffect(() => {
+    if (existingOperation) {
+      reset({
+        ...existingOperation,
+        data: existingOperation.data.toDate(),
+      });
+    } else {
+      reset({
+        data: new Date(),
+        descricao: '',
+        faturamentoLiquido: 0,
+        gastoAnuncio: 0,
+        taxaGateway: 4.0,
+        percentualCabral: 65,
+        percentualBiel: 25,
+        percentualSoares: 10,
+      });
+    }
+  }, [existingOperation, reset]);
 
   const [faturamentoLiquido, gastoAnuncio, taxaGateway, percentualCabral, percentualBiel, percentualSoares] = watch([
     'faturamentoLiquido',
@@ -81,10 +93,6 @@ const OperationForm = ({ onSave, onClose }: OperationFormProps) => {
     const fl = Number(faturamentoLiquido) || 0;
     const ga = Number(gastoAnuncio) || 0;
     const tg = Number(taxaGateway) || 0;
-
-    if (fl === 0 && ga === 0 && tg === 4.0) {
-      return null;
-    }
 
     const lucroLiquido = fl - ga - tg;
     const pCabral = Number(percentualCabral) / 100;
@@ -122,7 +130,7 @@ const OperationForm = ({ onSave, onClose }: OperationFormProps) => {
     onSave(operationData);
     toast({
       title: "Sucesso!",
-      description: "Lançamento salvo com sucesso.",
+      description: `Lançamento ${existingOperation ? 'atualizado' : 'salvo'} com sucesso.`,
     });
     reset();
     onClose();
@@ -269,7 +277,7 @@ const OperationForm = ({ onSave, onClose }: OperationFormProps) => {
           <Button variant="outline">Cancelar</Button>
         </SheetClose>
         <Button type="submit">
-          Salvar Lançamento
+          {existingOperation ? 'Atualizar Lançamento' : 'Salvar Lançamento'}
         </Button>
       </SheetFooter>
     </form>

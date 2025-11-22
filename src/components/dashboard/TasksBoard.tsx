@@ -7,7 +7,7 @@ import { useMemoFirebase } from '@/firebase/provider';
 import TaskColumn from './TaskColumn';
 import { Button } from '@/components/ui/button';
 import { PlusCircle } from 'lucide-react';
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription, SheetTrigger } from '@/components/ui/sheet';
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from '@/components/ui/sheet';
 import TaskForm from './TaskForm';
 import { addDocumentNonBlocking, deleteDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 import {
@@ -40,6 +40,7 @@ const TasksBoard = () => {
   const firestore = useFirestore();
   const [isSheetOpen, setIsSheetOpen] = useState(false);
   const [itemToDelete, setItemToDelete] = useState<string | null>(null);
+  const [editingTask, setEditingTask] = useState<Task | null>(null);
 
   const tasksQuery = useMemoFirebase(
     () => (firestore ? query(collection(firestore, 'tarefas')) : null),
@@ -50,9 +51,17 @@ const TasksBoard = () => {
 
   const handleSaveTask = (taskData: Omit<Task, 'id' | 'status'>) => {
     if (!firestore) return;
-    const tasksRef = collection(firestore, 'tarefas');
-    addDocumentNonBlocking(tasksRef, { ...taskData, status: 'A Fazer' });
+
+    if (editingTask) {
+        const taskRef = doc(firestore, 'tarefas', editingTask.id);
+        updateDoc(taskRef, { ...editingTask, ...taskData });
+    } else {
+        const tasksRef = collection(firestore, 'tarefas');
+        addDocumentNonBlocking(tasksRef, { ...taskData, status: 'A Fazer' });
+    }
+
     setIsSheetOpen(false);
+    setEditingTask(null);
   };
   
   const handleStatusChange = (taskId: string, newStatus: TaskStatus) => {
@@ -65,6 +74,23 @@ const TasksBoard = () => {
     if (!firestore) return;
     deleteDocumentNonBlocking(doc(firestore, 'tarefas', taskId));
   };
+  
+  const handleEdit = (task: Task) => {
+    setEditingTask(task);
+    setIsSheetOpen(true);
+  };
+
+  const handleOpenNew = () => {
+    setEditingTask(null);
+    setIsSheetOpen(true);
+  }
+
+  const handleSheetChange = (open: boolean) => {
+    if (!open) {
+      setEditingTask(null);
+    }
+    setIsSheetOpen(open);
+  }
 
 
   if (isLoading) {
@@ -75,20 +101,18 @@ const TasksBoard = () => {
     <div className="flex flex-col gap-6">
       <div className="flex justify-between items-center">
         <h2 className="text-2xl font-bold">Quadro de Tarefas</h2>
-        <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
-          <SheetTrigger asChild>
-            <Button>
-              <PlusCircle className="mr-2 h-4 w-4" /> Nova Tarefa
-            </Button>
-          </SheetTrigger>
+        <Sheet open={isSheetOpen} onOpenChange={handleSheetChange}>
+          <Button onClick={handleOpenNew}>
+            <PlusCircle className="mr-2 h-4 w-4" /> Nova Tarefa
+          </Button>
           <SheetContent className="sm:max-w-lg p-0 flex flex-col">
             <SheetHeader>
-              <SheetTitle>Adicionar Nova Tarefa</SheetTitle>
+              <SheetTitle>{editingTask ? 'Editar Tarefa' : 'Adicionar Nova Tarefa'}</SheetTitle>
               <SheetDescription>
-                Preencha os detalhes da tarefa que você quer criar.
+                {editingTask ? 'Ajuste os detalhes da sua tarefa.' : 'Preencha os detalhes da tarefa que você quer criar.'}
               </SheetDescription>
             </SheetHeader>
-            <TaskForm onSave={handleSaveTask} onClose={() => setIsSheetOpen(false)} />
+            <TaskForm onSave={handleSaveTask} onClose={() => handleSheetChange(false)} existingTask={editingTask} />
           </SheetContent>
         </Sheet>
       </div>
@@ -101,6 +125,7 @@ const TasksBoard = () => {
             tasks={tasks?.filter((task) => task.status === status) || []}
             onStatusChange={handleStatusChange}
             onDeleteTask={(taskId) => setItemToDelete(taskId)}
+            onEditTask={handleEdit}
           />
         ))}
       </div>
