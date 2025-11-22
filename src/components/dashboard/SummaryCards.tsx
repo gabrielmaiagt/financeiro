@@ -24,7 +24,7 @@ interface MetricCardProps {
 }
 
 const MetricCard: React.FC<MetricCardProps> = ({ title, value, icon, valueClassName }) => (
-  <Card>
+  <Card className="transition-transform duration-300 ease-in-out hover:scale-[1.03] hover:shadow-primary/20 hover:shadow-lg">
     <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
       <CardTitle className="text-sm font-medium text-muted-foreground">{title}</CardTitle>
       {icon}
