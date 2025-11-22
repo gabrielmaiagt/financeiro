@@ -1,31 +1,59 @@
 'use client';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useFirestore, useCollection } from '@/firebase';
-import { collection, query } from 'firebase/firestore';
+import { collection, query, doc, updateDoc, addDoc } from 'firebase/firestore';
 import { useMemoFirebase } from '@/firebase/provider';
 import ProfileCard, { UserProfile } from './ProfileCard';
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from '@/components/ui/sheet';
+import ProfileForm from './ProfileForm';
+import { addDocumentNonBlocking } from '@/firebase/non-blocking-updates';
+
+const initialProfiles: Omit<UserProfile, 'id'>[] = [
+  { name: 'Cabral', role: 'Gestor de Tráfego & Estrategista', photoUrl: 'https://i.pravatar.cc/150?u=cabral' },
+  { name: 'Biel', role: 'Copywriter & Social Media', photoUrl: 'https://i.pravatar.cc/150?u=biel' },
+  { name: 'Soares', role: 'Editor de Vídeo & Designer', photoUrl: 'https://i.pravatar.cc/150?u=soares' }
+];
 
 const ProfilesBoard = () => {
   const firestore = useFirestore();
+  const [isSheetOpen, setIsSheetOpen] = useState(false);
+  const [editingProfile, setEditingProfile] = useState<UserProfile | null>(null);
 
-  // In a real app, this would come from a 'users' or 'profiles' collection
-  const profiles: UserProfile[] = [
-    { id: '1', name: 'Cabral', role: 'Gestor de Tráfego & Estrategista', photoUrl: 'https://i.pravatar.cc/150?u=cabral' },
-    { id: '2', name: 'Biel', role: 'Copywriter & Social Media', photoUrl: 'https://i.pravatar.cc/150?u=biel' },
-    { id: '3', name: 'Soares', role: 'Editor de Vídeo & Designer', photoUrl: 'https://i.pravatar.cc/150?u=soares' }
-  ];
-
-  const { data: realProfiles, isLoading } = useCollection<UserProfile>(
-    useMemoFirebase(() => (firestore ? query(collection(firestore, 'perfis')) : null), [firestore])
+  const profilesQuery = useMemoFirebase(
+    () => (firestore ? query(collection(firestore, 'perfis')) : null),
+    [firestore]
   );
+  const { data: profiles, isLoading } = useCollection<UserProfile>(profilesQuery);
+
+  useEffect(() => {
+    if (firestore && !isLoading && profiles?.length === 0) {
+      const perfisRef = collection(firestore, 'perfis');
+      initialProfiles.forEach(profile => {
+        addDocumentNonBlocking(perfisRef, profile);
+      });
+    }
+  }, [firestore, isLoading, profiles]);
   
-  const displayProfiles = realProfiles && realProfiles.length > 0 ? realProfiles : profiles;
-
-
   const handleEdit = (profile: UserProfile) => {
-    // TODO: Implement editing logic
-    console.log('Editing profile:', profile.id);
-    alert('A funcionalidade de edição de perfil será implementada em breve!');
+    setEditingProfile(profile);
+    setIsSheetOpen(true);
+  };
+
+  const handleSheetChange = (open: boolean) => {
+    if (!open) {
+      setEditingProfile(null);
+    }
+    setIsSheetOpen(open);
+  }
+
+  const handleSaveProfile = (profileData: Omit<UserProfile, 'id'>) => {
+    if (!firestore || !editingProfile) return;
+    
+    const profileRef = doc(firestore, 'perfis', editingProfile.id);
+    updateDoc(profileRef, profileData);
+    
+    setIsSheetOpen(false);
+    setEditingProfile(null);
   };
 
   if (isLoading) {
@@ -39,7 +67,7 @@ const ProfilesBoard = () => {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {displayProfiles.map((profile) => (
+        {profiles && profiles.map((profile) => (
           <ProfileCard 
             key={profile.id} 
             profile={profile}
@@ -47,6 +75,22 @@ const ProfilesBoard = () => {
           />
         ))}
       </div>
+      
+       <Sheet open={isSheetOpen} onOpenChange={handleSheetChange}>
+          <SheetContent className="sm:max-w-lg p-0 flex flex-col">
+            <SheetHeader>
+              <SheetTitle>Editar Perfil</SheetTitle>
+              <SheetDescription>
+                Altere as informações do perfil. As alterações serão visíveis para todos.
+              </SheetDescription>
+            </SheetHeader>
+            <ProfileForm 
+              onSave={handleSaveProfile} 
+              onClose={() => handleSheetChange(false)}
+              existingProfile={editingProfile} 
+            />
+          </SheetContent>
+        </Sheet>
     </div>
   );
 };
