@@ -33,7 +33,10 @@ const TaskForm = ({ onSave, onClose, existingTask }: TaskFormProps) => {
 
   useEffect(() => {
     if (existingTask) {
-      reset(existingTask);
+      reset({
+        ...existingTask,
+        dueDate: existingTask.dueDate || '',
+      });
     } else {
       reset({
         title: '',
