@@ -9,6 +9,7 @@ import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { PlusCircle, Trash2 } from 'lucide-react';
 import { format } from 'date-fns';
+import { ptBR } from 'date-fns/locale';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -84,106 +85,100 @@ const OperationsTable = ({
   );
 
   return (
-    <Card className="shadow-lg">
+    <Card>
       <CardHeader>
-        <div className="flex justify-between items-center">
-          <CardTitle>Lançamentos registrados</CardTitle>
-          <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
-            <SheetTrigger asChild>
-              <Button>
-                <PlusCircle className="mr-2 h-4 w-4" /> Novo Lançamento
-              </Button>
-            </SheetTrigger>
-            <SheetContent className="p-0 flex flex-col">
-              <SheetHeader>
-                <SheetTitle>Novo lançamento</SheetTitle>
-                <SheetDescription>
-                  Preencha os dados da operação para calcular a divisão.
-                </SheetDescription>
-              </SheetHeader>
-              <OperationForm onSave={handleSaveOperation} onClose={() => setIsSheetOpen(false)} />
-            </SheetContent>
-          </Sheet>
-        </div>
-        <div className="flex flex-col md:flex-row gap-4 mt-4">
-          <Input
-            placeholder="Buscar por descrição..."
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full md:w-1/3"
-          />
-          <Select
-            value={selectedMonth}
-            onValueChange={(value) => {
-              if (value === 'all') {
-                setSelectedMonth('');
-              } else {
-                setSelectedMonth(value);
-              }
-            }}
-          >
-            <SelectTrigger className="w-full md:w-[180px]">
-              <SelectValue placeholder="Filtrar por mês..." />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="all">Todos os meses</SelectItem>
-              {availableMonths.map(month => (
-                <SelectItem key={month} value={month}>
-                  {format(new Date(`${month}-02`), 'MMMM yyyy')}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+        <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-4">
+          <CardTitle>Lançamentos Registrados</CardTitle>
+          <div className="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
+            <Input
+              placeholder="Buscar por descrição..."
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              className="w-full sm:w-[250px]"
+            />
+            <Select
+              value={selectedMonth}
+              onValueChange={(value) => setSelectedMonth(value === 'all' ? '' : value)}
+            >
+              <SelectTrigger className="w-full sm:w-[200px]">
+                <SelectValue placeholder="Filtrar por mês..." />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">Todos os meses</SelectItem>
+                {availableMonths.map(month => (
+                  <SelectItem key={month} value={month}>
+                    {format(new Date(`${month}-02`), 'MMMM/yyyy', { locale: ptBR })}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+             <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
+              <SheetTrigger asChild>
+                <Button className="w-full sm:w-auto">
+                  <PlusCircle className="mr-2 h-4 w-4" /> Novo Lançamento
+                </Button>
+              </SheetTrigger>
+              <SheetContent className="sm:max-w-lg p-0 flex flex-col">
+                <SheetHeader>
+                  <SheetTitle>Novo lançamento</SheetTitle>
+                  <SheetDescription>
+                    Preencha os dados da operação para calcular a divisão.
+                  </SheetDescription>
+                </SheetHeader>
+                <OperationForm onSave={handleSaveOperation} onClose={() => setIsSheetOpen(false)} />
+              </SheetContent>
+            </Sheet>
+          </div>
         </div>
       </CardHeader>
       <CardContent>
-        <div className="hidden md:block">
+        <div className="overflow-x-auto">
             <Table>
             <TableHeader>
                 <TableRow>
                 <TableHead>Data</TableHead>
                 <TableHead>Descrição</TableHead>
-                <TableHead>Fat. Líquido</TableHead>
-                <TableHead>Gasto Anúncio</TableHead>
-                <TableHead>Taxa</TableHead>
-                <TableHead>Lucro Líquido</TableHead>
-                <TableHead>Cabral</TableHead>
-                <TableHead>Biel</TableHead>
-                <TableHead>Soares</TableHead>
-                <TableHead>Total Cabral</TableHead>
-                <TableHead>Ações</TableHead>
+                <TableHead className="text-right">Fat. Líquido</TableHead>
+                <TableHead className="text-right">Gasto Anúncio</TableHead>
+                <TableHead className="text-right">Taxa</TableHead>
+                <TableHead className="text-right">Lucro Líquido</TableHead>
+                <TableHead className="text-right">Cabral</TableHead>
+                <TableHead className="text-right">Biel</TableHead>
+                <TableHead className="text-right">Soares</TableHead>
+                <TableHead className="text-right font-bold">Total Cabral</TableHead>
+                <TableHead className="text-center">Ações</TableHead>
                 </TableRow>
             </TableHeader>
             <TableBody>
                 {isLoading ? (
-                <TableRow><TableCell colSpan={11} className="text-center">Carregando...</TableCell></TableRow>
+                <TableRow><TableCell colSpan={11} className="text-center h-24">Carregando lançamentos...</TableCell></TableRow>
                 ) : operacoes.length === 0 ? (
-                <TableRow><TableCell colSpan={11} className="text-center">Nenhum lançamento encontrado.</TableCell></TableRow>
+                <TableRow><TableCell colSpan={11} className="text-center h-24">Nenhum lançamento encontrado para o período.</TableCell></TableRow>
                 ) : (
                 operacoes.map((op) => (
-                    <TableRow key={op.id}>
-                    <TableCell>{op.data?.toDate ? format(op.data.toDate(), 'dd/MM/yyyy') : 'Data inválida'}</TableCell>
-                    <TableCell>{op.descricao}</TableCell>
-                    <TableCell>{formatCurrency(op.faturamentoLiquido)}</TableCell>
-                    <TableCell>{formatCurrency(op.gastoAnuncio)}</TableCell>
-                    <TableCell>{formatCurrency(op.taxaGateway)}</TableCell>
-                    <TableCell className={op.lucroLiquido < 0 ? 'text-red-500' : 'text-green-500'}>{formatCurrency(op.lucroLiquido)}</TableCell>
-                    <TableCell>{formatCurrency(op.valorCabral)}</TableCell>
-                    <TableCell>{formatCurrency(op.valorBiel)}</TableCell>
-                    <TableCell>{formatCurrency(op.valorSoares)}</TableCell>
-                    <TableCell className="font-bold">{formatCurrency(op.totalCabral)}</TableCell>
-                    <TableCell>
+                    <TableRow key={op.id} className="hover:bg-muted/50">
+                    <TableCell>{op.data?.toDate ? format(op.data.toDate(), 'dd/MM/yy') : 'N/A'}</TableCell>
+                    <TableCell className="font-medium">{op.descricao}</TableCell>
+                    <TableCell className="text-right">{formatCurrency(op.faturamentoLiquido)}</TableCell>
+                    <TableCell className="text-right">{formatCurrency(op.gastoAnuncio)}</TableCell>
+                    <TableCell className="text-right">{formatCurrency(op.taxaGateway)}</TableCell>
+                    <TableCell className={`text-right font-semibold ${op.lucroLiquido < 0 ? 'text-red-500' : 'text-green-500'}`}>{formatCurrency(op.lucroLiquido)}</TableCell>
+                    <TableCell className="text-right">{formatCurrency(op.valorCabral)}</TableCell>
+                    <TableCell className="text-right">{formatCurrency(op.valorBiel)}</TableCell>
+                    <TableCell className="text-right">{formatCurrency(op.valorSoares)}</TableCell>
+                    <TableCell className="text-right font-bold">{formatCurrency(op.totalCabral)}</TableCell>
+                    <TableCell className="text-center">
                         <AlertDialog>
                         <AlertDialogTrigger asChild>
-                            <Button variant="ghost" size="icon" className="text-red-500 hover:text-red-700">
+                            <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-red-500">
                                 <Trash2 className="h-4 w-4" />
                             </Button>
                         </AlertDialogTrigger>
                         <AlertDialogContent>
                             <AlertDialogHeader>
-                            <AlertDialogTitle>Você tem certeza?</AlertDialogTitle>
+                            <AlertDialogTitle>Você tem certeza absoluta?</AlertDialogTitle>
                             <AlertDialogDescription>
-                                Essa ação não pode ser desfeita. Isso excluirá permanentemente o lançamento.
+                                Essa ação não pode ser desfeita. Isso excluirá permanentemente o lançamento e removerá os dados de nossos servidores.
                             </AlertDialogDescription>
                             </AlertDialogHeader>
                             <AlertDialogFooter>
@@ -200,80 +195,36 @@ const OperationsTable = ({
             </Table>
         </div>
 
-        {/* Mobile View */}
-        <div className="md:hidden space-y-4">
-            {isLoading ? (
-                <p className="text-center">Carregando...</p>
-            ) : operacoes.length === 0 ? (
-                <p className="text-center">Nenhum lançamento encontrado.</p>
-            ) : (
-                operacoes.map(op => (
-                    <Card key={op.id} className="p-4">
-                        <div className="flex justify-between items-start">
-                            <div>
-                                <p className="font-bold">{op.descricao}</p>
-                                <p className="text-sm text-gray-500">{op.data?.toDate ? format(op.data.toDate(), 'dd/MM/yyyy') : 'Data inválida'}</p>
-                            </div>
-                            <AlertDialog>
-                                <AlertDialogTrigger asChild>
-                                    <Button variant="ghost" size="icon" className="text-red-500 hover:text-red-700 -mt-2 -mr-2">
-                                        <Trash2 className="h-4 w-4" />
-                                    </Button>
-                                </AlertDialogTrigger>
-                                <AlertDialogContent>
-                                    <AlertDialogHeader>
-                                    <AlertDialogTitle>Você tem certeza?</AlertDialogTitle>
-                                    <AlertDialogDescription>
-                                        Essa ação não pode ser desfeita. Isso excluirá permanentemente o lançamento.
-                                    </AlertDialogDescription>
-                                    </AlertDialogHeader>
-                                    <AlertDialogFooter>
-                                    <AlertDialogCancel>Cancelar</AlertDialogCancel>
-                                    <AlertDialogAction onClick={() => op.id && onDelete(op.id)} className="bg-red-600 hover:bg-red-700">Excluir</AlertDialogAction>
-                                    </AlertDialogFooter>
-                                </AlertDialogContent>
-                            </AlertDialog>
-                        </div>
-                        <div className="mt-4 space-y-2 text-sm">
-                            <div className="flex justify-between"><span>Faturamento Líquido:</span> <span>{formatCurrency(op.faturamentoLiquido)}</span></div>
-                            <div className="flex justify-between"><span>Gasto Anúncio:</span> <span>{formatCurrency(op.gastoAnuncio)}</span></div>
-                            <div className={`flex justify-between font-semibold ${op.lucroLiquido < 0 ? 'text-red-500' : 'text-green-500'}`}><span>Lucro Líquido:</span> <span>{formatCurrency(op.lucroLiquido)}</span></div>
-                            <div className="flex justify-between font-bold text-base pt-2 border-t"><span>Total Cabral:</span> <span>{formatCurrency(op.totalCabral)}</span></div>
-                        </div>
-                    </Card>
-                ))
-            )}
-        </div>
 
         {operacoes.length > 0 && (
-            <Card className="mt-6">
+            <Card className="mt-6 bg-secondary">
                 <CardHeader>
-                    <CardTitle>Resumo do Período Filtrado</CardTitle>
+                    <CardTitle className="text-base">Resumo do Período Filtrado</CardTitle>
                 </CardHeader>
-                <CardContent className="grid grid-cols-2 sm:grid-cols-3 gap-4 text-sm">
-                    <div className="flex flex-col">
-                        <span className="font-semibold">Fat. Líquido Total</span>
-                        <span>{formatCurrency(summary.faturamentoLiquido)}</span>
+                <CardContent className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 text-sm">
+                    <div className="flex flex-col p-2 rounded-md bg-background/50">
+                        <span className="font-semibold text-muted-foreground">Fat. Líquido Total</span>
+                        <span className="font-bold text-lg">{formatCurrency(summary.faturamentoLiquido)}</span>
                     </div>
-                    <div className="flex flex-col">
-                        <span className="font-semibold">Gasto Total</span>
-                        <span>{formatCurrency(summary.gastoAnuncio)}</span>
+                    <div className="flex flex-col p-2 rounded-md bg-background/50">
+                        <span className="font-semibold text-muted-foreground">Gasto Total</span>
+                        <span className="font-bold text-lg">{formatCurrency(summary.gastoAnuncio)}</span>
                     </div>
-                     <div className="flex flex-col">
-                        <span className="font-semibold">Lucro Líquido Total</span>
-                        <span className={summary.lucroLiquido < 0 ? 'text-red-500' : 'text-green-500'}>{formatCurrency(summary.lucroLiquido)}</span>
+                     <div className="flex flex-col p-2 rounded-md bg-background/50">
+                        <span className="font-semibold text-muted-foreground">Lucro Líquido Total</span>
+                        <span className={`font-bold text-lg ${summary.lucroLiquido < 0 ? 'text-red-500' : 'text-green-500'}`}>{formatCurrency(summary.lucroLiquido)}</span>
                     </div>
-                     <div className="flex flex-col font-bold">
-                        <span >Total Cabral</span>
-                        <span>{formatCurrency(summary.totalCabral)}</span>
+                     <div className="flex flex-col p-2 rounded-md bg-background/50 font-bold text-blue-400">
+                        <span className="font-semibold text-muted-foreground">Total Cabral</span>
+                        <span className="font-bold text-lg">{formatCurrency(summary.totalCabral)}</span>
                     </div>
-                     <div className="flex flex-col">
-                        <span className="font-semibold">Total Biel</span>
-                        <span>{formatCurrency(summary.valorBiel)}</span>
+                     <div className="flex flex-col p-2 rounded-md bg-background/50 text-green-400">
+                        <span className="font-semibold text-muted-foreground">Total Biel</span>
+                        <span className="font-bold text-lg">{formatCurrency(summary.valorBiel)}</span>
                     </div>
-                     <div className="flex flex-col">
-                        <span className="font-semibold">Total Soares</span>
-                        <span>{formatCurrency(summary.valorSoares)}</span>
+                     <div className="flex flex-col p-2 rounded-md bg-background/50 text-yellow-400">
+                        <span className="font-semibold text-muted-foreground">Total Soares</span>
+                        <span className="font-bold text-lg">{formatCurrency(summary.valorSoares)}</span>
                     </div>
                 </CardContent>
             </Card>

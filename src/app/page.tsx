@@ -1,21 +1,18 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { collection, query, orderBy, where, Timestamp } from 'firebase/firestore';
 import { useFirestore, useCollection, useUser, useAuth } from '@/firebase';
 import { useMemoFirebase } from '@/firebase/provider';
 import { initiateAnonymousSignIn } from '@/firebase/non-blocking-login';
-import { addDocumentNonBlocking, deleteDocumentNonBlocking } from '@/firebase/non-blocking-updates';
+import { deleteDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 import { doc } from 'firebase/firestore';
 
 import Header from '@/components/dashboard/Header';
 import SummaryCards from '@/components/dashboard/SummaryCards';
-import OperationForm from '@/components/dashboard/OperationForm';
 import OperationsTable from '@/components/dashboard/OperationsTable';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
-import { PlusCircle } from 'lucide-react';
 
 export interface Operacao {
   id?: string;
@@ -37,7 +34,6 @@ export interface Operacao {
 export default function Home() {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedMonth, setSelectedMonth] = useState<string>('');
-  const [isSheetOpen, setIsSheetOpen] = useState(false);
   const { isUserLoading, user } = useUser();
   const auth = useAuth();
   const firestore = useFirestore();
@@ -67,14 +63,14 @@ export default function Home() {
 
   const { data: operacoes, isLoading: isLoadingOperacoes } = useCollection<Operacao>(operacoesQuery);
 
-  const filteredOperacoes = useMemoFirebase(() => {
+  const filteredOperacoes = useMemo(() => {
     if (!operacoes) return [];
     return operacoes.filter(op =>
       op.descricao.toLowerCase().includes(searchTerm.toLowerCase())
     );
   }, [operacoes, searchTerm]);
 
-  const uniqueMonths = useMemoFirebase(() => {
+  const uniqueMonths = useMemo(() => {
     if (!operacoes) return [];
     const months = new Set<string>();
     operacoes.forEach(op => {
@@ -84,7 +80,7 @@ export default function Home() {
         months.add(monthYear);
       }
     });
-    return Array.from(months);
+    return Array.from(months).sort().reverse();
   }, [operacoes]);
 
   if (isUserLoading) {
@@ -93,27 +89,21 @@ export default function Home() {
 
   if (!user) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-screen bg-gray-100 dark:bg-gray-900">
+      <div className="flex flex-col items-center justify-center min-h-screen bg-background">
         <Card className="w-full max-w-md p-8 text-center">
           <CardContent className="pt-6">
-            <h2 className="text-2xl font-bold mb-4">Acesso ao Painel</h2>
+            <h2 className="text-2xl font-bold mb-4 text-primary">Acesso ao Painel Financeiro</h2>
             <p className="mb-6 text-muted-foreground">
-              Para garantir a segurança dos dados, o acesso ao painel é necessário.
+              Para garantir a segurança dos dados e o registro das operações, o acesso anônimo é necessário.
             </p>
             <Button onClick={() => auth && initiateAnonymousSignIn(auth)}>
-              Acessar Painel Financeiro
+              Entrar no Painel
             </Button>
           </CardContent>
         </Card>
       </div>
     );
   }
-
-  const handleSaveOperation = (operation: Omit<Operacao, 'id'>) => {
-    if (!operacoesRef) return;
-    addDocumentNonBlocking(operacoesRef, operation);
-    setIsSheetOpen(false); // Close sheet on save
-  };
 
   const handleDeleteOperation = (id: string) => {
     if (!firestore) return;
@@ -123,12 +113,11 @@ export default function Home() {
 
 
   return (
-    <div className="bg-gradient-to-br from-gray-50 to-slate-100 dark:from-gray-900 dark:to-slate-800 min-h-screen">
-      <div className="container mx-auto p-4 sm:p-6 lg:p-8 max-w-7xl">
+    <div className="min-h-screen w-full bg-background text-foreground p-4 md:p-8 flex flex-col gap-4 md:gap-8">
         <Header />
         <SummaryCards operacoes={operacoes || []} />
 
-        <div className="mt-8">
+        <div className="mt-4">
             <OperationsTable
               operacoes={filteredOperacoes || []}
               isLoading={isLoadingOperacoes}
@@ -140,7 +129,6 @@ export default function Home() {
               availableMonths={uniqueMonths || []}
             />
         </div>
-      </div>
     </div>
   );
 }
