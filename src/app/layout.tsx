@@ -4,6 +4,7 @@ import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 import { FirebaseClientProvider } from "@/firebase/client-provider";
 import { SoundProvider } from "@/providers/SoundProvider";
+import Script from "next/script";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -56,6 +57,16 @@ export default function RootLayout({
           <SoundProvider>{children}</SoundProvider>
         </FirebaseClientProvider>
         <Toaster />
+        <Script id="service-worker-registration">
+          {`
+            if ('serviceWorker' in navigator) {
+              navigator.serviceWorker
+                .register('/sw.js')
+                .then((registration) => console.log('Service Worker registered with scope:', registration.scope))
+                .catch((error) => console.error('Service Worker registration failed:', error));
+            }
+          `}
+        </Script>
       </body>
     </html>
   );
