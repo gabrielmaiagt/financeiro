@@ -23,6 +23,8 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog"
 import { Label } from '@/components/ui/label';
+import { Popover, PopoverTrigger, PopoverContent } from '@/components/ui/popover';
+
 
 export interface LevaCriativos {
   id: string;
@@ -30,6 +32,27 @@ export interface LevaCriativos {
   driveLink: string;
   criativosValidados?: string;
 }
+
+const LinkPreview = ({ href, children }: { href: string; children: React.ReactNode }) => {
+    const [isOpen, setIsOpen] = useState(false);
+  
+    return (
+      <Popover open={isOpen} onOpenChange={setIsOpen}>
+        <PopoverTrigger asChild onMouseEnter={() => setIsOpen(true)} onMouseLeave={() => setIsOpen(false)}>
+            <Button variant="link" asChild className="p-0 h-auto text-sm text-blue-400">
+                <a href={href} target="_blank" rel="noopener noreferrer">
+                    {children} <ExternalLink className="w-3 h-3 ml-1" />
+                </a>
+            </Button>
+        </PopoverTrigger>
+        {isOpen && (
+            <PopoverContent className="w-[80vw] h-[80vh] max-w-[1200px] p-0" side="bottom" align="start">
+                <iframe src={href} className="w-full h-full rounded-md" title="Link Preview" />
+            </PopoverContent>
+        )}
+      </Popover>
+    );
+};
 
 const CreativesBoard = () => {
   const firestore = useFirestore();
@@ -107,11 +130,9 @@ const CreativesBoard = () => {
                             <CardTitle className="text-lg">
                                 Leva de {format(leva.dataLeva.toDate(), 'dd/MM/yyyy', { locale: ptBR })}
                             </CardTitle>
-                             <Button variant="link" asChild className="p-0 h-auto text-sm text-blue-400">
-                                <a href={leva.driveLink} target="_blank" rel="noopener noreferrer">
-                                    Acessar Drive <ExternalLink className="w-3 h-3 ml-1" />
-                                </a>
-                            </Button>
+                             <LinkPreview href={leva.driveLink}>
+                                Acessar Drive
+                             </LinkPreview>
                         </div>
                          <Button variant="ghost" size="icon" className="text-destructive" onClick={() => setItemToDelete(leva.id)}>
                             <Trash2 className="w-4 h-4" />

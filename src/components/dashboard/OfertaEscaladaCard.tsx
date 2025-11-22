@@ -5,6 +5,8 @@ import { Trash2, ExternalLink } from 'lucide-react';
 import { Timestamp } from 'firebase/firestore';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { useState } from 'react';
 
 export interface OfertaEscalada {
   id: string;
@@ -20,6 +22,27 @@ interface OfertaEscaladaCardProps {
   onDelete: (id: string) => void;
 }
 
+const LinkPreview = ({ href, children }: { href: string; children: React.ReactNode }) => {
+    const [isOpen, setIsOpen] = useState(false);
+  
+    return (
+      <Popover open={isOpen} onOpenChange={setIsOpen}>
+        <PopoverTrigger asChild onMouseEnter={() => setIsOpen(true)} onMouseLeave={() => setIsOpen(false)}>
+            <Button variant="link" asChild className="p-0 h-auto justify-start text-blue-400">
+                <a href={href} target="_blank" rel="noopener noreferrer">
+                    {children} <ExternalLink className="w-3 h-3 ml-2" />
+                </a>
+            </Button>
+        </PopoverTrigger>
+        {isOpen && (
+            <PopoverContent className="w-[80vw] h-[80vh] max-w-[1200px] p-0" side="bottom" align="start">
+                <iframe src={href} className="w-full h-full rounded-md" title="Link Preview" />
+            </PopoverContent>
+        )}
+      </Popover>
+    );
+};
+
 const OfertaEscaladaCard = ({ oferta, onDelete }: OfertaEscaladaCardProps) => {
   return (
     <Card className="border-neutral-800 bg-transparent h-full flex flex-col">
@@ -34,17 +57,13 @@ const OfertaEscaladaCard = ({ oferta, onDelete }: OfertaEscaladaCardProps) => {
             <p className="text-sm text-muted-foreground">{oferta.description}</p>
         )}
         <div className="flex flex-col space-y-2">
-            <Button variant="link" asChild className="p-0 h-auto justify-start text-blue-400">
-                <a href={oferta.salesPageLink} target="_blank" rel="noopener noreferrer">
-                    Página de Vendas <ExternalLink className="w-3 h-3 ml-2" />
-                </a>
-            </Button>
+            <LinkPreview href={oferta.salesPageLink}>
+                Página de Vendas
+            </LinkPreview>
             {oferta.adLibraryLink && (
-                 <Button variant="link" asChild className="p-0 h-auto justify-start text-blue-400">
-                    <a href={oferta.adLibraryLink} target="_blank" rel="noopener noreferrer">
-                        Biblioteca de Anúncios <ExternalLink className="w-3 h-3 ml-2" />
-                    </a>
-                </Button>
+                <LinkPreview href={oferta.adLibraryLink}>
+                    Biblioteca de Anúncios
+                </LinkPreview>
             )}
         </div>
       </CardContent>
@@ -56,5 +75,3 @@ const OfertaEscaladaCard = ({ oferta, onDelete }: OfertaEscaladaCardProps) => {
 };
 
 export default OfertaEscaladaCard;
-
-    
