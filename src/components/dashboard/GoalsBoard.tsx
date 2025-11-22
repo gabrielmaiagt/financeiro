@@ -5,11 +5,12 @@ import { collection, query, orderBy, doc, updateDoc } from 'firebase/firestore';
 import { useMemoFirebase } from '@/firebase/provider';
 import { Button } from '@/components/ui/button';
 import { PlusCircle, Award } from 'lucide-react';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogTrigger } from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import GoalForm from './GoalForm';
 import { addDocumentNonBlocking, deleteDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 import GoalCard from './GoalCard';
 import AchievementCard from './AchievementCard';
+import AchievementPhotosForm from './AchievementPhotosForm';
 import { Separator } from '@/components/ui/separator';
 import {
   AlertDialog,
@@ -29,13 +30,16 @@ export interface Meta {
   targetValue: number;
   unit?: string;
   completed: boolean;
+  proofImageUrls?: string[];
 }
 
 const GoalsBoard = () => {
   const firestore = useFirestore();
-  const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [isGoalDialogOpen, setIsGoalDialogOpen] = useState(false);
+  const [isPhotosDialogOpen, setIsPhotosDialogOpen] = useState(false);
   const [itemToDelete, setItemToDelete] = useState<string | null>(null);
   const [editingGoal, setEditingGoal] = useState<Meta | null>(null);
+  const [goalForPhotos, setGoalForPhotos] = useState<Meta | null>(null);
 
   const goalsQuery = useMemoFirebase(
     () => (firestore ? query(collection(firestore, 'metas'), orderBy('title')) : null),
@@ -53,7 +57,7 @@ const GoalsBoard = () => {
       const goalsRef = collection(firestore, 'metas');
       addDocumentNonBlocking(goalsRef, goalData);
     }
-    setIsDialogOpen(false);
+    setIsGoalDialogOpen(false);
     setEditingGoal(null);
   };
   
@@ -74,19 +78,38 @@ const GoalsBoard = () => {
 
   const handleEdit = (goal: Meta) => {
     setEditingGoal(goal);
-    setIsDialogOpen(true);
+    setIsGoalDialogOpen(true);
   };
 
   const handleOpenNew = () => {
     setEditingGoal(null);
-    setIsDialogOpen(true);
+    setIsGoalDialogOpen(true);
   }
 
-  const handleDialogChange = (open: boolean) => {
+  const handleGoalDialogChange = (open: boolean) => {
     if (!open) {
       setEditingGoal(null);
     }
-    setIsDialogOpen(open);
+    setIsGoalDialogOpen(open);
+  }
+
+  const handlePhotosDialogChange = (open: boolean) => {
+    if (!open) {
+      setGoalForPhotos(null);
+    }
+    setIsPhotosDialogOpen(open);
+  }
+
+  const handleAddPhotos = (achievement: Meta) => {
+    setGoalForPhotos(achievement);
+    setIsPhotosDialogOpen(true);
+  }
+
+  const handleSavePhotos = (imageUrls: string[]) => {
+    if (!firestore || !goalForPhotos) return;
+    const goalRef = doc(firestore, 'metas', goalForPhotos.id);
+    updateDoc(goalRef, { proofImageUrls: imageUrls });
+    handlePhotosDialogChange(false);
   }
 
   const activeGoals = goals?.filter(g => !g.completed) || [];
@@ -100,7 +123,7 @@ const GoalsBoard = () => {
     <div className="flex flex-col gap-8">
       <div className="flex justify-between items-center">
         <h2 className="text-2xl font-bold">Painel de Metas</h2>
-        <Dialog open={isDialogOpen} onOpenChange={handleDialogChange}>
+        <Dialog open={isGoalDialogOpen} onOpenChange={handleGoalDialogChange}>
           <DialogTrigger asChild>
             <Button onClick={handleOpenNew}>
               <PlusCircle className="mr-2 h-4 w-4" /> Nova Meta
@@ -115,7 +138,7 @@ const GoalsBoard = () => {
             </DialogHeader>
             <GoalForm 
               onSave={handleSaveGoal} 
-              onClose={() => handleDialogChange(false)}
+              onClose={() => handleGoalDialogChange(false)}
               existingGoal={editingGoal} 
             />
           </DialogContent>
@@ -151,7 +174,11 @@ const GoalsBoard = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 items-start">
             {achievements.length > 0 ? (
                 achievements.map((achievement) => (
-                    <AchievementCard key={achievement.id} achievement={achievement} />
+                    <AchievementCard 
+                        key={achievement.id} 
+                        achievement={achievement}
+                        onAddPhotos={() => handleAddPhotos(achievement)}
+                    />
                 ))
             ) : (
                 <p className="text-muted-foreground col-span-full">Nenhuma conquista registrada ainda. Continue progredindo!</p>
@@ -178,6 +205,22 @@ const GoalsBoard = () => {
                 </AlertDialogFooter>
             </AlertDialogContent>
         </AlertDialog>
+
+        <Dialog open={isPhotosDialogOpen} onOpenChange={handlePhotosDialogChange}>
+          <DialogContent className="sm:max-w-2xl p-0 flex flex-col">
+            <DialogHeader className="p-6 pb-0">
+              <DialogTitle>Fotos da Conquista: {goalForPhotos?.title}</DialogTitle>
+              <DialogDescription>
+                Adicione até 3 fotos para celebrar esta meta alcançada. Uma para cada sócio!
+              </DialogDescription>
+            </DialogHeader>
+            <AchievementPhotosForm
+              onSave={handleSavePhotos}
+              onClose={() => handlePhotosDialogChange(false)}
+              existingImageUrls={goalForPhotos?.proofImageUrls || []}
+            />
+          </DialogContent>
+        </Dialog>
     </div>
   );
 };

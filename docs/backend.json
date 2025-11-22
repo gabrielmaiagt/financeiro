@@ -130,7 +130,15 @@
         "currentValue": { "type": "number", "description": "The current progress value of the goal." },
         "targetValue": { "type": "number", "description": "The target value to complete the goal." },
         "unit": { "type": "string", "description": "The unit of measurement for the values (e.g., 'R$', 'dias')." },
-        "completed": { "type": "boolean", "description": "Whether the goal has been achieved." }
+        "completed": { "type": "boolean", "description": "Whether the goal has been achieved." },
+        "proofImageUrls": {
+          "type": "array",
+          "description": "An array of up to 3 image URLs as proof of achievement.",
+          "items": {
+            "type": "string",
+            "format": "uri"
+          }
+        }
       },
       "required": ["id", "title", "currentValue", "targetValue", "completed"]
     },
