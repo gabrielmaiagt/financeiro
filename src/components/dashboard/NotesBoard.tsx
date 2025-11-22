@@ -5,7 +5,7 @@ import { collection, query, orderBy, Timestamp, doc } from 'firebase/firestore';
 import { useMemoFirebase } from '@/firebase/provider';
 import { Button } from '@/components/ui/button';
 import { PlusCircle } from 'lucide-react';
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription, SheetTrigger } from '@/components/ui/sheet';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogTrigger } from '@/components/ui/dialog';
 import NoteForm from './NoteForm';
 import { addDocumentNonBlocking, deleteDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 import {
@@ -22,7 +22,7 @@ import NoteCard, { Anotacao } from './NoteCard';
 
 const NotesBoard = () => {
   const firestore = useFirestore();
-  const [isSheetOpen, setIsSheetOpen] = useState(false);
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [itemToDelete, setItemToDelete] = useState<string | null>(null);
 
   const notesQuery = useMemoFirebase(
@@ -36,7 +36,7 @@ const NotesBoard = () => {
     if (!firestore) return;
     const notesRef = collection(firestore, 'anotacoes');
     addDocumentNonBlocking(notesRef, noteData);
-    setIsSheetOpen(false);
+    setIsDialogOpen(false);
   };
   
   const handleDeleteNote = (id: string) => {
@@ -52,22 +52,22 @@ const NotesBoard = () => {
     <div className="flex flex-col gap-6">
       <div className="flex justify-between items-center">
         <h2 className="text-2xl font-bold">Anotações Gerais</h2>
-        <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
-          <SheetTrigger asChild>
+        <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+          <DialogTrigger asChild>
             <Button>
               <PlusCircle className="mr-2 h-4 w-4" /> Nova Anotação
             </Button>
-          </SheetTrigger>
-          <SheetContent className="sm:max-w-lg p-0 flex flex-col">
-            <SheetHeader>
-              <SheetTitle>Adicionar Nova Anotação</SheetTitle>
-              <SheetDescription>
+          </DialogTrigger>
+          <DialogContent className="sm:max-w-lg p-0 flex flex-col">
+            <DialogHeader className="p-6 pb-0">
+              <DialogTitle>Adicionar Nova Anotação</DialogTitle>
+              <DialogDescription>
                 Use este espaço para notas rápidas, ideias ou lembretes.
-              </SheetDescription>
-            </SheetHeader>
-            <NoteForm onSave={handleSaveNote} onClose={() => setIsSheetOpen(false)} />
-          </SheetContent>
-        </Sheet>
+              </DialogDescription>
+            </DialogHeader>
+            <NoteForm onSave={handleSaveNote} onClose={() => setIsDialogOpen(false)} />
+          </DialogContent>
+        </Dialog>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 items-start">

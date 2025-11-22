@@ -5,7 +5,7 @@ import { collection, query, orderBy, doc, updateDoc } from 'firebase/firestore';
 import { useMemoFirebase } from '@/firebase/provider';
 import { Button } from '@/components/ui/button';
 import { PlusCircle, Award } from 'lucide-react';
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from '@/components/ui/sheet';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogTrigger } from '@/components/ui/dialog';
 import GoalForm from './GoalForm';
 import { addDocumentNonBlocking, deleteDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 import GoalCard from './GoalCard';
@@ -33,7 +33,7 @@ export interface Meta {
 
 const GoalsBoard = () => {
   const firestore = useFirestore();
-  const [isSheetOpen, setIsSheetOpen] = useState(false);
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [itemToDelete, setItemToDelete] = useState<string | null>(null);
   const [editingGoal, setEditingGoal] = useState<Meta | null>(null);
 
@@ -53,7 +53,7 @@ const GoalsBoard = () => {
       const goalsRef = collection(firestore, 'metas');
       addDocumentNonBlocking(goalsRef, goalData);
     }
-    setIsSheetOpen(false);
+    setIsDialogOpen(false);
     setEditingGoal(null);
   };
   
@@ -74,19 +74,19 @@ const GoalsBoard = () => {
 
   const handleEdit = (goal: Meta) => {
     setEditingGoal(goal);
-    setIsSheetOpen(true);
+    setIsDialogOpen(true);
   };
 
   const handleOpenNew = () => {
     setEditingGoal(null);
-    setIsSheetOpen(true);
+    setIsDialogOpen(true);
   }
 
-  const handleSheetChange = (open: boolean) => {
+  const handleDialogChange = (open: boolean) => {
     if (!open) {
       setEditingGoal(null);
     }
-    setIsSheetOpen(open);
+    setIsDialogOpen(open);
   }
 
   const activeGoals = goals?.filter(g => !g.completed) || [];
@@ -100,24 +100,26 @@ const GoalsBoard = () => {
     <div className="flex flex-col gap-8">
       <div className="flex justify-between items-center">
         <h2 className="text-2xl font-bold">Painel de Metas</h2>
-        <Sheet open={isSheetOpen} onOpenChange={handleSheetChange}>
-          <Button onClick={handleOpenNew}>
-            <PlusCircle className="mr-2 h-4 w-4" /> Nova Meta
-          </Button>
-          <SheetContent className="sm:max-w-lg p-0 flex flex-col">
-            <SheetHeader>
-              <SheetTitle>{editingGoal ? 'Editar Meta' : 'Adicionar Nova Meta'}</SheetTitle>
-              <SheetDescription>
+        <Dialog open={isDialogOpen} onOpenChange={handleDialogChange}>
+          <DialogTrigger asChild>
+            <Button onClick={handleOpenNew}>
+              <PlusCircle className="mr-2 h-4 w-4" /> Nova Meta
+            </Button>
+          </DialogTrigger>
+          <DialogContent className="sm:max-w-lg p-0 flex flex-col">
+            <DialogHeader className="p-6 pb-0">
+              <DialogTitle>{editingGoal ? 'Editar Meta' : 'Adicionar Nova Meta'}</DialogTitle>
+              <DialogDescription>
                 {editingGoal ? 'Ajuste os detalhes da sua meta.' : 'Defina um objetivo, seu valor alvo e acompanhe seu progresso.'}
-              </SheetDescription>
-            </SheetHeader>
+              </DialogDescription>
+            </DialogHeader>
             <GoalForm 
               onSave={handleSaveGoal} 
-              onClose={() => handleSheetChange(false)}
+              onClose={() => handleDialogChange(false)}
               existingGoal={editingGoal} 
             />
-          </SheetContent>
-        </Sheet>
+          </DialogContent>
+        </Dialog>
       </div>
 
       <div>

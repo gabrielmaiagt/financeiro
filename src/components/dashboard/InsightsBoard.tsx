@@ -5,7 +5,7 @@ import { collection, query, orderBy, doc, updateDoc, Timestamp } from 'firebase/
 import { useMemoFirebase } from '@/firebase/provider';
 import { Button } from '@/components/ui/button';
 import { PlusCircle } from 'lucide-react';
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription, SheetTrigger } from '@/components/ui/sheet';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogTrigger } from '@/components/ui/dialog';
 import InsightForm from './InsightForm';
 import { addDocumentNonBlocking, deleteDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 import InsightCard, { Insight } from './InsightCard';
@@ -22,7 +22,7 @@ import {
 
 const InsightsBoard = () => {
   const firestore = useFirestore();
-  const [isSheetOpen, setIsSheetOpen] = useState(false);
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [editingInsight, setEditingInsight] = useState<Insight | null>(null);
   const [itemToDelete, setItemToDelete] = useState<string | null>(null);
 
@@ -47,7 +47,7 @@ const InsightsBoard = () => {
       addDocumentNonBlocking(insightsRef, insightData);
     }
 
-    setIsSheetOpen(false);
+    setIsDialogOpen(false);
     setEditingInsight(null);
   };
   
@@ -58,19 +58,19 @@ const InsightsBoard = () => {
   
   const handleEdit = (insight: Insight) => {
     setEditingInsight(insight);
-    setIsSheetOpen(true);
+    setIsDialogOpen(true);
   };
 
   const handleOpenNew = () => {
     setEditingInsight(null);
-    setIsSheetOpen(true);
+    setIsDialogOpen(true);
   }
 
-  const handleSheetChange = (open: boolean) => {
+  const handleDialogChange = (open: boolean) => {
     if (!open) {
       setEditingInsight(null);
     }
-    setIsSheetOpen(open);
+    setIsDialogOpen(open);
   }
 
   if (isLoading) {
@@ -81,24 +81,26 @@ const InsightsBoard = () => {
     <div className="flex flex-col gap-6">
       <div className="flex justify-between items-center">
         <h2 className="text-2xl font-bold">Quadro de Insights</h2>
-        <Sheet open={isSheetOpen} onOpenChange={handleSheetChange}>
-          <Button onClick={handleOpenNew}>
-            <PlusCircle className="mr-2 h-4 w-4" /> Novo Insight
-          </Button>
-          <SheetContent className="sm:max-w-lg p-0 flex flex-col">
-            <SheetHeader>
-              <SheetTitle>{editingInsight ? 'Editar Insight' : 'Adicionar Novo Insight'}</SheetTitle>
-              <SheetDescription>
+        <Dialog open={isDialogOpen} onOpenChange={handleDialogChange}>
+          <DialogTrigger asChild>
+            <Button onClick={handleOpenNew}>
+              <PlusCircle className="mr-2 h-4 w-4" /> Novo Insight
+            </Button>
+          </DialogTrigger>
+          <DialogContent className="sm:max-w-lg p-0 flex flex-col">
+            <DialogHeader className="p-6 pb-0">
+              <DialogTitle>{editingInsight ? 'Editar Insight' : 'Adicionar Novo Insight'}</DialogTitle>
+              <DialogDescription>
                 Capture uma ideia, um aprendizado ou anexe uma imagem.
-              </SheetDescription>
-            </SheetHeader>
+              </DialogDescription>
+            </DialogHeader>
             <InsightForm 
               onSave={handleSaveInsight} 
-              onClose={() => handleSheetChange(false)}
+              onClose={() => handleDialogChange(false)}
               existingInsight={editingInsight} 
             />
-          </SheetContent>
-        </Sheet>
+          </DialogContent>
+        </Dialog>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 items-start">

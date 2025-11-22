@@ -4,7 +4,7 @@ import { useFirestore, useCollection } from '@/firebase';
 import { collection, query, doc, updateDoc, addDoc } from 'firebase/firestore';
 import { useMemoFirebase } from '@/firebase/provider';
 import ProfileCard, { UserProfile } from './ProfileCard';
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from '@/components/ui/sheet';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import ProfileForm from './ProfileForm';
 import { addDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 
@@ -16,7 +16,7 @@ const initialProfiles: Omit<UserProfile, 'id'>[] = [
 
 const ProfilesBoard = () => {
   const firestore = useFirestore();
-  const [isSheetOpen, setIsSheetOpen] = useState(false);
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [editingProfile, setEditingProfile] = useState<UserProfile | null>(null);
 
   const profilesQuery = useMemoFirebase(
@@ -36,14 +36,14 @@ const ProfilesBoard = () => {
   
   const handleEdit = (profile: UserProfile) => {
     setEditingProfile(profile);
-    setIsSheetOpen(true);
+    setIsDialogOpen(true);
   };
 
-  const handleSheetChange = (open: boolean) => {
+  const handleDialogChange = (open: boolean) => {
     if (!open) {
       setEditingProfile(null);
     }
-    setIsSheetOpen(open);
+    setIsDialogOpen(open);
   }
 
   const handleSaveProfile = (profileData: Omit<UserProfile, 'id'>) => {
@@ -52,7 +52,7 @@ const ProfilesBoard = () => {
     const profileRef = doc(firestore, 'perfis', editingProfile.id);
     updateDoc(profileRef, profileData);
     
-    setIsSheetOpen(false);
+    setIsDialogOpen(false);
     setEditingProfile(null);
   };
 
@@ -76,21 +76,21 @@ const ProfilesBoard = () => {
         ))}
       </div>
       
-       <Sheet open={isSheetOpen} onOpenChange={handleSheetChange}>
-          <SheetContent className="sm:max-w-lg p-0 flex flex-col">
-            <SheetHeader>
-              <SheetTitle>Editar Perfil</SheetTitle>
-              <SheetDescription>
+       <Dialog open={isDialogOpen} onOpenChange={handleDialogChange}>
+          <DialogContent className="sm:max-w-lg p-0 flex flex-col">
+            <DialogHeader className="p-6 pb-0">
+              <DialogTitle>Editar Perfil</DialogTitle>
+              <DialogDescription>
                 Altere as informações do perfil. As alterações serão visíveis para todos.
-              </SheetDescription>
-            </SheetHeader>
+              </DialogDescription>
+            </DialogHeader>
             <ProfileForm 
               onSave={handleSaveProfile} 
-              onClose={() => handleSheetChange(false)}
+              onClose={() => handleDialogChange(false)}
               existingProfile={editingProfile} 
             />
-          </SheetContent>
-        </Sheet>
+          </DialogContent>
+        </Dialog>
     </div>
   );
 };

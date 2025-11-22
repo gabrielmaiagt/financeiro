@@ -5,7 +5,7 @@ import { collection, query, orderBy, Timestamp, doc, updateDoc } from 'firebase/
 import { useMemoFirebase } from '@/firebase/provider';
 import { Button } from '@/components/ui/button';
 import { PlusCircle, Trash2, ExternalLink } from 'lucide-react';
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription, SheetTrigger } from '@/components/ui/sheet';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogTrigger } from '@/components/ui/dialog';
 import CreativeForm from './CreativeForm';
 import { addDocumentNonBlocking, deleteDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
@@ -56,7 +56,7 @@ const LinkPreview = ({ href, children }: { href: string; children: React.ReactNo
 
 const CreativesBoard = () => {
   const firestore = useFirestore();
-  const [isSheetOpen, setIsSheetOpen] = useState(false);
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [editingNotes, setEditingNotes] = useState<{ [key: string]: string }>({});
   const [itemToDelete, setItemToDelete] = useState<string | null>(null);
 
@@ -72,7 +72,7 @@ const CreativesBoard = () => {
     if (!firestore) return;
     const criativosRef = collection(firestore, 'criativos');
     addDocumentNonBlocking(criativosRef, levaData);
-    setIsSheetOpen(false);
+    setIsDialogOpen(false);
   };
   
   const handleDeleteLeva = (id: string) => {
@@ -103,22 +103,22 @@ const CreativesBoard = () => {
     <div className="flex flex-col gap-6">
       <div className="flex justify-between items-center">
         <h2 className="text-2xl font-bold">Leads de Criativos</h2>
-        <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
-          <SheetTrigger asChild>
+        <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+          <DialogTrigger asChild>
             <Button>
               <PlusCircle className="mr-2 h-4 w-4" /> Nova Leva
             </Button>
-          </SheetTrigger>
-          <SheetContent className="sm:max-w-lg p-0 flex flex-col">
-            <SheetHeader>
-              <SheetTitle>Adicionar Nova Leva de Criativos</SheetTitle>
-              <SheetDescription>
+          </DialogTrigger>
+          <DialogContent className="sm:max-w-lg p-0 flex flex-col">
+            <DialogHeader className="p-6 pb-0">
+              <DialogTitle>Adicionar Nova Leva de Criativos</DialogTitle>
+              <DialogDescription>
                 Insira o link do Drive e a data da nova leva de anúncios.
-              </SheetDescription>
-            </SheetHeader>
-            <CreativeForm onSave={handleSaveLeva} onClose={() => setIsSheetOpen(false)} />
-          </SheetContent>
-        </Sheet>
+              </DialogDescription>
+            </DialogHeader>
+            <CreativeForm onSave={handleSaveLeva} onClose={() => setIsDialogOpen(false)} />
+          </DialogContent>
+        </Dialog>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-start">

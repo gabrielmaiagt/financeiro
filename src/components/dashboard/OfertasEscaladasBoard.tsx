@@ -5,7 +5,7 @@ import { collection, query, orderBy, Timestamp, doc } from 'firebase/firestore';
 import { useMemoFirebase } from '@/firebase/provider';
 import { Button } from '@/components/ui/button';
 import { PlusCircle } from 'lucide-react';
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription, SheetTrigger } from '@/components/ui/sheet';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogTrigger } from '@/components/ui/dialog';
 import OfertaEscaladaForm from './OfertaEscaladaForm';
 import { addDocumentNonBlocking, deleteDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 import {
@@ -22,7 +22,7 @@ import OfertaEscaladaCard, { OfertaEscalada } from './OfertaEscaladaCard';
 
 const OfertasEscaladasBoard = () => {
   const firestore = useFirestore();
-  const [isSheetOpen, setIsSheetOpen] = useState(false);
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [itemToDelete, setItemToDelete] = useState<string | null>(null);
 
   const ofertasQuery = useMemoFirebase(
@@ -36,7 +36,7 @@ const OfertasEscaladasBoard = () => {
     if (!firestore) return;
     const ofertasRef = collection(firestore, 'ofertasEscaladas');
     addDocumentNonBlocking(ofertasRef, ofertaData);
-    setIsSheetOpen(false);
+    setIsDialogOpen(false);
   };
   
   const handleDeleteOferta = (id: string) => {
@@ -52,22 +52,22 @@ const OfertasEscaladasBoard = () => {
     <div className="flex flex-col gap-6">
       <div className="flex justify-between items-center">
         <h2 className="text-2xl font-bold">Ofertas Escaladas</h2>
-        <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
-          <SheetTrigger asChild>
+        <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+          <DialogTrigger asChild>
             <Button>
               <PlusCircle className="mr-2 h-4 w-4" /> Nova Oferta
             </Button>
-          </SheetTrigger>
-          <SheetContent className="sm:max-w-lg p-0 flex flex-col">
-            <SheetHeader>
-              <SheetTitle>Adicionar Nova Oferta Escalada</SheetTitle>
-              <SheetDescription>
+          </DialogTrigger>
+          <DialogContent className="sm:max-w-lg p-0 flex flex-col">
+            <DialogHeader className="p-6 pb-0">
+              <DialogTitle>Adicionar Nova Oferta Escalada</DialogTitle>
+              <DialogDescription>
                 Registre uma oferta de alta performance com seus links.
-              </SheetDescription>
-            </SheetHeader>
-            <OfertaEscaladaForm onSave={handleSaveOferta} onClose={() => setIsSheetOpen(false)} />
-          </SheetContent>
-        </Sheet>
+              </DialogDescription>
+            </DialogHeader>
+            <OfertaEscaladaForm onSave={handleSaveOferta} onClose={() => setIsDialogOpen(false)} />
+          </DialogContent>
+        </Dialog>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
@@ -104,5 +104,3 @@ const OfertasEscaladasBoard = () => {
 };
 
 export default OfertasEscaladasBoard;
-
-    

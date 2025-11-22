@@ -13,7 +13,7 @@ import { cn } from '@/lib/utils';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { SheetFooter, SheetClose } from '@/components/ui/sheet';
+import { DialogFooter, DialogClose } from '@/components/ui/dialog';
 
 const formSchema = z.object({
   dataLeva: z.date({ required_error: 'A data é obrigatória.' }),
@@ -94,12 +94,12 @@ const CreativeForm = ({ onSave, onClose }: CreativeFormProps) => {
           </div>
         </div>
       </ScrollArea>
-      <SheetFooter>
-        <SheetClose asChild>
+      <DialogFooter className="p-6 pt-0 sm:justify-end border-t mt-auto">
+        <DialogClose asChild>
           <Button variant="outline">Cancelar</Button>
-        </SheetClose>
+        </DialogClose>
         <Button type="submit">Salvar Leva</Button>
-      </SheetFooter>
+      </DialogFooter>
     </form>
   );
 };

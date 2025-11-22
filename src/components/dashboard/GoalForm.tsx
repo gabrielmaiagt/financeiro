@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { SheetFooter, SheetClose } from '@/components/ui/sheet';
+import { DialogFooter, DialogClose } from '@/components/ui/dialog';
 import type { Meta } from './GoalsBoard';
 
 const formSchema = z.object({
@@ -100,12 +100,12 @@ const GoalForm = ({ onSave, onClose, existingGoal }: GoalFormProps) => {
           </div>
         </div>
       </ScrollArea>
-      <SheetFooter>
-        <SheetClose asChild>
+      <DialogFooter className="p-6 pt-0 sm:justify-end border-t mt-auto">
+        <DialogClose asChild>
           <Button variant="outline">Cancelar</Button>
-        </SheetClose>
+        </DialogClose>
         <Button type="submit">{existingGoal ? 'Atualizar Meta' : 'Salvar Meta'}</Button>
-      </SheetFooter>
+      </DialogFooter>
     </form>
   );
 };

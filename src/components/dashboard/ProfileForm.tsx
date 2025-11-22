@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { SheetFooter, SheetClose } from '@/components/ui/sheet';
+import { DialogFooter, DialogClose } from '@/components/ui/dialog';
 import { Loader2, X } from 'lucide-react';
 import Image from 'next/image';
 import type { UserProfile } from './ProfileCard';
@@ -118,14 +118,14 @@ const ProfileForm = ({ onSave, onClose, existingProfile }: ProfileFormProps) => 
 
         </div>
       </ScrollArea>
-      <SheetFooter>
-        <SheetClose asChild>
+      <DialogFooter className="p-6 pt-0 sm:justify-end border-t mt-auto">
+        <DialogClose asChild>
           <Button type="button" variant="outline">Cancelar</Button>
-        </SheetClose>
+        </DialogClose>
         <Button type="submit" disabled={isUploading}>
           {isUploading ? 'Salvando...' : 'Salvar Alterações'}
         </Button>
-      </SheetFooter>
+      </DialogFooter>
     </form>
   );
 };

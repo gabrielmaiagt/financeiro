@@ -8,7 +8,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { SheetFooter, SheetClose } from '@/components/ui/sheet';
+import { DialogFooter, DialogClose } from '@/components/ui/dialog';
 import { Assignee, Urgency, Task } from './TasksBoard';
 
 const formSchema = z.object({
@@ -107,17 +107,17 @@ const TaskForm = ({ onSave, onClose, existingTask }: TaskFormProps) => {
           
           <div className="space-y-2">
             <Label htmlFor="dueDate">Data de Entrega</Label>
-            <Controller name="dueDate" control={control} render={({ field }) => <Input id="dueDate" type="date" {...field} />} />
+            <Controller name="dueDate" control={control} render={({ field }) => <Input id="dueDate" type="date" {...field} value={field.value ?? ''} />} />
           </div>
 
         </div>
       </ScrollArea>
-      <SheetFooter>
-        <SheetClose asChild>
+      <DialogFooter className="p-6 pt-0 sm:justify-end border-t mt-auto">
+        <DialogClose asChild>
           <Button variant="outline">Cancelar</Button>
-        </SheetClose>
+        </DialogClose>
         <Button type="submit">{existingTask ? 'Atualizar Tarefa' : 'Salvar Tarefa'}</Button>
-      </SheetFooter>
+      </DialogFooter>
     </form>
   );
 };

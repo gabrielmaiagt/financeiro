@@ -7,7 +7,7 @@ import { useMemoFirebase } from '@/firebase/provider';
 import TaskColumn from './TaskColumn';
 import { Button } from '@/components/ui/button';
 import { PlusCircle } from 'lucide-react';
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from '@/components/ui/sheet';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogTrigger } from '@/components/ui/dialog';
 import TaskForm from './TaskForm';
 import { addDocumentNonBlocking, deleteDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 import {
@@ -45,7 +45,7 @@ const assignees: Assignee[] = ['Cabral', 'Biel', 'Soares', 'Geral'];
 
 const TasksBoard = () => {
   const firestore = useFirestore();
-  const [isSheetOpen, setIsSheetOpen] = useState(false);
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [itemToDelete, setItemToDelete] = useState<string | null>(null);
   const [editingTask, setEditingTask] = useState<Task | null>(null);
   const [activeDragTask, setActiveDragTask] = useState<Task | null>(null);
@@ -115,7 +115,7 @@ const TasksBoard = () => {
         addDocumentNonBlocking(tasksRef, { ...taskData, status: 'A Fazer', order: maxOrder + 1 });
     }
 
-    setIsSheetOpen(false);
+    setIsDialogOpen(false);
     setEditingTask(null);
   };
   
@@ -139,19 +139,19 @@ const TasksBoard = () => {
   
   const handleEdit = (task: Task) => {
     setEditingTask(task);
-    setIsSheetOpen(true);
+    setIsDialogOpen(true);
   };
 
   const handleOpenNew = () => {
     setEditingTask(null);
-    setIsSheetOpen(true);
+    setIsDialogOpen(true);
   }
 
-  const handleSheetChange = (open: boolean) => {
+  const handleDialogChange = (open: boolean) => {
     if (!open) {
       setEditingTask(null);
     }
-    setIsSheetOpen(open);
+    setIsDialogOpen(open);
   }
   
   const handleDragStart = (event: DragStartEvent) => {
@@ -161,19 +161,19 @@ const TasksBoard = () => {
       setActiveDragTask(task);
     }
   };
-
+  
   const findContainer = (id: UniqueIdentifier): TaskStatus | null => {
+    if (id === null) return null;
     if (columnOrder.includes(id as TaskStatus)) {
       return id as TaskStatus;
     }
-    const task = tasks?.find(t => t.id === id);
-    return task?.status || null;
+    return tasks?.find(t => t.id === id)?.status ?? null;
   };
   
   const handleDragEnd = async (event: DragEndEvent) => {
-    const { active, over } = event;
     setActiveDragTask(null);
-
+    const { active, over } = event;
+  
     if (!over || !firestore) {
       return;
     }
@@ -181,47 +181,41 @@ const TasksBoard = () => {
     const activeId = active.id;
     const overId = over.id;
   
+    // Item dropped on itself, do nothing
     if (activeId === overId) {
       return;
     }
   
-    const activeContainer = findContainer(activeId);
-    const overContainer = findContainer(overId);
     const activeTask = tasks?.find(t => t.id === activeId);
+    if (!activeTask) return;
+  
+    const sourceContainer = activeTask.status;
+    const destContainer = findContainer(overId) ?? sourceContainer;
     
-    if (!activeTask || !activeContainer || !overContainer) {
+    // Scenario 1: Moving to a different column (status change)
+    if (sourceContainer !== destContainer) {
+      handleStatusChange(activeId.toString(), destContainer);
       return;
     }
-    
-    // Moving to a new column
-    if (activeContainer !== overContainer) {
-      handleStatusChange(activeId as string, overContainer);
+  
+    // Scenario 2: Reordering within the same column
+    const itemsInColumn = (tasksByColumn[activeTask.assignee]?.[sourceContainer] || []);
+    const oldIndex = itemsInColumn.findIndex(t => t.id === activeId);
+    const newIndex = itemsInColumn.findIndex(t => t.id === overId);
+  
+    if (oldIndex === -1 || newIndex === -1) {
+      return; // Should not happen if logic is correct
     }
-    // Reordering within the same column
-    else {
-      const overTask = tasks?.find(t => t.id === overId);
-      if (!overTask || activeTask.assignee !== overTask.assignee) {
-        return;
-      }
-      
-      const tasksInColumn = tasksByColumn[activeTask.assignee]?.[activeContainer] || [];
-      const oldIndex = tasksInColumn.findIndex(t => t.id === activeId);
-      const newIndex = tasksInColumn.findIndex(t => t.id === overId);
-
-      if (oldIndex === -1 || newIndex === -1) {
-        return;
-      }
-
-      const newOrderedTasks = arrayMove(tasksInColumn, oldIndex, newIndex);
-      
-      const batch = writeBatch(firestore);
-      newOrderedTasks.forEach((task, index) => {
-        const taskRef = doc(firestore, 'tarefas', task.id);
-        batch.update(taskRef, { order: index });
-      });
-
-      await batch.commit();
-    }
+  
+    const reorderedItems = arrayMove(itemsInColumn, oldIndex, newIndex);
+  
+    const batch = writeBatch(firestore);
+    reorderedItems.forEach((task, index) => {
+      const taskRef = doc(firestore, 'tarefas', task.id);
+      batch.update(taskRef, { order: index });
+    });
+  
+    await batch.commit();
   };
   
   if (isLoadingTasks || isLoadingProfiles) {
@@ -238,20 +232,22 @@ const TasksBoard = () => {
         <div className="flex flex-col gap-6">
             <div className="flex justify-between items-center">
                 <h2 className="text-2xl font-bold">Quadro de Tarefas</h2>
-                <Sheet open={isSheetOpen} onOpenChange={handleSheetChange}>
-                <Button onClick={handleOpenNew}>
-                    <PlusCircle className="mr-2 h-4 w-4" /> Nova Tarefa
-                </Button>
-                <SheetContent className="sm:max-w-lg p-0 flex flex-col">
-                    <SheetHeader>
-                    <SheetTitle>{editingTask ? 'Editar Tarefa' : 'Adicionar Nova Tarefa'}</SheetTitle>
-                    <SheetDescription>
+                <Dialog open={isDialogOpen} onOpenChange={handleDialogChange}>
+                <DialogTrigger asChild>
+                    <Button onClick={handleOpenNew}>
+                        <PlusCircle className="mr-2 h-4 w-4" /> Nova Tarefa
+                    </Button>
+                </DialogTrigger>
+                <DialogContent className="sm:max-w-lg p-0 flex flex-col">
+                    <DialogHeader className="p-6 pb-0">
+                    <DialogTitle>{editingTask ? 'Editar Tarefa' : 'Adicionar Nova Tarefa'}</DialogTitle>
+                    <DialogDescription>
                         {editingTask ? 'Ajuste os detalhes da sua tarefa.' : 'Preencha os detalhes da tarefa que você quer criar.'}
-                    </SheetDescription>
-                    </SheetHeader>
-                    <TaskForm onSave={handleSaveTask} onClose={() => handleSheetChange(false)} existingTask={editingTask} />
-                </SheetContent>
-                </Sheet>
+                    </DialogDescription>
+                    </DialogHeader>
+                    <TaskForm onSave={handleSaveTask} onClose={() => handleDialogChange(false)} existingTask={editingTask} />
+                </DialogContent>
+                </Dialog>
             </div>
 
             <div className="flex flex-col gap-10">

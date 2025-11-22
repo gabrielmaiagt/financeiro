@@ -8,7 +8,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { SheetFooter, SheetClose } from '@/components/ui/sheet';
+import { DialogFooter, DialogClose } from '@/components/ui/dialog';
 import { Timestamp } from 'firebase/firestore';
 import { Loader2, X } from 'lucide-react';
 import Image from 'next/image';
@@ -139,14 +139,14 @@ const InsightForm = ({ onSave, onClose, existingInsight }: InsightFormProps) => 
 
         </div>
       </ScrollArea>
-      <SheetFooter>
-        <SheetClose asChild>
+      <DialogFooter className="p-6 pt-0 sm:justify-end border-t mt-auto">
+        <DialogClose asChild>
           <Button type="button" variant="outline">Cancelar</Button>
-        </SheetClose>
+        </DialogClose>
         <Button type="submit" disabled={isUploading}>
           {isUploading ? 'Salvando...' : (existingInsight ? 'Atualizar Insight' : 'Salvar Insight')}
         </Button>
-      </SheetFooter>
+      </DialogFooter>
     </form>
   );
 };

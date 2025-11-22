@@ -7,7 +7,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { SheetFooter, SheetClose } from '@/components/ui/sheet';
+import { DialogFooter, DialogClose } from '@/components/ui/dialog';
 import { Timestamp } from 'firebase/firestore';
 
 const formSchema = z.object({
@@ -81,16 +81,14 @@ const OfertaEscaladaForm = ({ onSave, onClose }: OfertaEscaladaFormProps) => {
           </div>
         </div>
       </ScrollArea>
-      <SheetFooter>
-        <SheetClose asChild>
+      <DialogFooter className="p-6 pt-0 sm:justify-end border-t mt-auto">
+        <DialogClose asChild>
           <Button variant="outline">Cancelar</Button>
-        </SheetClose>
+        </DialogClose>
         <Button type="submit">Salvar Oferta</Button>
-      </SheetFooter>
+      </DialogFooter>
     </form>
   );
 };
 
 export default OfertaEscaladaForm;
-
-    
