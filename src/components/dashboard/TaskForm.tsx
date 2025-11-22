@@ -21,9 +21,9 @@ const formSchema = z.object({
 type FormData = z.infer<typeof formSchema>;
 
 interface TaskFormProps {
-  onSave: (data: Omit<FormData, 'id' | 'status'>) => void;
+  onSave: (data: Omit<FormData, 'id' | 'status' | 'order'>) => void;
   onClose: () => void;
-  existingTask: Omit<Task, 'id' | 'status'> | null;
+  existingTask: Omit<Task, 'id' | 'status' | 'order'> | null;
 }
 
 const TaskForm = ({ onSave, onClose, existingTask }: TaskFormProps) => {

@@ -91,9 +91,10 @@
         "assignee": { "type": "string", "enum": ["Cabral", "Biel", "Soares", "Geral"], "description": "The partner assigned to the task." },
         "urgency": { "type": "string", "enum": ["Baixa", "Média", "Alta", "Crítica"], "description": "The urgency level of the task." },
         "status": { "type": "string", "enum": ["A Fazer", "Em Progresso", "Concluído"], "description": "The current status of the task." },
-        "dueDate": { "type": "string", "format": "date", "description": "Optional due date for the task." }
+        "dueDate": { "type": "string", "format": "date", "description": "Optional due date for the task." },
+        "order": { "type": "number", "description": "The vertical sort order of the task within its column." }
       },
-      "required": ["id", "title", "assignee", "urgency", "status"]
+      "required": ["id", "title", "assignee", "urgency", "status", "order"]
     },
     "LevaCriativos": {
       "title": "LevaCriativos",

@@ -2,7 +2,7 @@
 
 import { useState, useMemo } from 'react';
 import { useFirestore, useCollection } from '@/firebase';
-import { collection, doc, query, updateDoc } from 'firebase/firestore';
+import { collection, doc, query, updateDoc, writeBatch } from 'firebase/firestore';
 import { useMemoFirebase } from '@/firebase/provider';
 import TaskColumn from './TaskColumn';
 import { Button } from '@/components/ui/button';
@@ -22,6 +22,8 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Separator } from '../ui/separator';
 import { UserProfile } from './ProfileCard';
+import { DndContext, closestCenter, DragEndEvent, UniqueIdentifier } from '@dnd-kit/core';
+import { arrayMove } from '@dnd-kit/sortable';
 
 export type Urgency = 'Baixa' | 'Média' | 'Alta' | 'Crítica';
 export type TaskStatus = 'A Fazer' | 'Em Progresso' | 'Concluído';
@@ -34,6 +36,7 @@ export interface Task {
   urgency: Urgency;
   status: TaskStatus;
   dueDate?: string;
+  order: number;
 }
 
 const columnOrder: TaskStatus[] = ['A Fazer', 'Em Progresso', 'Concluído'];
@@ -66,16 +69,18 @@ const TasksBoard = () => {
     }, {} as { [key: string]: UserProfile });
   }, [profiles]);
 
-
-  const handleSaveTask = (taskData: Omit<Task, 'id' | 'status'>) => {
+  const handleSaveTask = (taskData: Omit<Task, 'id' | 'status' | 'order'>) => {
     if (!firestore) return;
-
+    
     if (editingTask) {
         const taskRef = doc(firestore, 'tarefas', editingTask.id);
         updateDoc(taskRef, { ...editingTask, ...taskData });
     } else {
         const tasksRef = collection(firestore, 'tarefas');
-        addDocumentNonBlocking(tasksRef, { ...taskData, status: 'A Fazer' });
+        // Get the highest order number for the new task's status and assignee
+        const tasksInColumn = tasks?.filter(t => t.status === 'A Fazer' && t.assignee === taskData.assignee) || [];
+        const maxOrder = tasksInColumn.reduce((max, t) => Math.max(max, t.order), 0);
+        addDocumentNonBlocking(tasksRef, { ...taskData, status: 'A Fazer', order: maxOrder + 1 });
     }
 
     setIsSheetOpen(false);
@@ -83,9 +88,16 @@ const TasksBoard = () => {
   };
   
   const handleStatusChange = (taskId: string, newStatus: TaskStatus) => {
-    if (!firestore) return;
+    if (!firestore || !tasks) return;
+    
+    const taskToMove = tasks.find(t => t.id === taskId);
+    if (!taskToMove) return;
+
+    const tasksInNewColumn = tasks.filter(t => t.status === newStatus && t.assignee === taskToMove.assignee);
+    const maxOrder = tasksInNewColumn.reduce((max, t) => Math.max(max, t.order || 0), 0);
+
     const taskRef = doc(firestore, 'tarefas', taskId);
-    updateDoc(taskRef, { status: newStatus });
+    updateDoc(taskRef, { status: newStatus, order: maxOrder + 1 });
   };
   
   const handleDeleteTask = (taskId: string) => {
@@ -110,73 +122,106 @@ const TasksBoard = () => {
     setIsSheetOpen(open);
   }
 
+  const handleDragEnd = async (event: DragEndEvent) => {
+    const { active, over } = event;
+    
+    if (!firestore || !tasks || !over || active.id === over.id) {
+        return;
+    }
+    
+    const activeTask = tasks.find(t => t.id === active.id);
+    const overTask = tasks.find(t => t.id === over.id);
+
+    if (!activeTask || !overTask || activeTask.status !== overTask.status || activeTask.assignee !== overTask.assignee) {
+        return; // Do not allow dragging between different columns or assignees for now
+    }
+
+    const tasksInColumn = tasks
+        .filter(t => t.status === activeTask.status && t.assignee === activeTask.assignee)
+        .sort((a, b) => a.order - b.order);
+
+    const oldIndex = tasksInColumn.findIndex(t => t.id === active.id);
+    const newIndex = tasksInColumn.findIndex(t => t.id === over.id);
+
+    const newOrderedTasks = arrayMove(tasksInColumn, oldIndex, newIndex);
+
+    const batch = writeBatch(firestore);
+    newOrderedTasks.forEach((task, index) => {
+        const taskRef = doc(firestore, 'tarefas', task.id);
+        batch.update(taskRef, { order: index });
+    });
+
+    await batch.commit();
+  };
 
   if (isLoadingTasks || isLoadingProfiles) {
     return <div>Carregando tarefas...</div>;
   }
 
   return (
-    <div className="flex flex-col gap-6">
-      <div className="flex justify-between items-center">
-        <h2 className="text-2xl font-bold">Quadro de Tarefas</h2>
-        <Sheet open={isSheetOpen} onOpenChange={handleSheetChange}>
-          <Button onClick={handleOpenNew}>
-            <PlusCircle className="mr-2 h-4 w-4" /> Nova Tarefa
-          </Button>
-          <SheetContent className="sm:max-w-lg p-0 flex flex-col">
-            <SheetHeader>
-              <SheetTitle>{editingTask ? 'Editar Tarefa' : 'Adicionar Nova Tarefa'}</SheetTitle>
-              <SheetDescription>
-                {editingTask ? 'Ajuste os detalhes da sua tarefa.' : 'Preencha os detalhes da tarefa que você quer criar.'}
-              </SheetDescription>
-            </SheetHeader>
-            <TaskForm onSave={handleSaveTask} onClose={() => handleSheetChange(false)} existingTask={editingTask} />
-          </SheetContent>
-        </Sheet>
-      </div>
-
-      <div className="flex flex-col gap-10">
-        {assignees.map((assignee, index) => (
-          <div key={assignee}>
-            <h3 className="text-xl font-bold mb-4">{assignee === 'Geral' ? 'Tarefas Gerais' : assignee}</h3>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
-              {columnOrder.map((status) => (
-                <TaskColumn
-                  key={status}
-                  status={status}
-                  tasks={tasks?.filter((task) => task.assignee === assignee && task.status === status) || []}
-                  profilesByName={profilesByName}
-                  onStatusChange={handleStatusChange}
-                  onDeleteTask={(taskId) => setItemToDelete(taskId)}
-                  onEditTask={handleEdit}
-                />
-              ))}
+    <DndContext collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
+        <div className="flex flex-col gap-6">
+            <div className="flex justify-between items-center">
+                <h2 className="text-2xl font-bold">Quadro de Tarefas</h2>
+                <Sheet open={isSheetOpen} onOpenChange={handleSheetChange}>
+                <Button onClick={handleOpenNew}>
+                    <PlusCircle className="mr-2 h-4 w-4" /> Nova Tarefa
+                </Button>
+                <SheetContent className="sm:max-w-lg p-0 flex flex-col">
+                    <SheetHeader>
+                    <SheetTitle>{editingTask ? 'Editar Tarefa' : 'Adicionar Nova Tarefa'}</SheetTitle>
+                    <SheetDescription>
+                        {editingTask ? 'Ajuste os detalhes da sua tarefa.' : 'Preencha os detalhes da tarefa que você quer criar.'}
+                    </SheetDescription>
+                    </SheetHeader>
+                    <TaskForm onSave={handleSaveTask} onClose={() => handleSheetChange(false)} existingTask={editingTask} />
+                </SheetContent>
+                </Sheet>
             </div>
-            {index < assignees.length - 1 && <Separator className="mt-8" />}
-          </div>
-        ))}
-      </div>
-      
-      <AlertDialog open={!!itemToDelete} onOpenChange={(isOpen) => !isOpen && setItemToDelete(null)}>
-            <AlertDialogContent>
-                <AlertDialogHeader>
-                <AlertDialogTitle>Você tem certeza?</AlertDialogTitle>
-                <AlertDialogDescription>
-                    Essa ação não pode ser desfeita e excluirá permanentemente esta tarefa.
-                </AlertDialogDescription>
-                </AlertDialogHeader>
-                <AlertDialogFooter>
-                <AlertDialogCancel onClick={() => setItemToDelete(null)}>Cancelar</AlertDialogCancel>
-                <AlertDialogAction onClick={() => {
-                    if (itemToDelete) {
-                        handleDeleteTask(itemToDelete);
-                    }
-                    setItemToDelete(null);
-                }} className="bg-red-600 hover:bg-red-700">Excluir</AlertDialogAction>
-                </AlertDialogFooter>
-            </AlertDialogContent>
-        </AlertDialog>
-    </div>
+
+            <div className="flex flex-col gap-10">
+                {assignees.map((assignee, index) => (
+                <div key={assignee}>
+                    <h3 className="text-xl font-bold mb-4">{assignee === 'Geral' ? 'Tarefas Gerais' : assignee}</h3>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
+                    {columnOrder.map((status) => (
+                        <TaskColumn
+                        key={status}
+                        status={status}
+                        tasks={tasks?.filter((task) => task.assignee === assignee && task.status === status).sort((a,b) => a.order - b.order) || []}
+                        profilesByName={profilesByName}
+                        onStatusChange={handleStatusChange}
+                        onDeleteTask={(taskId) => setItemToDelete(taskId)}
+                        onEditTask={handleEdit}
+                        />
+                    ))}
+                    </div>
+                    {index < assignees.length - 1 && <Separator className="mt-8" />}
+                </div>
+                ))}
+            </div>
+            
+            <AlertDialog open={!!itemToDelete} onOpenChange={(isOpen) => !isOpen && setItemToDelete(null)}>
+                    <AlertDialogContent>
+                        <AlertDialogHeader>
+                        <AlertDialogTitle>Você tem certeza?</AlertDialogTitle>
+                        <AlertDialogDescription>
+                            Essa ação não pode ser desfeita e excluirá permanentemente esta tarefa.
+                        </AlertDialogDescription>
+                        </AlertDialogHeader>
+                        <AlertDialogFooter>
+                        <AlertDialogCancel onClick={() => setItemToDelete(null)}>Cancelar</AlertDialogCancel>
+                        <AlertDialogAction onClick={() => {
+                            if (itemToDelete) {
+                                handleDeleteTask(itemToDelete);
+                            }
+                            setItemToDelete(null);
+                        }} className="bg-red-600 hover:bg-red-700">Excluir</AlertDialogAction>
+                        </AlertDialogFooter>
+                    </AlertDialogContent>
+                </AlertDialog>
+        </div>
+    </DndContext>
   );
 };
 

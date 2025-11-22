@@ -3,6 +3,8 @@ import { Task, TaskStatus } from './TasksBoard';
 import TaskCard from './TaskCard';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { UserProfile } from './ProfileCard';
+import { SortableContext, verticalListSortingStrategy } from '@dnd-kit/sortable';
+import { useMemo } from 'react';
 
 interface TaskColumnProps {
   status: TaskStatus;
@@ -14,6 +16,8 @@ interface TaskColumnProps {
 }
 
 const TaskColumn = ({ status, tasks, profilesByName, onStatusChange, onDeleteTask, onEditTask }: TaskColumnProps) => {
+  const taskIds = useMemo(() => tasks.map(task => task.id), [tasks]);
+  
   return (
     <Card className="border-neutral-800 bg-transparent h-full">
       <CardHeader>
@@ -25,16 +29,18 @@ const TaskColumn = ({ status, tasks, profilesByName, onStatusChange, onDeleteTas
         </CardTitle>
       </CardHeader>
       <CardContent className="flex flex-col gap-4 min-h-[300px]">
-        {tasks.map((task) => (
-          <TaskCard 
-            key={task.id} 
-            task={task}
-            profile={profilesByName[task.assignee]}
-            onStatusChange={(newStatus) => onStatusChange(task.id, newStatus)}
-            onDelete={() => onDeleteTask(task.id)}
-            onEdit={() => onEditTask(task)}
-          />
-        ))}
+        <SortableContext items={taskIds} strategy={verticalListSortingStrategy}>
+            {tasks.map((task) => (
+            <TaskCard 
+                key={task.id} 
+                task={task}
+                profile={profilesByName[task.assignee]}
+                onStatusChange={(newStatus) => onStatusChange(task.id, newStatus)}
+                onDelete={() => onDeleteTask(task.id)}
+                onEdit={() => onEditTask(task)}
+            />
+            ))}
+        </SortableContext>
       </CardContent>
     </Card>
   );
