@@ -2,12 +2,12 @@
 
 import { useState } from 'react';
 import { Operacao } from '@/app/page';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow, TableFooter } from '@/components/ui/table';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { PlusCircle, Trash2 } from 'lucide-react';
+import { PlusCircle, MoreHorizontal } from 'lucide-react';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import {
@@ -20,6 +20,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog"
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import OperationForm from './OperationForm';
 import { addDocumentNonBlocking } from '@/firebase/non-blocking-updates';
@@ -56,6 +57,8 @@ const OperationsTable = ({
 }: OperationsTableProps) => {
   const [isSheetOpen, setIsSheetOpen] = useState(false);
   const firestore = useFirestore();
+  const [itemToDelete, setItemToDelete] = useState<string | null>(null);
+
 
   const handleSaveOperation = (operation: Omit<Operacao, 'id'>) => {
     if (!firestore) return;
@@ -132,9 +135,9 @@ const OperationsTable = ({
         </div>
       </CardHeader>
       <CardContent>
-        <div className="overflow-x-auto">
+         <div className="border rounded-md max-h-[500px] overflow-y-auto relative">
             <Table>
-            <TableHeader>
+            <TableHeader className="sticky top-0 z-10 bg-background/95 backdrop-blur-sm">
                 <TableRow>
                 <TableHead>Data</TableHead>
                 <TableHead>Descrição</TableHead>
@@ -146,7 +149,7 @@ const OperationsTable = ({
                 <TableHead className="text-right">Biel</TableHead>
                 <TableHead className="text-right">Soares</TableHead>
                 <TableHead className="text-right font-bold">Total Cabral</TableHead>
-                <TableHead className="text-center">Ações</TableHead>
+                <TableHead className="text-center w-[50px]">Ações</TableHead>
                 </TableRow>
             </TableHeader>
             <TableBody>
@@ -158,7 +161,7 @@ const OperationsTable = ({
                 operacoes.map((op) => (
                     <TableRow key={op.id} className="hover:bg-muted/50">
                     <TableCell>{op.data?.toDate ? format(op.data.toDate(), 'dd/MM/yy') : 'N/A'}</TableCell>
-                    <TableCell className="font-medium">{op.descricao}</TableCell>
+                    <TableCell className="font-medium max-w-[200px] truncate">{op.descricao}</TableCell>
                     <TableCell className="text-right">{formatCurrency(op.faturamentoLiquido)}</TableCell>
                     <TableCell className="text-right">{formatCurrency(op.gastoAnuncio)}</TableCell>
                     <TableCell className="text-right">{formatCurrency(op.taxaGateway)}</TableCell>
@@ -166,70 +169,64 @@ const OperationsTable = ({
                     <TableCell className="text-right">{formatCurrency(op.valorCabral)}</TableCell>
                     <TableCell className="text-right">{formatCurrency(op.valorBiel)}</TableCell>
                     <TableCell className="text-right">{formatCurrency(op.valorSoares)}</TableCell>
-                    <TableCell className="text-right font-bold">{formatCurrency(op.totalCabral)}</TableCell>
+                    <TableCell className="text-right font-bold text-blue-400">{formatCurrency(op.totalCabral)}</TableCell>
                     <TableCell className="text-center">
-                        <AlertDialog>
-                        <AlertDialogTrigger asChild>
-                            <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-red-500">
-                                <Trash2 className="h-4 w-4" />
-                            </Button>
-                        </AlertDialogTrigger>
-                        <AlertDialogContent>
-                            <AlertDialogHeader>
-                            <AlertDialogTitle>Você tem certeza absoluta?</AlertDialogTitle>
-                            <AlertDialogDescription>
-                                Essa ação não pode ser desfeita. Isso excluirá permanentemente o lançamento e removerá os dados de nossos servidores.
-                            </AlertDialogDescription>
-                            </AlertDialogHeader>
-                            <AlertDialogFooter>
-                            <AlertDialogCancel>Cancelar</AlertDialogCancel>
-                            <AlertDialogAction onClick={() => op.id && onDelete(op.id)} className="bg-red-600 hover:bg-red-700">Excluir</AlertDialogAction>
-                            </AlertDialogFooter>
-                        </AlertDialogContent>
-                        </AlertDialog>
+                       <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
+                          <Button variant="ghost" size="icon">
+                            <MoreHorizontal className="w-4 h-4" />
+                          </Button>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent align="end">
+                          <DropdownMenuItem disabled>Editar</DropdownMenuItem>
+                          <DropdownMenuItem onClick={() => setItemToDelete(op.id!)} className="text-destructive">
+                            Excluir
+                          </DropdownMenuItem>
+                        </DropdownMenuContent>
+                      </DropdownMenu>
                     </TableCell>
                     </TableRow>
                 ))
                 )}
             </TableBody>
+             {operacoes.length > 0 && (
+                 <TableFooter className="sticky bottom-0 bg-background/95 backdrop-blur-sm">
+                    <TableRow>
+                        <TableCell colSpan={2} className="font-bold">Resumo do Período</TableCell>
+                        <TableCell className="text-right font-bold">{formatCurrency(summary.faturamentoLiquido)}</TableCell>
+                        <TableCell className="text-right font-bold">{formatCurrency(summary.gastoAnuncio)}</TableCell>
+                        <TableCell></TableCell>
+                        <TableCell className={`text-right font-bold ${summary.lucroLiquido < 0 ? 'text-red-500' : 'text-green-500'}`}>{formatCurrency(summary.lucroLiquido)}</TableCell>
+                        <TableCell></TableCell>
+                        <TableCell className="text-right font-bold text-green-400">{formatCurrency(summary.valorBiel)}</TableCell>
+                        <TableCell className="text-right font-bold text-yellow-400">{formatCurrency(summary.valorSoares)}</TableCell>
+                        <TableCell className="text-right font-bold text-blue-400">{formatCurrency(summary.totalCabral)}</TableCell>
+                        <TableCell></TableCell>
+                    </TableRow>
+                </TableFooter>
+             )}
             </Table>
         </div>
 
-
-        {operacoes.length > 0 && (
-            <Card className="mt-6 bg-secondary">
-                <CardHeader>
-                    <CardTitle className="text-base">Resumo do Período Filtrado</CardTitle>
-                </CardHeader>
-                <CardContent className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 text-sm">
-                    <div className="flex flex-col p-2 rounded-md bg-background/50">
-                        <span className="font-semibold text-muted-foreground">Fat. Líquido Total</span>
-                        <span className="font-bold text-lg">{formatCurrency(summary.faturamentoLiquido)}</span>
-                    </div>
-                    <div className="flex flex-col p-2 rounded-md bg-background/50">
-                        <span className="font-semibold text-muted-foreground">Gasto Total</span>
-                        <span className="font-bold text-lg">{formatCurrency(summary.gastoAnuncio)}</span>
-                    </div>
-                     <div className="flex flex-col p-2 rounded-md bg-background/50">
-                        <span className="font-semibold text-muted-foreground">Lucro Líquido Total</span>
-                        <span className={`font-bold text-lg ${summary.lucroLiquido < 0 ? 'text-red-500' : 'text-green-500'}`}>{formatCurrency(summary.lucroLiquido)}</span>
-                    </div>
-                     <div className="flex flex-col p-2 rounded-md bg-background/50 font-bold text-blue-400">
-                        <span className="font-semibold text-muted-foreground">Total Cabral</span>
-                        <span className="font-bold text-lg">{formatCurrency(summary.totalCabral)}</span>
-                    </div>
-                     <div className="flex flex-col p-2 rounded-md bg-background/50 text-green-400">
-                        <span className="font-semibold text-muted-foreground">Total Biel</span>
-                        <span className="font-bold text-lg">{formatCurrency(summary.valorBiel)}</span>
-                    </div>
-                     <div className="flex flex-col p-2 rounded-md bg-background/50 text-yellow-400">
-                        <span className="font-semibold text-muted-foreground">Total Soares</span>
-                        <span className="font-bold text-lg">{formatCurrency(summary.valorSoares)}</span>
-                    </div>
-                </CardContent>
-            </Card>
-        )}
-
+        <AlertDialog open={!!itemToDelete} onOpenChange={(isOpen) => !isOpen && setItemToDelete(null)}>
+            <AlertDialogContent>
+                <AlertDialogHeader>
+                <AlertDialogTitle>Você tem certeza absoluta?</AlertDialogTitle>
+                <AlertDialogDescription>
+                    Essa ação não pode ser desfeita. Isso excluirá permanentemente o lançamento e removerá os dados de nossos servidores.
+                </AlertDialogDescription>
+                </AlertDialogHeader>
+                <AlertDialogFooter>
+                <AlertDialogCancel onClick={() => setItemToDelete(null)}>Cancelar</AlertDialogCancel>
+                <AlertDialogAction onClick={() => {
+                    if (itemToDelete) {
+                        onDelete(itemToDelete);
+                    }
+                    setItemToDelete(null);
+                }} className="bg-red-600 hover:bg-red-700">Excluir</AlertDialogAction>
+                </AlertDialogFooter>
+            </AlertDialogContent>
+        </AlertDialog>
       </CardContent>
     </Card>
   );
