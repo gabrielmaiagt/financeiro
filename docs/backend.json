@@ -88,7 +88,7 @@
       "properties": {
         "id": { "type": "string", "description": "Unique identifier for the task." },
         "title": { "type": "string", "description": "The title or description of the task." },
-        "assignee": { "type": "string", "enum": ["Cabral", "Biel", "Soares"], "description": "The partner assigned to the task." },
+        "assignee": { "type": "string", "enum": ["Cabral", "Biel", "Soares", "Geral"], "description": "The partner assigned to the task." },
         "urgency": { "type": "string", "enum": ["Baixa", "Média", "Alta", "Crítica"], "description": "The urgency level of the task." },
         "status": { "type": "string", "enum": ["A Fazer", "Em Progresso", "Concluído"], "description": "The current status of the task." },
         "dueDate": { "type": "string", "format": "date", "description": "Optional due date for the task." }

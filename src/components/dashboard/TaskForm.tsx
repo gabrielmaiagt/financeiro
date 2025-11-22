@@ -13,7 +13,7 @@ import { Assignee, Urgency, Task } from './TasksBoard';
 
 const formSchema = z.object({
   title: z.string().min(1, 'O título é obrigatório.'),
-  assignee: z.enum(['Cabral', 'Biel', 'Soares'], { required_error: 'Selecione um responsável.' }),
+  assignee: z.enum(['Cabral', 'Biel', 'Soares', 'Geral'], { required_error: 'Selecione um responsável.' }),
   urgency: z.enum(['Baixa', 'Média', 'Alta', 'Crítica'], { required_error: 'Defina a urgência.' }),
   dueDate: z.string().optional(),
 });
@@ -73,6 +73,7 @@ const TaskForm = ({ onSave, onClose, existingTask }: TaskFormProps) => {
                       <SelectItem value="Cabral">Cabral</SelectItem>
                       <SelectItem value="Biel">Biel</SelectItem>
                       <SelectItem value="Soares">Soares</SelectItem>
+                      <SelectItem value="Geral">Geral</SelectItem>
                     </SelectContent>
                   </Select>
                 )}

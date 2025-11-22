@@ -25,7 +25,7 @@ import { UserProfile } from './ProfileCard';
 
 export type Urgency = 'Baixa' | 'Média' | 'Alta' | 'Crítica';
 export type TaskStatus = 'A Fazer' | 'Em Progresso' | 'Concluído';
-export type Assignee = 'Cabral' | 'Biel' | 'Soares';
+export type Assignee = 'Cabral' | 'Biel' | 'Soares' | 'Geral';
 
 export interface Task {
   id: string;
@@ -37,7 +37,7 @@ export interface Task {
 }
 
 const columnOrder: TaskStatus[] = ['A Fazer', 'Em Progresso', 'Concluído'];
-const assignees: Assignee[] = ['Cabral', 'Biel', 'Soares'];
+const assignees: Assignee[] = ['Cabral', 'Biel', 'Soares', 'Geral'];
 
 const TasksBoard = () => {
   const firestore = useFirestore();
@@ -138,7 +138,7 @@ const TasksBoard = () => {
       <div className="flex flex-col gap-10">
         {assignees.map((assignee, index) => (
           <div key={assignee}>
-            <h3 className="text-xl font-bold mb-4">{assignee}</h3>
+            <h3 className="text-xl font-bold mb-4">{assignee === 'Geral' ? 'Tarefas Gerais' : assignee}</h3>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
               {columnOrder.map((status) => (
                 <TaskColumn
