@@ -2,9 +2,11 @@
 
 import { useState } from 'react';
 import { collection, query, orderBy, where, Timestamp } from 'firebase/firestore';
-import { useFirestore, useCollection, useUser, useAuth, useMemoFirebase } from '@/firebase';
+import { useFirestore, useCollection, useUser, useAuth } from '@/firebase';
+import { useMemoFirebase } from '@/firebase/provider';
 import { initiateAnonymousSignIn } from '@/firebase/non-blocking-login';
 import { addDocumentNonBlocking, deleteDocumentNonBlocking } from '@/firebase/non-blocking-updates';
+import { doc } from 'firebase/firestore';
 
 import Header from '@/components/dashboard/Header';
 import SummaryCards from '@/components/dashboard/SummaryCards';
@@ -12,6 +14,8 @@ import OperationForm from '@/components/dashboard/OperationForm';
 import OperationsTable from '@/components/dashboard/OperationsTable';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
+import { PlusCircle } from 'lucide-react';
 
 export interface Operacao {
   id?: string;
@@ -33,6 +37,7 @@ export interface Operacao {
 export default function Home() {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedMonth, setSelectedMonth] = useState<string>('');
+  const [isSheetOpen, setIsSheetOpen] = useState(false);
   const { isUserLoading, user } = useUser();
   const auth = useAuth();
   const firestore = useFirestore();
@@ -107,13 +112,13 @@ export default function Home() {
   const handleSaveOperation = (operation: Omit<Operacao, 'id'>) => {
     if (!operacoesRef) return;
     addDocumentNonBlocking(operacoesRef, operation);
+    setIsSheetOpen(false); // Close sheet on save
   };
 
   const handleDeleteOperation = (id: string) => {
     if (!firestore) return;
-    const docRef = collection(firestore, 'operacoesSocios');
-    const docToDelete = doc(docRef.firestore, docRef.path, id);
-    deleteDocumentNonBlocking(docToDelete);
+    const docRef = doc(firestore, 'operacoesSocios', id);
+    deleteDocumentNonBlocking(docRef);
   };
 
 
@@ -123,22 +128,17 @@ export default function Home() {
         <Header />
         <SummaryCards operacoes={operacoes || []} />
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mt-8">
-          <div className="lg:col-span-1">
-            <OperationForm onSave={handleSaveOperation} />
-          </div>
-          <div className="lg:col-span-2">
+        <div className="mt-8">
             <OperationsTable
-              operacoes={filteredOperacoes}
+              operacoes={filteredOperacoes || []}
               isLoading={isLoadingOperacoes}
               onDelete={handleDeleteOperation}
               searchTerm={searchTerm}
               setSearchTerm={setSearchTerm}
               selectedMonth={selectedMonth}
               setSelectedMonth={setSelectedMonth}
-              availableMonths={uniqueMonths}
+              availableMonths={uniqueMonths || []}
             />
-          </div>
         </div>
       </div>
     </div>

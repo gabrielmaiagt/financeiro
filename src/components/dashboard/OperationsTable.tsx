@@ -7,7 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Trash2 } from 'lucide-react';
+import { PlusCircle, Trash2 } from 'lucide-react';
 import { format } from 'date-fns';
 import {
   AlertDialog,
@@ -18,8 +18,12 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-  AlertDialogTrigger,
 } from "@/components/ui/alert-dialog"
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
+import OperationForm from './OperationForm';
+import { addDocumentNonBlocking } from '@/firebase/non-blocking-updates';
+import { collection, Timestamp } from 'firebase/firestore';
+import { useFirestore } from '@/firebase';
 
 interface OperationsTableProps {
   operacoes: Operacao[];
@@ -49,6 +53,15 @@ const OperationsTable = ({
   setSelectedMonth,
   availableMonths,
 }: OperationsTableProps) => {
+  const [isSheetOpen, setIsSheetOpen] = useState(false);
+  const firestore = useFirestore();
+
+  const handleSaveOperation = (operation: Omit<Operacao, 'id'>) => {
+    if (!firestore) return;
+    const operacoesRef = collection(firestore, 'operacoesSocios');
+    addDocumentNonBlocking(operacoesRef, operation);
+    setIsSheetOpen(false); // Close sheet on save
+  };
 
   const summary = operacoes.reduce(
     (acc, op) => {
@@ -73,7 +86,25 @@ const OperationsTable = ({
   return (
     <Card className="shadow-lg">
       <CardHeader>
-        <CardTitle>Lançamentos registrados</CardTitle>
+        <div className="flex justify-between items-center">
+          <CardTitle>Lançamentos registrados</CardTitle>
+          <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
+            <SheetTrigger asChild>
+              <Button>
+                <PlusCircle className="mr-2 h-4 w-4" /> Novo Lançamento
+              </Button>
+            </SheetTrigger>
+            <SheetContent className="p-0 flex flex-col">
+              <SheetHeader>
+                <SheetTitle>Novo lançamento</SheetTitle>
+                <SheetDescription>
+                  Preencha os dados da operação para calcular a divisão.
+                </SheetDescription>
+              </SheetHeader>
+              <OperationForm onSave={handleSaveOperation} onClose={() => setIsSheetOpen(false)} />
+            </SheetContent>
+          </Sheet>
+        </div>
         <div className="flex flex-col md:flex-row gap-4 mt-4">
           <Input
             placeholder="Buscar por descrição..."
@@ -131,7 +162,7 @@ const OperationsTable = ({
                 ) : (
                 operacoes.map((op) => (
                     <TableRow key={op.id}>
-                    <TableCell>{format(op.data.toDate(), 'dd/MM/yyyy')}</TableCell>
+                    <TableCell>{op.data?.toDate ? format(op.data.toDate(), 'dd/MM/yyyy') : 'Data inválida'}</TableCell>
                     <TableCell>{op.descricao}</TableCell>
                     <TableCell>{formatCurrency(op.faturamentoLiquido)}</TableCell>
                     <TableCell>{formatCurrency(op.gastoAnuncio)}</TableCell>
@@ -181,7 +212,7 @@ const OperationsTable = ({
                         <div className="flex justify-between items-start">
                             <div>
                                 <p className="font-bold">{op.descricao}</p>
-                                <p className="text-sm text-gray-500">{format(op.data.toDate(), 'dd/MM/yyyy')}</p>
+                                <p className="text-sm text-gray-500">{op.data?.toDate ? format(op.data.toDate(), 'dd/MM/yyyy') : 'Data inválida'}</p>
                             </div>
                             <AlertDialog>
                                 <AlertDialogTrigger asChild>

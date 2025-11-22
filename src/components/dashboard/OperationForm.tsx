@@ -1,13 +1,13 @@
 'use client';
 
-import { useState, useMemo, useEffect } from 'react';
+import { useMemo } from 'react';
 import { useForm, Controller } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { Timestamp } from 'firebase/firestore';
 
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle, CardFooter, CardDescription } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Calendar } from '@/components/ui/calendar';
@@ -17,6 +17,8 @@ import { cn } from '@/lib/utils';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { useToast } from '@/hooks/use-toast';
+import { ScrollArea } from '@/components/ui/scroll-area';
+import { SheetFooter, SheetClose } from '@/components/ui/sheet';
 
 const formSchema = z.object({
   data: z.date({ required_error: 'A data é obrigatória.' }),
@@ -33,6 +35,7 @@ type FormData = z.infer<typeof formSchema>;
 
 interface OperationFormProps {
   onSave: (data: any) => void;
+  onClose: () => void;
 }
 
 const formatCurrency = (value: number) => {
@@ -43,7 +46,7 @@ const formatCurrency = (value: number) => {
   }).format(value);
 };
 
-const OperationForm = ({ onSave }: OperationFormProps) => {
+const OperationForm = ({ onSave, onClose }: OperationFormProps) => {
   const { toast } = useToast();
   const {
     control,
@@ -122,15 +125,13 @@ const OperationForm = ({ onSave }: OperationFormProps) => {
       description: "Lançamento salvo com sucesso.",
     });
     reset();
+    onClose();
   };
 
   return (
-    <Card className="shadow-lg">
-      <CardHeader>
-        <CardTitle>Novo lançamento</CardTitle>
-      </CardHeader>
-      <form onSubmit={handleSubmit(onSubmit)}>
-        <CardContent className="space-y-4">
+    <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col h-full">
+      <ScrollArea className="flex-1">
+        <div className="p-6 space-y-4">
           <div className="space-y-2">
             <Label htmlFor="data">Data da Operação</Label>
             <Controller
@@ -224,12 +225,10 @@ const OperationForm = ({ onSave }: OperationFormProps) => {
             </div>
           </details>
 
-        </CardContent>
-        <CardFooter className="flex-col items-stretch space-y-4">
           {calculations && (
             <Card className="bg-gray-50 dark:bg-gray-800">
               <CardHeader>
-                <CardTitle>Pré-visualização da divisão</CardTitle>
+                <CardTitle className="text-base">Pré-visualização da divisão</CardTitle>
               </CardHeader>
               <CardContent className="space-y-2">
                 <div className={`flex justify-between items-center p-2 rounded-md ${calculations.lucroLiquido < 0 ? 'bg-red-100 dark:bg-red-900/30' : 'bg-green-100 dark:bg-green-900/30'}`}>
@@ -263,13 +262,17 @@ const OperationForm = ({ onSave }: OperationFormProps) => {
               </CardContent>
             </Card>
           )}
-
-          <Button type="submit" className="w-full text-lg py-6">
-            Salvar Lançamento
-          </Button>
-        </CardFooter>
-      </form>
-    </Card>
+        </div>
+      </ScrollArea>
+      <SheetFooter>
+        <SheetClose asChild>
+          <Button variant="outline">Cancelar</Button>
+        </SheetClose>
+        <Button type="submit">
+          Salvar Lançamento
+        </Button>
+      </SheetFooter>
+    </form>
   );
 };
 
