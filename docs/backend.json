@@ -94,6 +94,18 @@
         "dueDate": { "type": "string", "format": "date", "description": "Optional due date for the task." }
       },
       "required": ["id", "title", "assignee", "urgency", "status"]
+    },
+    "LevaCriativos": {
+      "title": "LevaCriativos",
+      "type": "object",
+      "description": "Represents a batch of ad creatives.",
+      "properties": {
+        "id": { "type": "string", "description": "Unique identifier for the creative batch." },
+        "dataLeva": { "type": "string", "format": "date-time", "description": "The date of the creative batch." },
+        "driveLink": { "type": "string", "format": "uri", "description": "A URL to the Google Drive folder containing the creatives." },
+        "criativosValidados": { "type": "string", "description": "A text field to list and describe validated creatives from the batch." }
+      },
+      "required": ["id", "dataLeva", "driveLink"]
     }
   },
   "auth": {
@@ -133,8 +145,22 @@
             }
           ]
         }
+      },
+      {
+        "path": "criativos/{levaId}",
+        "definition": {
+          "entityName": "LevaCriativos",
+          "schema": { "$ref": "#/backend/entities/LevaCriativos" },
+          "description": "Stores batches of ad creatives, including Drive links and lists of validated creatives.",
+          "params": [
+            {
+              "name": "levaId",
+              "description": "Unique identifier for the creative batch document."
+            }
+          ]
+        }
       }
     ],
-    "reasoning": "The Firestore data structure is designed to store financial operation data for profit sharing among three partners (Cabral, Biel, and Soares). The structure prioritizes simplicity and avoids complex authorization rules since there is no login required. All data is stored in a single collection, `operacoesSocios`, with each document representing a single operation. Since there is no user-specific authorization and all documents share the same access requirements (anyone with access to the Firestore can view and modify data), a single collection is sufficient. This design decision ensures simplicity and ease of querying, as all data is stored in one place without any hierarchical dependencies. A new `tarefas` collection is added to store tasks for the Kanban board, following the same principle of simple, non-user-specific data access."
+    "reasoning": "The Firestore data structure is designed for a multi-purpose internal dashboard. It includes collections for financial operations (`operacoesSocios`), task management (`tarefas`), and creative asset tracking (`criativos`). The structure for each is a flat collection to maintain simplicity and ease of querying, as there is no complex, user-specific ownership of data. All authenticated users are treated as trusted partners with equal access to create, read, and modify data within these collections. This approach supports the collaborative nature of the dashboard."
   }
 }

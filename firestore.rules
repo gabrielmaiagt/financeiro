@@ -2,30 +2,27 @@
  * # Firestore Security Rules: Partner Financial Dashboard
  *
  * ## Core Philosophy
- * This ruleset is designed for a trusted, internal financial dashboard where there
- * are no individual user accounts or ownership of records. The security model
- * prioritizes data integrity by allowing public read access while strictly
- * requiring authentication for any data modification (creation, updates, or deletion).
- * This prevents unauthorized writes from the public internet but keeps the dashboard
- * easily viewable for the partners.
+ * This ruleset is designed for a trusted, internal dashboard where there are no
+ * individual user accounts or ownership of records. The security model prioritizes
+ * data integrity by allowing public read access while strictly requiring
+ * authentication for any data modification (creation, updates, or deletion).
+ * This prevents unauthorized writes but keeps the dashboard easily viewable.
  *
  * ## Data Structure
- * All data is stored in two flat top-level collections:
+ * Data is stored in three flat top-level collections:
  * - /operacoesSocios/{operacaoId}: Contains individual financial operation records.
  * - /tarefas/{tarefaId}: Contains individual tasks for the Kanban board.
+ * - /criativos/{levaId}: Contains records of ad creative batches.
  *
  * ## Key Security Decisions
- * - **Public Read Access**: Anyone with access to the application can read the
- *   financial and task data (`get`, `list`). This aligns with the "no login" dashboard concept.
+ * - **Public Read Access**: Anyone with access to the application can read all
+ *   data (`get`, `list`). This aligns with the "no login" dashboard concept.
  * - **Authenticated Writes**: All write operations (`create`, `update`, `delete`)
  *   require an authenticated session (e.g., via Firebase Anonymous Authentication).
- *   This is a critical safeguard to prevent unauthorized data tampering.
+ *   This is a critical safeguard against unauthorized data tampering.
  * - **No Document Ownership**: The rules do not enforce per-user ownership. Any
  *   authenticated user is treated as a trusted partner and can modify or delete
  *   any record. This simplifies the logic for the shared dashboard.
- * - **No Schema Enforcement**: In line with prototyping, these rules do not validate
- *   the shape or data types of the documents being written. Authorization is the
- *   sole focus.
  */
 rules_version = '2';
 service cloud.firestore {
@@ -64,29 +61,27 @@ service cloud.firestore {
     // -------------------------------------------------------------------------
 
     /**
-     * @description Manages financial operations for partners. Allows public reads
-     *              for easy viewing but requires authentication for all writes
-     *              to protect data integrity.
+     * @description Manages financial operations for partners.
      */
     match /operacoesSocios/{operacaoId} {
-      allow get: if true;
-      allow list: if true;
-      allow create: if isSignedIn();
-      allow update: if isAuthenticatedAndDocumentExists();
-      allow delete: if isAuthenticatedAndDocumentExists();
+      allow get, list: if true;
+      allow create, update, delete: if isSignedIn();
     }
 
     /**
-     * @description Manages tasks for the Kanban board. Allows public reads
-     *              for easy viewing but requires authentication for all writes
-     *              to protect data integrity.
+     * @description Manages tasks for the Kanban board.
      */
     match /tarefas/{tarefaId} {
-      allow get: if true;
-      allow list: if true;
-      allow create: if isSignedIn();
-      allow update: if isAuthenticatedAndDocumentExists();
-      allow delete: if isAuthenticatedAndDocumentExists();
+      allow get, list: if true;
+      allow create, update, delete: if isSignedIn();
+    }
+
+    /**
+     * @description Manages ad creative batches.
+     */
+    match /criativos/{levaId} {
+      allow get, list: if true;
+      allow create, update, delete: if isSignedIn();
     }
   }
 }

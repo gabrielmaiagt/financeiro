@@ -8,12 +8,13 @@ import { initiateAnonymousSignIn } from '@/firebase/non-blocking-login';
 import { deleteDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 import { doc } from 'firebase/firestore';
 import { DateRange as DayPickerDateRange } from 'react-day-picker';
-import { subDays, startOfMonth, endOfDay } from 'date-fns';
+import { startOfMonth, endOfDay } from 'date-fns';
 
 import Header from '@/components/dashboard/Header';
 import SummaryCards from '@/components/dashboard/SummaryCards';
 import OperationsTable from '@/components/dashboard/OperationsTable';
 import TasksBoard from '@/components/dashboard/TasksBoard';
+import CreativesBoard from '@/components/dashboard/CreativesBoard';
 import { DateRangePicker } from '@/components/ui/date-range-picker';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -126,7 +127,7 @@ export default function Home() {
   return (
     <div className="min-h-screen w-full text-foreground p-4 md:p-8 flex flex-col gap-4 md:gap-8">
       <div className="absolute top-0 left-0 w-full h-full bg-black -z-10">
-        <div className="absolute inset-0 bg-gradient-to-r from-background to-background/50"></div>
+         <div className="absolute inset-0 bg-radial-gradient(ellipse_at_center,rgba(20,20,20,1)_0%,rgba(0,0,0,1)_100%)"></div>
       </div>
         <Header />
         
@@ -135,6 +136,7 @@ export default function Home() {
               <TabsList>
                   <TabsTrigger value="lancamentos">Lançamentos</TabsTrigger>
                   <TabsTrigger value="tarefas">Tarefas</TabsTrigger>
+                  <TabsTrigger value="criativos">Criativos</TabsTrigger>
               </TabsList>
               <div className="hidden sm:block">
                   <DateRangePicker date={dateRange} onDateChange={setDateRange} />
@@ -159,6 +161,9 @@ export default function Home() {
 
           <TabsContent value="tarefas">
             <TasksBoard />
+          </TabsContent>
+          <TabsContent value="criativos">
+            <CreativesBoard />
           </TabsContent>
         </Tabs>
     </div>
