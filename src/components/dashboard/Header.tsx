@@ -20,7 +20,7 @@ const Header = () => {
 
   return (
     <header className="flex items-center justify-between gap-6 mb-4 relative">
-        <div className="hidden sm:flex gap-4">
+        <div className="flex gap-4 w-[196px]">
             {isLoading ? (
                 <>
                     <Skeleton className="w-12 h-12 rounded-full border-2 border-primary" />
@@ -38,13 +38,13 @@ const Header = () => {
         </div>
       <div className="text-center flex-1">
         <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight lg:text-5xl text-primary drop-shadow-lg">
-          Painel Financeiro dos Sócios
+          Painel Financeiro
         </h1>
         <p className="text-md md:text-lg text-muted-foreground mt-2">
           Divisão de lucro entre Cabral, Biel e Soares
         </p>
       </div>
-      <div className="hidden sm:flex gap-4 w-[196px]"></div>
+      <div className="flex gap-4 w-[196px]"></div>
     </header>
   );
 };

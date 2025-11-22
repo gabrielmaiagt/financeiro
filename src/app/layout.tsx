@@ -7,7 +7,7 @@ import { FirebaseClientProvider } from '@/firebase/client-provider';
 const inter = Inter({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
-  title: 'Painel Financeiro – Operação de Tráfego Direto',
+  title: 'Financeiro',
   description: 'Divisão automática de lucro entre Cabral, Biel e Soares',
   icons: {
     icon: 'https://i.postimg.cc/pXNP3jg0/logo-pix-icone-1024.png',
