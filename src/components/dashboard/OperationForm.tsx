@@ -226,19 +226,19 @@ const OperationForm = ({ onSave, onClose }: OperationFormProps) => {
           </details>
 
           {calculations && (
-            <Card className="bg-gray-50 dark:bg-gray-800">
+            <Card className="bg-white/5">
               <CardHeader>
                 <CardTitle className="text-base">Pré-visualização da divisão</CardTitle>
               </CardHeader>
               <CardContent className="space-y-2">
-                <div className={`flex justify-between items-center p-2 rounded-md ${calculations.lucroLiquido < 0 ? 'bg-red-100 dark:bg-red-900/30' : 'bg-green-100 dark:bg-green-900/30'}`}>
+                <div className={`flex justify-between items-center p-2 rounded-md ${calculations.lucroLiquido < 0 ? 'bg-red-900/30' : 'bg-green-900/30'}`}>
                   <span className="font-semibold">Lucro Líquido:</span>
-                  <span className={`font-bold ${calculations.lucroLiquido < 0 ? 'text-red-600 dark:text-red-400' : 'text-green-600 dark:text-green-400'}`}>
+                  <span className={`font-bold ${calculations.lucroLiquido < 0 ? 'text-red-400' : 'text-green-400'}`}>
                     {formatCurrency(calculations.lucroLiquido)}
                   </span>
                 </div>
                 {calculations.lucroLiquido < 0 && (
-                    <div className="flex items-center text-red-600 dark:text-red-400 text-xs p-2">
+                    <div className="flex items-center text-red-400 text-xs p-2">
                         <AlertCircle className="h-4 w-4 mr-2"/>
                         Atenção: lucro líquido negativo nessa operação.
                     </div>
