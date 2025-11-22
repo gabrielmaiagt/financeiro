@@ -6,7 +6,6 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow, TableFoo
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { PlusCircle, MoreHorizontal } from 'lucide-react';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
@@ -33,9 +32,6 @@ interface OperationsTableProps {
   onDelete: (id: string) => void;
   searchTerm: string;
   setSearchTerm: (term: string) => void;
-  selectedMonth: string;
-  setSelectedMonth: (month: string) => void;
-  availableMonths: string[];
 }
 
 const formatCurrency = (value: number) => {
@@ -51,9 +47,6 @@ const OperationsTable = ({
   onDelete,
   searchTerm,
   setSearchTerm,
-  selectedMonth,
-  setSelectedMonth,
-  availableMonths,
 }: OperationsTableProps) => {
   const [isSheetOpen, setIsSheetOpen] = useState(false);
   const firestore = useFirestore();
@@ -99,22 +92,6 @@ const OperationsTable = ({
               onChange={(e) => setSearchTerm(e.target.value)}
               className="w-full sm:w-[250px]"
             />
-            <Select
-              value={selectedMonth}
-              onValueChange={(value) => setSelectedMonth(value === 'all' ? '' : value)}
-            >
-              <SelectTrigger className="w-full sm:w-[200px]">
-                <SelectValue placeholder="Filtrar por mês..." />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">Todos os meses</SelectItem>
-                {availableMonths.map(month => (
-                  <SelectItem key={month} value={month}>
-                    {format(new Date(`${month}-02`), 'MMMM/yyyy', { locale: ptBR })}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
              <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
               <SheetTrigger asChild>
                 <Button className="w-full sm:w-auto">
