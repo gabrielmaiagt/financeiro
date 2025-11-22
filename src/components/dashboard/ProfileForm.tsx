@@ -41,6 +41,11 @@ const ProfileForm = ({ onSave, onClose, existingProfile }: ProfileFormProps) => 
 
   const { control, handleSubmit, reset, setValue, watch, formState: { errors } } = useForm<FormData>({
     resolver: zodResolver(formSchema),
+    defaultValues: {
+      name: '',
+      role: '',
+      photoUrl: ''
+    }
   });
   
   const photoUrl = watch('photoUrl');
