@@ -7,12 +7,18 @@ import { UserProfile } from './ProfileCard';
 import { Skeleton } from '@/components/ui/skeleton';
 import QuoteOfTheDay from './QuoteOfTheDay';
 import NotificationBell from './NotificationBell';
+import { InstallPWAButton } from './InstallPWAButton';
 
 const getInitials = (name: string) => {
   return name.split(' ').map(n => n[0]).join('');
 };
 
-const Header = () => {
+interface HeaderProps {
+  installable: boolean;
+  handleInstall: () => void;
+}
+
+const Header = ({ installable, handleInstall }: HeaderProps) => {
   const firestore = useFirestore();
   const profilesQuery = useMemoFirebase(
     () => (firestore ? collection(firestore, 'perfis') : null),
@@ -46,9 +52,10 @@ const Header = () => {
           Divisão de lucro entre Cabral, Biel e Soares
         </p>
       </div>
-      <div className="flex gap-4 w-[196px] justify-end items-center">
+      <div className="flex gap-2 w-[196px] justify-end items-center">
         <QuoteOfTheDay />
         <NotificationBell />
+        <InstallPWAButton isVisible={installable} handleInstall={handleInstall} />
       </div>
     </header>
   );

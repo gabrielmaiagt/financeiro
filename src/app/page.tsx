@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { collection, query, orderBy, Timestamp } from 'firebase/firestore';
 import { useFirestore, useCollection, useUser, useAuth } from '@/firebase';
 import { useMemoFirebase } from '@/firebase/provider';
@@ -47,12 +47,52 @@ export interface Operacao {
   totalCabral: number;
 }
 
+interface BeforeInstallPromptEvent extends Event {
+  readonly platforms: string[];
+  readonly userChoice: Promise<{
+    outcome: 'accepted' | 'dismissed';
+    platform: string;
+  }>;
+  prompt(): Promise<void>;
+}
+
+
 export default function Home() {
   const [searchTerm, setSearchTerm] = useState('');
   const [dateRange, setDateRange] = useState<DayPickerDateRange | undefined>({
     from: startOfMonth(new Date()),
     to: endOfDay(new Date()),
   });
+  
+  const [installEvent, setInstallEvent] = useState<BeforeInstallPromptEvent | null>(null);
+
+  useEffect(() => {
+    const handleBeforeInstallPrompt = (e: Event) => {
+      e.preventDefault();
+      setInstallEvent(e as BeforeInstallPromptEvent);
+    };
+
+    window.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
+
+    return () => {
+      window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
+    };
+  }, []);
+
+  const handleInstallClick = () => {
+    if (installEvent) {
+      installEvent.prompt();
+      installEvent.userChoice.then((choiceResult) => {
+        if (choiceResult.outcome === 'accepted') {
+          console.log('User accepted the install prompt');
+        } else {
+          console.log('User dismissed the install prompt');
+        }
+        setInstallEvent(null);
+      });
+    }
+  };
+
 
   const { isUserLoading, user } = useUser();
   const auth = useAuth();
@@ -141,7 +181,7 @@ export default function Home() {
       <div className="absolute top-0 left-0 w-full h-full bg-black -z-10">
          <div className="absolute inset-0 bg-radial-gradient(ellipse_at_center,rgba(20,20,20,1)_0%,rgba(0,0,0,1)_100%)"></div>
       </div>
-        <Header />
+        <Header installable={!!installEvent} handleInstall={handleInstallClick} />
         
         <Tabs defaultValue="lancamentos" className="w-full">
           <div className="flex justify-between items-center mb-4">
