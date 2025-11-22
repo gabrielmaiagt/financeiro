@@ -4,6 +4,7 @@ import TaskCard from './TaskCard';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { UserProfile } from './ProfileCard';
 import { SortableContext, verticalListSortingStrategy } from '@dnd-kit/sortable';
+import { useDroppable } from '@dnd-kit/core';
 import { useMemo } from 'react';
 
 interface TaskColumnProps {
@@ -17,6 +18,7 @@ interface TaskColumnProps {
 
 const TaskColumn = ({ status, tasks, profilesByName, onStatusChange, onDeleteTask, onEditTask }: TaskColumnProps) => {
   const taskIds = useMemo(() => tasks.map(task => task.id), [tasks]);
+  const { setNodeRef } = useDroppable({ id: status });
   
   return (
     <Card className="border-neutral-800 bg-transparent h-full">
@@ -28,8 +30,8 @@ const TaskColumn = ({ status, tasks, profilesByName, onStatusChange, onDeleteTas
           </span>
         </CardTitle>
       </CardHeader>
-      <CardContent className="flex flex-col gap-4 min-h-[300px]">
-        <SortableContext items={taskIds} strategy={verticalListSortingStrategy}>
+      <CardContent ref={setNodeRef} className="flex flex-col gap-4 min-h-[300px]">
+        <SortableContext id={status} items={taskIds} strategy={verticalListSortingStrategy}>
             {tasks.map((task) => (
             <TaskCard 
                 key={task.id} 
