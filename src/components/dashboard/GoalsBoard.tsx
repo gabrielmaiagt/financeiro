@@ -22,6 +22,8 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+import Confetti from '@/components/ui/Confetti';
+
 
 export interface Meta {
   id: string;
@@ -40,6 +42,8 @@ const GoalsBoard = () => {
   const [itemToDelete, setItemToDelete] = useState<string | null>(null);
   const [editingGoal, setEditingGoal] = useState<Meta | null>(null);
   const [goalForPhotos, setGoalForPhotos] = useState<Meta | null>(null);
+  const [showConfetti, setShowConfetti] = useState(false);
+
 
   const goalsQuery = useMemoFirebase(
     () => (firestore ? query(collection(firestore, 'metas'), orderBy('title')) : null),
@@ -71,8 +75,12 @@ const GoalsBoard = () => {
       const goalRef = doc(firestore, 'metas', id);
       const goal = goals?.find(g => g.id === id);
       if (goal) {
-          const completed = newCurrentValue >= goal.targetValue;
-          await updateDoc(goalRef, { currentValue: newCurrentValue, completed });
+          const wasCompleted = goal.completed;
+          const isNowCompleted = newCurrentValue >= goal.targetValue;
+          if (!wasCompleted && isNowCompleted) {
+            setShowConfetti(true);
+        }
+          await updateDoc(goalRef, { currentValue: newCurrentValue, completed: isNowCompleted });
       }
   };
 
@@ -121,6 +129,7 @@ const GoalsBoard = () => {
 
   return (
     <div className="flex flex-col gap-8">
+      {showConfetti && <Confetti onComplete={() => setShowConfetti(false)} />}
       <div className="flex justify-between items-center">
         <h2 className="text-2xl font-bold">Painel de Metas</h2>
         <Dialog open={isGoalDialogOpen} onOpenChange={handleGoalDialogChange}>
