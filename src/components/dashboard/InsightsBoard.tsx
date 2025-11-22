@@ -1,7 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { useFirestore, useCollection } from '@/firebase';
-import { collection, query, orderBy, doc, updateDoc } from 'firebase/firestore';
+import { collection, query, orderBy, doc, updateDoc, Timestamp } from 'firebase/firestore';
 import { useMemoFirebase } from '@/firebase/provider';
 import { Button } from '@/components/ui/button';
 import { PlusCircle } from 'lucide-react';
@@ -39,7 +39,8 @@ const InsightsBoard = () => {
     if (editingInsight) {
       // Update existing insight
       const insightRef = doc(firestore, 'insights', editingInsight.id);
-      updateDoc(insightRef, insightData);
+      const dataToUpdate = { ...insightData, updatedAt: Timestamp.now() };
+      updateDoc(insightRef, dataToUpdate);
     } else {
       // Add new insight
       const insightsRef = collection(firestore, 'insights');
@@ -75,7 +76,7 @@ const InsightsBoard = () => {
         <h2 className="text-2xl font-bold">Quadro de Insights</h2>
         <Sheet open={isSheetOpen} onOpenChange={handleCloseSheet}>
           <SheetTrigger asChild>
-            <Button onClick={() => setIsSheetOpen(true)}>
+            <Button>
               <PlusCircle className="mr-2 h-4 w-4" /> Novo Insight
             </Button>
           </SheetTrigger>

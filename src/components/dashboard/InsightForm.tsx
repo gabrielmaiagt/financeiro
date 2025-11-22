@@ -10,9 +10,9 @@ import { Textarea } from '@/components/ui/textarea';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { SheetFooter, SheetClose } from '@/components/ui/sheet';
 import { Timestamp } from 'firebase/firestore';
-import { Loader2 } from 'lucide-react';
+import { Loader2, X } from 'lucide-react';
 import Image from 'next/image';
-import { Insight } from './InsightCard';
+import type { Insight } from './InsightCard';
 
 // This would typically come from a service, but is mocked here
 async function uploadImage(file: File): Promise<string> {
@@ -91,7 +91,6 @@ const InsightForm = ({ onSave, onClose, existingInsight }: InsightFormProps) => 
     const finalData = {
         ...data,
         createdAt: existingInsight?.createdAt ? existingInsight.createdAt : Timestamp.now(),
-        updatedAt: Timestamp.now(),
     };
     onSave(finalData);
     reset();
@@ -125,7 +124,7 @@ const InsightForm = ({ onSave, onClose, existingInsight }: InsightFormProps) => 
 
           {imageUrl && !isUploading && (
             <div className="relative w-full h-48 rounded-md overflow-hidden border border-neutral-700">
-                <Image src={imageUrl} alt="Preview do Insight" layout="fill" objectFit="cover" />
+                <Image src={imageUrl} alt="Preview do Insight" fill objectFit="cover" />
                  <Button
                     type="button"
                     variant="destructive"
@@ -133,7 +132,7 @@ const InsightForm = ({ onSave, onClose, existingInsight }: InsightFormProps) => 
                     className="absolute top-2 right-2 w-6 h-6"
                     onClick={() => setValue('imageUrl', '', { shouldValidate: true })}
                 >
-                    X
+                    <X className="w-4 h-4" />
                 </Button>
             </div>
           )}
