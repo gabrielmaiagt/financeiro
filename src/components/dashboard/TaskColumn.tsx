@@ -2,16 +2,18 @@
 import { Task, TaskStatus } from './TasksBoard';
 import TaskCard from './TaskCard';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
+import { UserProfile } from './ProfileCard';
 
 interface TaskColumnProps {
   status: TaskStatus;
   tasks: Task[];
+  profilesByName: { [key: string]: UserProfile };
   onStatusChange: (taskId: string, newStatus: TaskStatus) => void;
   onDeleteTask: (taskId: string) => void;
   onEditTask: (task: Task) => void;
 }
 
-const TaskColumn = ({ status, tasks, onStatusChange, onDeleteTask, onEditTask }: TaskColumnProps) => {
+const TaskColumn = ({ status, tasks, profilesByName, onStatusChange, onDeleteTask, onEditTask }: TaskColumnProps) => {
   return (
     <Card className="border-neutral-800 bg-transparent h-full">
       <CardHeader>
@@ -26,7 +28,8 @@ const TaskColumn = ({ status, tasks, onStatusChange, onDeleteTask, onEditTask }:
         {tasks.map((task) => (
           <TaskCard 
             key={task.id} 
-            task={task} 
+            task={task}
+            profile={profilesByName[task.assignee]}
             onStatusChange={(newStatus) => onStatusChange(task.id, newStatus)}
             onDelete={() => onDeleteTask(task.id)}
             onEdit={() => onEditTask(task)}

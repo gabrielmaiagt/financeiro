@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { useFirestore, useCollection } from '@/firebase';
 import { collection, doc, query, updateDoc } from 'firebase/firestore';
 import { useMemoFirebase } from '@/firebase/provider';
@@ -21,6 +21,7 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { Separator } from '../ui/separator';
+import { UserProfile } from './ProfileCard';
 
 export type Urgency = 'Baixa' | 'Média' | 'Alta' | 'Crítica';
 export type TaskStatus = 'A Fazer' | 'Em Progresso' | 'Concluído';
@@ -49,7 +50,22 @@ const TasksBoard = () => {
     [firestore]
   );
 
-  const { data: tasks, isLoading } = useCollection<Task>(tasksQuery);
+  const profilesQuery = useMemoFirebase(
+    () => (firestore ? query(collection(firestore, 'perfis')) : null),
+    [firestore]
+  );
+
+  const { data: tasks, isLoading: isLoadingTasks } = useCollection<Task>(tasksQuery);
+  const { data: profiles, isLoading: isLoadingProfiles } = useCollection<UserProfile>(profilesQuery);
+
+  const profilesByName = useMemo(() => {
+    if (!profiles) return {};
+    return profiles.reduce((acc, profile) => {
+        acc[profile.name] = profile;
+        return acc;
+    }, {} as { [key: string]: UserProfile });
+  }, [profiles]);
+
 
   const handleSaveTask = (taskData: Omit<Task, 'id' | 'status'>) => {
     if (!firestore) return;
@@ -95,7 +111,7 @@ const TasksBoard = () => {
   }
 
 
-  if (isLoading) {
+  if (isLoadingTasks || isLoadingProfiles) {
     return <div>Carregando tarefas...</div>;
   }
 
@@ -129,6 +145,7 @@ const TasksBoard = () => {
                   key={status}
                   status={status}
                   tasks={tasks?.filter((task) => task.assignee === assignee && task.status === status) || []}
+                  profilesByName={profilesByName}
                   onStatusChange={handleStatusChange}
                   onDeleteTask={(taskId) => setItemToDelete(taskId)}
                   onEditTask={handleEdit}

@@ -2,13 +2,15 @@
 import { Task, Urgency, TaskStatus } from './TasksBoard';
 import { Card, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuSub, DropdownMenuSubTrigger, DropdownMenuSubContent, DropdownMenuPortal } from '@/components/ui/dropdown-menu';
 import { Button } from '@/components/ui/button';
 import { MoreHorizontal, Calendar, AlertTriangle } from 'lucide-react';
+import { UserProfile } from './ProfileCard';
 
 interface TaskCardProps {
   task: Task;
+  profile?: UserProfile;
   onStatusChange: (newStatus: TaskStatus) => void;
   onDelete: () => void;
   onEdit: () => void;
@@ -27,7 +29,7 @@ const getInitials = (name: string) => {
 
 const allStatuses: TaskStatus[] = ['A Fazer', 'Em Progresso', 'Concluído'];
 
-const TaskCard = ({ task, onStatusChange, onDelete, onEdit }: TaskCardProps) => {
+const TaskCard = ({ task, profile, onStatusChange, onDelete, onEdit }: TaskCardProps) => {
   const otherStatuses = allStatuses.filter(s => s !== task.status);
   
   return (
@@ -67,6 +69,7 @@ const TaskCard = ({ task, onStatusChange, onDelete, onEdit }: TaskCardProps) => 
       <CardFooter className="p-4 flex justify-between items-center">
         <div className="flex items-center gap-2">
             <Avatar className="w-6 h-6">
+                {profile?.photoUrl && <AvatarImage src={profile.photoUrl} alt={task.assignee} />}
                 <AvatarFallback className="text-xs">{getInitials(task.assignee)}</AvatarFallback>
             </Avatar>
             <span className="text-xs text-neutral-400">{task.assignee}</span>
