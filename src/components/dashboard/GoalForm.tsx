@@ -1,5 +1,4 @@
 'use client';
-import { useEffect } from 'react';
 import { useForm, Controller } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
@@ -35,20 +34,6 @@ const GoalForm = ({ onSave, onClose, existingGoal }: GoalFormProps) => {
       unit: 'R$',
     },
   });
-
-  useEffect(() => {
-    if (existingGoal) {
-      reset(existingGoal);
-    } else {
-      reset({
-        title: '',
-        currentValue: 0,
-        targetValue: 10000,
-        unit: 'R$',
-      });
-    }
-  }, [existingGoal, reset]);
-
 
   const onSubmit = (data: FormData) => {
     onSave({
@@ -94,7 +79,7 @@ const GoalForm = ({ onSave, onClose, existingGoal }: GoalFormProps) => {
             <Controller
               name="unit"
               control={control}
-              render={({ field }) => <Input id="unit" placeholder="Ex: R$, dias, unidades" {...field} />}
+              render={({ field }) => <Input id="unit" placeholder="Ex: R$, dias, unidades" {...field} value={field.value ?? ''} />}
             />
             {errors.unit && <p className="text-sm text-red-500">{errors.unit.message}</p>}
           </div>

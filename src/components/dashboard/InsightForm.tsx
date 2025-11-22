@@ -47,7 +47,11 @@ const InsightForm = ({ onSave, onClose, existingInsight }: InsightFormProps) => 
 
   const { control, handleSubmit, reset, setValue, watch, formState: { errors } } = useForm<FormData>({
     resolver: zodResolver(formSchema),
-    defaultValues: {
+    defaultValues: existingInsight ? {
+        title: existingInsight.title,
+        content: existingInsight.content || '',
+        imageUrl: existingInsight.imageUrl || '',
+    } : {
       title: '',
       content: '',
       imageUrl: '',
@@ -55,22 +59,6 @@ const InsightForm = ({ onSave, onClose, existingInsight }: InsightFormProps) => 
   });
 
   const imageUrl = watch('imageUrl');
-
-  useEffect(() => {
-    if (existingInsight) {
-      reset({
-        title: existingInsight.title,
-        content: existingInsight.content || '',
-        imageUrl: existingInsight.imageUrl || '',
-      });
-    } else {
-        reset({
-            title: '',
-            content: '',
-            imageUrl: '',
-        });
-    }
-  }, [existingInsight, reset]);
 
   const handleImageUpload = async (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
@@ -112,7 +100,7 @@ const InsightForm = ({ onSave, onClose, existingInsight }: InsightFormProps) => 
             <Controller
               name="content"
               control={control}
-              render={({ field }) => <Textarea id="content" {...field} rows={6} placeholder="Descreva sua ideia ou aprendizado..."/>}
+              render={({ field }) => <Textarea id="content" {...field} value={field.value ?? ''} rows={6} placeholder="Descreva sua ideia ou aprendizado..."/>}
             />
           </div>
 

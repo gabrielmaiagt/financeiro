@@ -1,5 +1,5 @@
 'use client';
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useForm, Controller } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
@@ -41,7 +41,7 @@ const ProfileForm = ({ onSave, onClose, existingProfile }: ProfileFormProps) => 
 
   const { control, handleSubmit, reset, setValue, watch, formState: { errors } } = useForm<FormData>({
     resolver: zodResolver(formSchema),
-    defaultValues: {
+    defaultValues: existingProfile || {
       name: '',
       role: '',
       photoUrl: ''
@@ -49,12 +49,6 @@ const ProfileForm = ({ onSave, onClose, existingProfile }: ProfileFormProps) => 
   });
   
   const photoUrl = watch('photoUrl');
-
-  useEffect(() => {
-    if (existingProfile) {
-      reset(existingProfile);
-    }
-  }, [existingProfile, reset]);
 
   const handleImageUpload = async (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
@@ -100,7 +94,7 @@ const ProfileForm = ({ onSave, onClose, existingProfile }: ProfileFormProps) => 
             {isUploading && <div className="w-32 h-32 mx-auto flex items-center justify-center text-sm text-muted-foreground bg-neutral-900 rounded-full"><Loader2 className="w-8 h-8 animate-spin" /></div>}
 
             <Input id="image" type="file" onChange={handleImageUpload} disabled={isUploading} accept="image/*" />
-            <Input id="photoUrl" type="hidden" {...control.register('photoUrl')} />
+            <Controller name="photoUrl" control={control} render={({ field }) => <Input id="photoUrl" type="hidden" {...field} value={field.value ?? ''} />} />
 
           </div>
           
