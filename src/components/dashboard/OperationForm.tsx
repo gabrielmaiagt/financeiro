@@ -18,7 +18,7 @@ import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { useToast } from '@/hooks/use-toast';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { SheetFooter, SheetClose } from '@/components/ui/sheet';
+import { DialogFooter } from '@/components/ui/dialog';
 import type { Operacao } from '@/app/page';
 
 const formSchema = z.object({
@@ -137,149 +137,154 @@ const OperationForm = ({ onSave, onClose, existingOperation }: OperationFormProp
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col h-full">
+    <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col h-full overflow-hidden">
       <ScrollArea className="flex-1">
-        <div className="p-6 space-y-4">
-          <div className="space-y-2">
-            <Label htmlFor="data">Data da Operação</Label>
-            <Controller
-              name="data"
-              control={control}
-              render={({ field }) => (
-                <Popover>
-                  <PopoverTrigger asChild>
-                    <Button
-                      variant={'outline'}
-                      className={cn(
-                        'w-full justify-start text-left font-normal',
-                        !field.value && 'text-muted-foreground'
-                      )}
-                    >
-                      <CalendarIcon className="mr-2 h-4 w-4" />
-                      {field.value ? format(field.value, 'PPP', { locale: ptBR }) : <span>Escolha uma data</span>}
-                    </Button>
-                  </PopoverTrigger>
-                  <PopoverContent className="w-auto p-0">
-                    <Calendar
-                      mode="single"
-                      selected={field.value}
-                      onSelect={field.onChange}
-                      initialFocus
-                      locale={ptBR}
-                    />
-                  </PopoverContent>
-                </Popover>
-              )}
-            />
-            {errors.data && <p className="text-sm text-red-500">{errors.data.message}</p>}
-          </div>
-
-          <div className="space-y-2">
-            <Label htmlFor="descricao">Descrição</Label>
-            <Controller
-              name="descricao"
-              control={control}
-              render={({ field }) => <Input id="descricao" placeholder="Ex: Madames Online - BM 01 - 21/11" {...field} />}
-            />
-            {errors.descricao && <p className="text-sm text-red-500">{errors.descricao.message}</p>}
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+          {/* Coluna da Esquerda - Inputs */}
+          <div className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="faturamentoLiquido">Faturamento Líquido (R$)</Label>
+              <Label htmlFor="data">Data da Operação</Label>
               <Controller
-                name="faturamentoLiquido"
+                name="data"
                 control={control}
-                render={({ field }) => <Input id="faturamentoLiquido" type="number" step="0.01" {...field} onChange={e => field.onChange(parseFloat(e.target.value))} />}
-              />
-               {errors.faturamentoLiquido && <p className="text-sm text-red-500">{errors.faturamentoLiquido.message}</p>}
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="gastoAnuncio">Gasto em Anúncios (R$)</Label>
-              <Controller
-                name="gastoAnuncio"
-                control={control}
-                render={({ field }) => <Input id="gastoAnuncio" type="number" step="0.01" {...field} onChange={e => field.onChange(parseFloat(e.target.value))} />}
-              />
-               {errors.gastoAnuncio && <p className="text-sm text-red-500">{errors.gastoAnuncio.message}</p>}
-            </div>
-          </div>
-          
-          <div className="space-y-2">
-            <Label htmlFor="taxaGateway">Taxa de Saque Gateway (R$)</Label>
-            <Controller
-              name="taxaGateway"
-              control={control}
-              render={({ field }) => <Input id="taxaGateway" type="number" step="0.01" {...field} onChange={e => field.onChange(parseFloat(e.target.value))}/>}
-            />
-            {errors.taxaGateway && <p className="text-sm text-red-500">{errors.taxaGateway.message}</p>}
-          </div>
-
-          <details>
-            <summary className="cursor-pointer text-sm text-gray-500">Ajustar Percentuais</summary>
-            <div className="grid grid-cols-3 gap-4 mt-2 p-4 border rounded-md">
-              <div className="space-y-2">
-                <Label htmlFor="percentualCabral">Cabral (%)</Label>
-                <Controller name="percentualCabral" control={control} render={({ field }) => <Input id="percentualCabral" type="number" {...field} onChange={e => field.onChange(parseInt(e.target.value,10))} />} />
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="percentualBiel">Biel (%)</Label>                
-                <Controller name="percentualBiel" control={control} render={({ field }) => <Input id="percentualBiel" type="number" {...field} onChange={e => field.onChange(parseInt(e.target.value,10))} />} />
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="percentualSoares">Soares (%)</Label>
-                <Controller name="percentualSoares" control={control} render={({ field }) => <Input id="percentualSoares" type="number" {...field} onChange={e => field.onChange(parseInt(e.target.value,10))} />} />
-              </div>
-            </div>
-          </details>
-
-          {calculations && (
-            <Card className="bg-white/5">
-              <CardHeader>
-                <CardTitle className="text-base">Pré-visualização da divisão</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-2">
-                <div className={`flex justify-between items-center p-2 rounded-md ${calculations.lucroLiquido < 0 ? 'bg-red-900/30' : 'bg-green-900/30'}`}>
-                  <span className="font-semibold">Lucro Líquido:</span>
-                  <span className={`font-bold ${calculations.lucroLiquido < 0 ? 'text-red-400' : 'text-green-400'}`}>
-                    {formatCurrency(calculations.lucroLiquido)}
-                  </span>
-                </div>
-                {calculations.lucroLiquido < 0 && (
-                    <div className="flex items-center text-red-400 text-xs p-2">
-                        <AlertCircle className="h-4 w-4 mr-2"/>
-                        Atenção: lucro líquido negativo nessa operação.
-                    </div>
+                render={({ field }) => (
+                  <Popover>
+                    <PopoverTrigger asChild>
+                      <Button
+                        variant={'outline'}
+                        className={cn(
+                          'w-full justify-start text-left font-normal',
+                          !field.value && 'text-muted-foreground'
+                        )}
+                      >
+                        <CalendarIcon className="mr-2 h-4 w-4" />
+                        {field.value ? format(field.value, 'PPP', { locale: ptBR }) : <span>Escolha uma data</span>}
+                      </Button>
+                    </PopoverTrigger>
+                    <PopoverContent className="w-auto p-0">
+                      <Calendar
+                        mode="single"
+                        selected={field.value}
+                        onSelect={field.onChange}
+                        initialFocus
+                        locale={ptBR}
+                      />
+                    </PopoverContent>
+                  </Popover>
                 )}
-                <div className="flex justify-between">
-                  <span>Cabral ({percentualCabral}%):</span>
-                  <span>{formatCurrency(calculations.valorCabral)}</span>
+              />
+              {errors.data && <p className="text-sm text-red-500">{errors.data.message}</p>}
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="descricao">Descrição</Label>
+              <Controller
+                name="descricao"
+                control={control}
+                render={({ field }) => <Input id="descricao" placeholder="Ex: Madames Online - BM 01 - 21/11" {...field} />}
+              />
+              {errors.descricao && <p className="text-sm text-red-500">{errors.descricao.message}</p>}
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="space-y-2">
+                <Label htmlFor="faturamentoLiquido">Faturamento (R$)</Label>
+                <Controller
+                  name="faturamentoLiquido"
+                  control={control}
+                  render={({ field }) => <Input id="faturamentoLiquido" type="number" step="0.01" {...field} onChange={e => field.onChange(parseFloat(e.target.value))} />}
+                />
+                {errors.faturamentoLiquido && <p className="text-sm text-red-500">{errors.faturamentoLiquido.message}</p>}
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="gastoAnuncio">Gasto Anúncios (R$)</Label>
+                <Controller
+                  name="gastoAnuncio"
+                  control={control}
+                  render={({ field }) => <Input id="gastoAnuncio" type="number" step="0.01" {...field} onChange={e => field.onChange(parseFloat(e.target.value))} />}
+                />
+                {errors.gastoAnuncio && <p className="text-sm text-red-500">{errors.gastoAnuncio.message}</p>}
+              </div>
+            </div>
+            
+            <div className="space-y-2">
+              <Label htmlFor="taxaGateway">Taxa de Saque (R$)</Label>
+              <Controller
+                name="taxaGateway"
+                control={control}
+                render={({ field }) => <Input id="taxaGateway" type="number" step="0.01" {...field} onChange={e => field.onChange(parseFloat(e.target.value))}/>}
+              />
+              {errors.taxaGateway && <p className="text-sm text-red-500">{errors.taxaGateway.message}</p>}
+            </div>
+
+            <details>
+              <summary className="cursor-pointer text-sm text-muted-foreground">Ajustar Percentuais</summary>
+              <div className="grid grid-cols-3 gap-4 mt-2 p-4 border rounded-md">
+                <div className="space-y-2">
+                  <Label htmlFor="percentualCabral">Cabral (%)</Label>
+                  <Controller name="percentualCabral" control={control} render={({ field }) => <Input id="percentualCabral" type="number" {...field} onChange={e => field.onChange(parseInt(e.target.value,10))} />} />
                 </div>
-                <div className="flex justify-between">
-                  <span>Biel ({percentualBiel}%):</span>
-                  <span>{formatCurrency(calculations.valorBiel)}</span>
+                <div className="space-y-2">
+                  <Label htmlFor="percentualBiel">Biel (%)</Label>                
+                  <Controller name="percentualBiel" control={control} render={({ field }) => <Input id="percentualBiel" type="number" {...field} onChange={e => field.onChange(parseInt(e.target.value,10))} />} />
                 </div>
-                <div className="flex justify-between">
-                  <span>Soares ({percentualSoares}%):</span>
-                  <span>{formatCurrency(calculations.valorSoares)}</span>
+                <div className="space-y-2">
+                  <Label htmlFor="percentualSoares">Soares (%)</Label>
+                  <Controller name="percentualSoares" control={control} render={({ field }) => <Input id="percentualSoares" type="number" {...field} onChange={e => field.onChange(parseInt(e.target.value,10))} />} />
                 </div>
-                <div className="flex justify-between font-bold text-lg pt-2 border-t mt-2">
-                  <span>Total Cabral (anúncio + lucro):</span>
-                  <span>{formatCurrency(calculations.totalCabral)}</span>
+              </div>
+            </details>
+          </div>
+
+          {/* Coluna da Direita - Cálculos */}
+          <div className="h-full flex flex-col">
+            <Card className="bg-white/5 flex-grow flex flex-col">
+              <CardHeader>
+                <CardTitle className="text-base">Divisão de Lucro</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-3 flex-grow flex flex-col justify-between">
+                <div>
+                  <div className={`flex justify-between items-center p-2 rounded-md ${calculations.lucroLiquido < 0 ? 'bg-red-900/30' : 'bg-green-900/30'}`}>
+                    <span className="font-semibold">Lucro Líquido:</span>
+                    <span className={`font-bold ${calculations.lucroLiquido < 0 ? 'text-red-400' : 'text-green-400'}`}>
+                      {formatCurrency(calculations.lucroLiquido)}
+                    </span>
+                  </div>
+                  {calculations.lucroLiquido < 0 && (
+                      <div className="flex items-center text-red-400 text-xs p-2">
+                          <AlertCircle className="h-4 w-4 mr-2"/>
+                          Atenção: lucro líquido negativo.
+                      </div>
+                  )}
+                  <div className="flex justify-between mt-4 text-sm">
+                    <span>Cabral ({percentualCabral}%):</span>
+                    <span>{formatCurrency(calculations.valorCabral)}</span>
+                  </div>
+                  <div className="flex justify-between text-sm">
+                    <span>Biel ({percentualBiel}%):</span>
+                    <span>{formatCurrency(calculations.valorBiel)}</span>
+                  </div>
+                  <div className="flex justify-between text-sm">
+                    <span>Soares ({percentualSoares}%):</span>
+                    <span>{formatCurrency(calculations.valorSoares)}</span>
+                  </div>
+                </div>
+                
+                <div className="flex justify-between font-bold text-lg pt-4 border-t mt-4 border-dashed">
+                  <span>Total a Receber (Cabral):</span>
+                  <span className="text-blue-400">{formatCurrency(calculations.totalCabral)}</span>
                 </div>
               </CardContent>
             </Card>
-          )}
+          </div>
         </div>
       </ScrollArea>
-      <SheetFooter>
-        <SheetClose asChild>
-          <Button variant="outline">Cancelar</Button>
-        </SheetClose>
+      <DialogFooter className="p-6 pt-0 sm:justify-end border-t mt-auto">
+        <Button type="button" variant="outline" onClick={onClose}>Cancelar</Button>
         <Button type="submit">
           {existingOperation ? 'Atualizar Lançamento' : 'Salvar Lançamento'}
         </Button>
-      </SheetFooter>
+      </DialogFooter>
     </form>
   );
 };

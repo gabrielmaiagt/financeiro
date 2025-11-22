@@ -20,7 +20,7 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
-import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/components/ui/sheet';
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import OperationForm from './OperationForm';
 import { addDocumentNonBlocking, updateDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 import { collection, doc, Timestamp } from 'firebase/firestore';
@@ -48,7 +48,7 @@ const OperationsTable = ({
   searchTerm,
   setSearchTerm,
 }: OperationsTableProps) => {
-  const [isSheetOpen, setIsSheetOpen] = useState(false);
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
   const firestore = useFirestore();
   const [itemToDelete, setItemToDelete] = useState<string | null>(null);
   const [editingOperation, setEditingOperation] = useState<Operacao | null>(null);
@@ -64,25 +64,25 @@ const OperationsTable = ({
       addDocumentNonBlocking(operacoesRef, operation);
     }
     
-    setIsSheetOpen(false);
+    setIsDialogOpen(false);
     setEditingOperation(null);
   };
 
   const handleEdit = (op: Operacao) => {
     setEditingOperation(op);
-    setIsSheetOpen(true);
+    setIsDialogOpen(true);
   };
 
   const handleOpenNew = () => {
     setEditingOperation(null);
-    setIsSheetOpen(true);
+    setIsDialogOpen(true);
   }
 
-  const handleSheetChange = (open: boolean) => {
+  const handleDialogChange = (open: boolean) => {
     if (!open) {
       setEditingOperation(null);
     }
-    setIsSheetOpen(open);
+    setIsDialogOpen(open);
   }
 
 
@@ -118,20 +118,20 @@ const OperationsTable = ({
               onChange={(e) => setSearchTerm(e.target.value)}
               className="w-full sm:w-[250px]"
             />
-             <Sheet open={isSheetOpen} onOpenChange={handleSheetChange}>
+             <Dialog open={isDialogOpen} onOpenChange={handleDialogChange}>
                 <Button onClick={handleOpenNew}>
                   <PlusCircle className="mr-2 h-4 w-4" /> Novo Lançamento
                 </Button>
-              <SheetContent className="sm:max-w-lg p-0 flex flex-col">
-                <SheetHeader>
-                  <SheetTitle>{editingOperation ? 'Editar Lançamento' : 'Novo Lançamento'}</SheetTitle>
-                  <SheetDescription>
+              <DialogContent className="sm:max-w-3xl p-0 flex flex-col">
+                <DialogHeader className="p-6 pb-0">
+                  <DialogTitle>{editingOperation ? 'Editar Lançamento' : 'Novo Lançamento'}</DialogTitle>
+                  <DialogDescription>
                     {editingOperation ? 'Ajuste os dados da operação.' : 'Preencha os dados da operação para calcular a divisão.'}
-                  </SheetDescription>
-                </SheetHeader>
-                <OperationForm onSave={handleSaveOperation} onClose={() => handleSheetChange(false)} existingOperation={editingOperation} />
-              </SheetContent>
-            </Sheet>
+                  </DialogDescription>
+                </DialogHeader>
+                <OperationForm onSave={handleSaveOperation} onClose={() => handleDialogChange(false)} existingOperation={editingOperation} />
+              </DialogContent>
+            </Dialog>
           </div>
         </div>
       </CardHeader>
