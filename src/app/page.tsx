@@ -8,14 +8,17 @@ import { initiateAnonymousSignIn } from '@/firebase/non-blocking-login';
 import { deleteDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 import { doc } from 'firebase/firestore';
 import { DateRange as DayPickerDateRange } from 'react-day-picker';
-import { subDays, startOfMonth, startOfYear, endOfDay } from 'date-fns';
+import { subDays, startOfMonth, endOfDay } from 'date-fns';
 
 import Header from '@/components/dashboard/Header';
 import SummaryCards from '@/components/dashboard/SummaryCards';
 import OperationsTable from '@/components/dashboard/OperationsTable';
+import TasksBoard from '@/components/dashboard/TasksBoard';
 import { DateRangePicker } from '@/components/ui/date-range-picker';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+
 
 export interface Operacao {
   id?: string;
@@ -83,13 +86,23 @@ export default function Home() {
   }, [allOperacoes, dateRange, searchTerm]);
 
   if (isUserLoading) {
-    return <div className="flex items-center justify-center min-h-screen bg-background text-foreground">Carregando...</div>;
+    return (
+      <div className="flex items-center justify-center min-h-screen bg-background text-foreground">
+        <div className="relative w-full h-full bg-black">
+          <div className="absolute inset-0 bg-gradient-to-r from-background to-background/50 z-10"></div>
+          Carregando...
+        </div>
+      </div>
+    );
   }
 
   if (!user) {
     return (
       <div className="flex flex-col items-center justify-center min-h-screen bg-background">
-        <Card className="w-full max-w-md p-8 text-center">
+        <div className="relative w-full h-full bg-black">
+          <div className="absolute inset-0 bg-gradient-to-r from-background to-background/50 z-10"></div>
+        </div>
+        <Card className="w-full max-w-md p-8 text-center z-20">
           <CardContent className="pt-6">
             <h2 className="text-2xl font-bold mb-4 text-primary">Acesso ao Painel Financeiro</h2>
             <p className="mb-6 text-muted-foreground">
@@ -111,25 +124,43 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen w-full bg-background text-foreground p-4 md:p-8 flex flex-col gap-4 md:gap-8">
+    <div className="min-h-screen w-full text-foreground p-4 md:p-8 flex flex-col gap-4 md:gap-8">
+      <div className="absolute top-0 left-0 w-full h-full bg-black -z-10">
+        <div className="absolute inset-0 bg-gradient-to-r from-background to-background/50"></div>
+      </div>
         <Header />
         
-        <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-4">
-            <h2 className="text-xl md:text-2xl font-bold">Resumo Financeiro</h2>
-            <DateRangePicker date={dateRange} onDateChange={setDateRange} />
-        </div>
+        <Tabs defaultValue="lancamentos" className="w-full">
+          <div className="flex justify-between items-center mb-4">
+              <TabsList>
+                  <TabsTrigger value="lancamentos">Lançamentos</TabsTrigger>
+                  <TabsTrigger value="tarefas">Tarefas</TabsTrigger>
+              </TabsList>
+              <div className="hidden sm:block">
+                  <DateRangePicker date={dateRange} onDateChange={setDateRange} />
+              </div>
+          </div>
+          
+          <TabsContent value="lancamentos">
+              <div className="flex flex-col gap-4 md:gap-8">
+                  <div className="sm:hidden mb-4">
+                      <DateRangePicker date={dateRange} onDateChange={setDateRange} />
+                  </div>
+                  <SummaryCards operacoes={filteredOperacoes || []} />
+                  <OperationsTable
+                    operacoes={filteredOperacoes || []}
+                    isLoading={isLoadingAllOperacoes}
+                    onDelete={handleDeleteOperation}
+                    searchTerm={searchTerm}
+                    setSearchTerm={setSearchTerm}
+                  />
+              </div>
+          </TabsContent>
 
-        <SummaryCards operacoes={filteredOperacoes || []} />
-
-        <div className="mt-4">
-            <OperationsTable
-              operacoes={filteredOperacoes || []}
-              isLoading={isLoadingAllOperacoes}
-              onDelete={handleDeleteOperation}
-              searchTerm={searchTerm}
-              setSearchTerm={setSearchTerm}
-            />
-        </div>
+          <TabsContent value="tarefas">
+            <TasksBoard />
+          </TabsContent>
+        </Tabs>
     </div>
   );
 }

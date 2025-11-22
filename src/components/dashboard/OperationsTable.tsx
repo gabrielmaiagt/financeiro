@@ -81,7 +81,7 @@ const OperationsTable = ({
   );
 
   return (
-    <Card>
+    <Card className="bg-transparent border-neutral-800">
       <CardHeader>
         <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-4">
           <CardTitle>Lançamentos Registrados</CardTitle>
@@ -112,10 +112,10 @@ const OperationsTable = ({
         </div>
       </CardHeader>
       <CardContent>
-         <div className="border rounded-md max-h-[500px] overflow-y-auto relative">
+         <div className="border border-neutral-800 rounded-md max-h-[500px] overflow-y-auto relative">
             <Table>
             <TableHeader className="sticky top-0 z-10 bg-background/95 backdrop-blur-sm">
-                <TableRow>
+                <TableRow className="border-neutral-800">
                 <TableHead>Data</TableHead>
                 <TableHead>Descrição</TableHead>
                 <TableHead className="text-right">Fat. Líquido</TableHead>
@@ -136,7 +136,7 @@ const OperationsTable = ({
                 <TableRow><TableCell colSpan={11} className="text-center h-24">Nenhum lançamento encontrado para o período.</TableCell></TableRow>
                 ) : (
                 operacoes.map((op) => (
-                    <TableRow key={op.id} className="hover:bg-muted/50">
+                    <TableRow key={op.id} className="hover:bg-muted/50 border-neutral-800">
                     <TableCell>{op.data?.toDate ? format(op.data.toDate(), 'dd/MM/yy') : 'N/A'}</TableCell>
                     <TableCell className="font-medium max-w-[200px] truncate">{op.descricao}</TableCell>
                     <TableCell className="text-right">{formatCurrency(op.faturamentoLiquido)}</TableCell>
@@ -167,7 +167,7 @@ const OperationsTable = ({
                 )}
             </TableBody>
              {operacoes.length > 0 && (
-                 <TableFooter className="sticky bottom-0 bg-background/95 backdrop-blur-sm">
+                 <TableFooter className="sticky bottom-0 bg-background/95 backdrop-blur-sm border-neutral-800">
                     <TableRow>
                         <TableCell colSpan={2} className="font-bold">Resumo do Período</TableCell>
                         <TableCell className="text-right font-bold">{formatCurrency(summary.faturamentoLiquido)}</TableCell>

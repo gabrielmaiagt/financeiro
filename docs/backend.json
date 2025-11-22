@@ -80,6 +80,20 @@
         "valorSoares",
         "totalCabral"
       ]
+    },
+    "Tarefa": {
+      "title": "Tarefa",
+      "type": "object",
+      "description": "Represents a task in the productivity board.",
+      "properties": {
+        "id": { "type": "string", "description": "Unique identifier for the task." },
+        "title": { "type": "string", "description": "The title or description of the task." },
+        "assignee": { "type": "string", "enum": ["Cabral", "Biel", "Soares"], "description": "The partner assigned to the task." },
+        "urgency": { "type": "string", "enum": ["Baixa", "Média", "Alta", "Crítica"], "description": "The urgency level of the task." },
+        "status": { "type": "string", "enum": ["A Fazer", "Em Progresso", "Concluído"], "description": "The current status of the task." },
+        "dueDate": { "type": "string", "format": "date", "description": "Optional due date for the task." }
+      },
+      "required": ["id", "title", "assignee", "urgency", "status"]
     }
   },
   "auth": {
@@ -105,8 +119,22 @@
             }
           ]
         }
+      },
+       {
+        "path": "tarefas/{tarefaId}",
+        "definition": {
+          "entityName": "Tarefa",
+          "schema": { "$ref": "#/backend/entities/Tarefa" },
+          "description": "Stores individual tasks for the Kanban board.",
+           "params": [
+            {
+              "name": "tarefaId",
+              "description": "Unique identifier for the task document."
+            }
+          ]
+        }
       }
     ],
-    "reasoning": "The Firestore data structure is designed to store financial operation data for profit sharing among three partners (Cabral, Biel, and Soares). The structure prioritizes simplicity and avoids complex authorization rules since there is no login required. All data is stored in a single collection, `operacoesSocios`, with each document representing a single operation. Since there is no user-specific authorization and all documents share the same access requirements (anyone with access to the Firestore can view and modify data), a single collection is sufficient. This design decision ensures simplicity and ease of querying, as all data is stored in one place without any hierarchical dependencies."
+    "reasoning": "The Firestore data structure is designed to store financial operation data for profit sharing among three partners (Cabral, Biel, and Soares). The structure prioritizes simplicity and avoids complex authorization rules since there is no login required. All data is stored in a single collection, `operacoesSocios`, with each document representing a single operation. Since there is no user-specific authorization and all documents share the same access requirements (anyone with access to the Firestore can view and modify data), a single collection is sufficient. This design decision ensures simplicity and ease of querying, as all data is stored in one place without any hierarchical dependencies. A new `tarefas` collection is added to store tasks for the Kanban board, following the same principle of simple, non-user-specific data access."
   }
 }
