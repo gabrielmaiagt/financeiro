@@ -180,6 +180,29 @@
         "photoUrl": { "type": "string", "format": "uri", "description": "URL of the partner's profile picture." }
       },
       "required": ["id", "name", "role", "photoUrl"]
+    },
+    "FraseDoDia": {
+      "title": "FraseDoDia",
+      "type": "object",
+      "description": "Represents a quote of the day.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the quote."
+        },
+        "text": {
+          "type": "string",
+          "description": "The content of the quote."
+        },
+        "author": {
+          "type": "string",
+          "description": "The author of the quote (optional)."
+        }
+      },
+      "required": [
+        "id",
+        "text"
+      ]
     }
   },
   "auth": {
@@ -300,6 +323,22 @@
             {
               "name": "perfilId",
               "description": "Unique identifier for the user profile document."
+            }
+          ]
+        }
+      },
+      {
+        "path": "frases/{fraseId}",
+        "definition": {
+          "entityName": "FraseDoDia",
+          "schema": {
+            "$ref": "#/backend/entities/FraseDoDia"
+          },
+          "description": "Stores quotes of the day for the dashboard.",
+          "params": [
+            {
+              "name": "fraseId",
+              "description": "Unique identifier for the quote document."
             }
           ]
         }

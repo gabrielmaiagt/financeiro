@@ -5,6 +5,7 @@ import { collection } from 'firebase/firestore';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { UserProfile } from './ProfileCard';
 import { Skeleton } from '@/components/ui/skeleton';
+import QuoteOfTheDay from './QuoteOfTheDay';
 
 const getInitials = (name: string) => {
   return name.split(' ').map(n => n[0]).join('');
@@ -44,7 +45,9 @@ const Header = () => {
           Divisão de lucro entre Cabral, Biel e Soares
         </p>
       </div>
-      <div className="flex gap-4 w-[196px]"></div>
+      <div className="flex gap-4 w-[196px] justify-end">
+        <QuoteOfTheDay />
+      </div>
     </header>
   );
 };

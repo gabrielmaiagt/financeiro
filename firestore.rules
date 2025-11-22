@@ -126,5 +126,13 @@ service cloud.firestore {
       allow get, list: if true;
       allow create, update, delete: if isSignedIn();
     }
+
+    /**
+     * @description Manages quotes of the day.
+     */
+    match /frases/{fraseId} {
+      allow get, list: if true;
+      allow create, update, delete: if isSignedIn();
+    }
   }
 }
