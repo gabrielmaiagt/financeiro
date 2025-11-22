@@ -61,9 +61,16 @@ const InsightsBoard = () => {
     setIsSheetOpen(true);
   };
 
-  const handleCloseSheet = () => {
-    setIsSheetOpen(false);
+  const handleOpenNew = () => {
     setEditingInsight(null);
+    setIsSheetOpen(true);
+  }
+
+  const handleSheetChange = (open: boolean) => {
+    if (!open) {
+      setEditingInsight(null);
+    }
+    setIsSheetOpen(open);
   }
 
   if (isLoading) {
@@ -74,12 +81,10 @@ const InsightsBoard = () => {
     <div className="flex flex-col gap-6">
       <div className="flex justify-between items-center">
         <h2 className="text-2xl font-bold">Quadro de Insights</h2>
-        <Sheet open={isSheetOpen} onOpenChange={handleCloseSheet}>
-          <SheetTrigger asChild>
-            <Button>
-              <PlusCircle className="mr-2 h-4 w-4" /> Novo Insight
-            </Button>
-          </SheetTrigger>
+        <Sheet open={isSheetOpen} onOpenChange={handleSheetChange}>
+          <Button onClick={handleOpenNew}>
+            <PlusCircle className="mr-2 h-4 w-4" /> Novo Insight
+          </Button>
           <SheetContent className="sm:max-w-lg p-0 flex flex-col">
             <SheetHeader>
               <SheetTitle>{editingInsight ? 'Editar Insight' : 'Adicionar Novo Insight'}</SheetTitle>
@@ -89,7 +94,7 @@ const InsightsBoard = () => {
             </SheetHeader>
             <InsightForm 
               onSave={handleSaveInsight} 
-              onClose={handleCloseSheet}
+              onClose={() => handleSheetChange(false)}
               existingInsight={editingInsight} 
             />
           </SheetContent>
