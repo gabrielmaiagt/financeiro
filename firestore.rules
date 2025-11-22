@@ -9,11 +9,13 @@
  * This prevents unauthorized writes but keeps the dashboard easily viewable.
  *
  * ## Data Structure
- * Data is stored in three flat top-level collections:
+ * Data is stored in several flat top-level collections:
  * - /operacoesSocios/{operacaoId}: Contains individual financial operation records.
  * - /tarefas/{tarefaId}: Contains individual tasks for the Kanban board.
  * - /criativos/{levaId}: Contains records of ad creative batches.
  * - /anotacoes/{anotacaoId}: Contains general user notes.
+ * - /metas/{metaId}: Contains user-defined goals.
+ * - /ofertasEscaladas/{ofertaId}: Contains scaled offer links.
  *
  * ## Key Security Decisions
  * - **Public Read Access**: Anyone with access to the application can read all
@@ -97,6 +99,14 @@ service cloud.firestore {
      * @description Manages goals.
      */
     match /metas/{metaId} {
+      allow get, list: if true;
+      allow create, update, delete: if isSignedIn();
+    }
+    
+    /**
+     * @description Manages scaled offers.
+     */
+    match /ofertasEscaladas/{ofertaId} {
       allow get, list: if true;
       allow create, update, delete: if isSignedIn();
     }

@@ -132,6 +132,20 @@
         "completed": { "type": "boolean", "description": "Whether the goal has been achieved." }
       },
       "required": ["id", "title", "currentValue", "targetValue", "completed"]
+    },
+    "OfertaEscalada": {
+      "title": "OfertaEscalada",
+      "type": "object",
+      "description": "Represents a scaled offer with relevant links.",
+      "properties": {
+        "id": { "type": "string", "description": "Unique identifier for the offer." },
+        "title": { "type": "string", "description": "The title of the offer." },
+        "description": { "type": "string", "description": "A brief description of the offer." },
+        "adLibraryLink": { "type": "string", "format": "uri", "description": "Link to the ad library." },
+        "salesPageLink": { "type": "string", "format": "uri", "description": "Link to the sales page." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "The date the offer was added." }
+      },
+      "required": ["id", "title", "salesPageLink", "createdAt"]
     }
   },
   "auth": {
@@ -213,9 +227,24 @@
             }
           ]
         }
+      },
+      {
+        "path": "ofertasEscaladas/{ofertaId}",
+        "definition": {
+          "entityName": "OfertaEscalada",
+          "schema": { "$ref": "#/backend/entities/OfertaEscalada" },
+          "description": "Stores scaled offers with relevant links.",
+          "params": [
+            {
+              "name": "ofertaId",
+              "description": "Unique identifier for the offer document."
+            }
+          ]
+        }
       }
     ],
-    "reasoning": "The Firestore data structure is designed for a multi-purpose internal dashboard. It includes collections for financial operations (`operacoesSocios`), task management (`tarefas`), creative asset tracking (`criativos`), general notes (`anotacoes`), and goal tracking (`metas`). The structure for each is a flat collection to maintain simplicity and ease of querying, as there is no complex, user-specific ownership of data. All authenticated users are treated as trusted partners with equal access to create, read, and modify data within these collections. This approach supports the collaborative nature of the dashboard."
+    "reasoning": "The Firestore data structure is designed for a multi-purpose internal dashboard. It includes collections for financial operations (`operacoesSocios`), task management (`tarefas`), creative asset tracking (`criativos`), general notes (`anotacoes`), goal tracking (`metas`), and scaled offers (`ofertasEscaladas`). The structure for each is a flat collection to maintain simplicity and ease of querying, as there is no complex, user-specific ownership of data. All authenticated users are treated as trusted partners with equal access to create, read, and modify data within these collections. This approach supports the collaborative nature of the dashboard."
   }
 }
+
     

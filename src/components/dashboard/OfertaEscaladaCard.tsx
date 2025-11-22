@@ -1,0 +1,60 @@
+'use client';
+import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Trash2, ExternalLink } from 'lucide-react';
+import { Timestamp } from 'firebase/firestore';
+import { format } from 'date-fns';
+import { ptBR } from 'date-fns/locale';
+
+export interface OfertaEscalada {
+  id: string;
+  title: string;
+  description?: string;
+  adLibraryLink?: string;
+  salesPageLink: string;
+  createdAt: Timestamp;
+}
+
+interface OfertaEscaladaCardProps {
+  oferta: OfertaEscalada;
+  onDelete: (id: string) => void;
+}
+
+const OfertaEscaladaCard = ({ oferta, onDelete }: OfertaEscaladaCardProps) => {
+  return (
+    <Card className="border-neutral-800 bg-transparent h-full flex flex-col">
+      <CardHeader className="flex-row justify-between items-start">
+        <CardTitle className="text-lg">{oferta.title}</CardTitle>
+        <Button variant="ghost" size="icon" className="text-destructive w-8 h-8" onClick={() => onDelete(oferta.id)}>
+          <Trash2 className="w-4 h-4" />
+        </Button>
+      </CardHeader>
+      <CardContent className="flex-grow space-y-4">
+        {oferta.description && (
+            <p className="text-sm text-muted-foreground">{oferta.description}</p>
+        )}
+        <div className="flex flex-col space-y-2">
+            <Button variant="link" asChild className="p-0 h-auto justify-start text-blue-400">
+                <a href={oferta.salesPageLink} target="_blank" rel="noopener noreferrer">
+                    Página de Vendas <ExternalLink className="w-3 h-3 ml-2" />
+                </a>
+            </Button>
+            {oferta.adLibraryLink && (
+                 <Button variant="link" asChild className="p-0 h-auto justify-start text-blue-400">
+                    <a href={oferta.adLibraryLink} target="_blank" rel="noopener noreferrer">
+                        Biblioteca de Anúncios <ExternalLink className="w-3 h-3 ml-2" />
+                    </a>
+                </Button>
+            )}
+        </div>
+      </CardContent>
+      <CardFooter className="text-xs text-neutral-500">
+        Adicionado em {format(oferta.createdAt.toDate(), "dd/MM/yyyy", { locale: ptBR })}
+      </CardFooter>
+    </Card>
+  );
+};
+
+export default OfertaEscaladaCard;
+
+    
