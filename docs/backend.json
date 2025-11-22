@@ -106,6 +106,18 @@
         "criativosValidados": { "type": "string", "description": "A text field to list and describe validated creatives from the batch." }
       },
       "required": ["id", "dataLeva", "driveLink"]
+    },
+    "Anotacao": {
+      "title": "Anotacao",
+      "type": "object",
+      "description": "Represents a general note or annotation.",
+      "properties": {
+        "id": { "type": "string", "description": "Unique identifier for the note." },
+        "title": { "type": "string", "description": "The title of the note." },
+        "content": { "type": "string", "description": "The main content of the note." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "The date the note was created." }
+      },
+      "required": ["id", "title", "content", "createdAt"]
     }
   },
   "auth": {
@@ -159,8 +171,22 @@
             }
           ]
         }
+      },
+      {
+        "path": "anotacoes/{anotacaoId}",
+        "definition": {
+          "entityName": "Anotacao",
+          "schema": { "$ref": "#/backend/entities/Anotacao" },
+          "description": "Stores general notes and annotations.",
+          "params": [
+            {
+              "name": "anotacaoId",
+              "description": "Unique identifier for the note document."
+            }
+          ]
+        }
       }
     ],
-    "reasoning": "The Firestore data structure is designed for a multi-purpose internal dashboard. It includes collections for financial operations (`operacoesSocios`), task management (`tarefas`), and creative asset tracking (`criativos`). The structure for each is a flat collection to maintain simplicity and ease of querying, as there is no complex, user-specific ownership of data. All authenticated users are treated as trusted partners with equal access to create, read, and modify data within these collections. This approach supports the collaborative nature of the dashboard."
+    "reasoning": "The Firestore data structure is designed for a multi-purpose internal dashboard. It includes collections for financial operations (`operacoesSocios`), task management (`tarefas`), creative asset tracking (`criativos`), and general notes (`anotacoes`). The structure for each is a flat collection to maintain simplicity and ease of querying, as there is no complex, user-specific ownership of data. All authenticated users are treated as trusted partners with equal access to create, read, and modify data within these collections. This approach supports the collaborative nature of the dashboard."
   }
 }

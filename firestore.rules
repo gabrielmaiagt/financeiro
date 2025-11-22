@@ -13,6 +13,7 @@
  * - /operacoesSocios/{operacaoId}: Contains individual financial operation records.
  * - /tarefas/{tarefaId}: Contains individual tasks for the Kanban board.
  * - /criativos/{levaId}: Contains records of ad creative batches.
+ * - /anotacoes/{anotacaoId}: Contains general user notes.
  *
  * ## Key Security Decisions
  * - **Public Read Access**: Anyone with access to the application can read all
@@ -80,6 +81,14 @@ service cloud.firestore {
      * @description Manages ad creative batches.
      */
     match /criativos/{levaId} {
+      allow get, list: if true;
+      allow create, update, delete: if isSignedIn();
+    }
+
+    /**
+     * @description Manages general notes.
+     */
+    match /anotacoes/{anotacaoId} {
       allow get, list: if true;
       allow create, update, delete: if isSignedIn();
     }
