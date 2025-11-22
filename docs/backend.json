@@ -1,0 +1,112 @@
+{
+  "entities": {
+    "OperacaoSocios": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "OperacaoSocios",
+      "type": "object",
+      "description": "Represents a financial operation with profit sharing among partners.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the operation."
+        },
+        "data": {
+          "type": "string",
+          "description": "Date of the operation.",
+          "format": "date-time"
+        },
+        "descricao": {
+          "type": "string",
+          "description": "Name of the operation or observation."
+        },
+        "faturamentoLiquido": {
+          "type": "number",
+          "description": "Total net revenue of the operation."
+        },
+        "gastoAnuncio": {
+          "type": "number",
+          "description": "Total advertising expenses for the operation."
+        },
+        "taxaGateway": {
+          "type": "number",
+          "description": "Fixed gateway withdrawal fee."
+        },
+        "lucroLiquido": {
+          "type": "number",
+          "description": "Net profit calculated as faturamentoLiquido - gastoAnuncio - taxaGateway."
+        },
+        "percentualCabral": {
+          "type": "number",
+          "description": "Percentage of profit allocated to Cabral (default 65)."
+        },
+        "percentualBiel": {
+          "type": "number",
+          "description": "Percentage of profit allocated to Biel (default 25)."
+        },
+        "percentualSoares": {
+          "type": "number",
+          "description": "Percentage of profit allocated to Soares (default 10)."
+        },
+        "valorCabral": {
+          "type": "number",
+          "description": "Profit value allocated to Cabral."
+        },
+        "valorBiel": {
+          "type": "number",
+          "description": "Profit value allocated to Biel."
+        },
+        "valorSoares": {
+          "type": "number",
+          "description": "Profit value allocated to Soares."
+        },
+        "totalCabral": {
+          "type": "number",
+          "description": "Total amount to be received by Cabral (gastoAnuncio + valorCabral)."
+        }
+      },
+      "required": [
+        "id",
+        "data",
+        "descricao",
+        "faturamentoLiquido",
+        "gastoAnuncio",
+        "taxaGateway",
+        "lucroLiquido",
+        "percentualCabral",
+        "percentualBiel",
+        "percentualSoares",
+        "valorCabral",
+        "valorBiel",
+        "valorSoares",
+        "totalCabral"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "operacoesSocios/{operacaoId}",
+        "definition": {
+          "entityName": "OperacaoSocios",
+          "schema": {
+            "$ref": "#/backend/entities/OperacaoSocios"
+          },
+          "description": "Stores financial operation data, including revenue, expenses, and profit sharing details for Cabral, Biel, and Soares.",
+          "params": [
+            {
+              "name": "operacaoId",
+              "description": "Unique identifier for the operation document."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore data structure is designed to store financial operation data for profit sharing among three partners (Cabral, Biel, and Soares). The structure prioritizes simplicity and avoids complex authorization rules since there is no login required. All data is stored in a single collection, `operacoesSocios`, with each document representing a single operation. Since there is no user-specific authorization and all documents share the same access requirements (anyone with access to the Firestore can view and modify data), a single collection is sufficient. This design decision ensures simplicity and ease of querying, as all data is stored in one place without any hierarchical dependencies."
+  }
+}

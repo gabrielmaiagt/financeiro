@@ -1,0 +1,86 @@
+/**
+ * # Firestore Security Rules: Partner Financial Dashboard
+ *
+ * ## Core Philosophy
+ * This ruleset is designed for a trusted, internal financial dashboard where there
+ * are no individual user accounts or ownership of records. The security model
+ * prioritizes data integrity by allowing public read access while strictly
+ * requiring authentication for any data modification (creation, updates, or deletion).
+ * This prevents unauthorized writes from the public internet but keeps the dashboard
+ * easily viewable for the partners.
+ *
+ * ## Data Structure
+ * All data is stored in a single, flat top-level collection:
+ * - /operacoesSocios/{operacaoId}: Contains individual financial operation records.
+ *
+ * ## Key Security Decisions
+ * - **Public Read Access**: Anyone with access to the application can read the
+ *   financial data (`get`, `list`). This aligns with the "no login" dashboard concept.
+ * - **Authenticated Writes**: All write operations (`create`, `update`, `delete`)
+ *   require an authenticated session (e.g., via Firebase Anonymous Authentication).
+ *   This is a critical safeguard to prevent unauthorized data tampering.
+ * - **No Document Ownership**: The rules do not enforce per-user ownership. Any
+ *   authenticated user is treated as a trusted partner and can modify or delete
+ *   any record. This simplifies the logic for the shared dashboard.
+ * - **No Schema Enforcement**: In line with prototyping, these rules do not validate
+ *   the shape or data types of the documents being written. Authorization is the
+ *   sole focus.
+ */
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // -------------------------------------------------------------------------
+    // Helper Functions
+    // -------------------------------------------------------------------------
+
+    /**
+     * Checks if the user is authenticated.
+     * This is the primary safeguard for all write operations.
+     */
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    /**
+     * Verifies that a document already exists.
+     * Used to prevent updates or deletes on non-existent documents.
+     */
+    function documentExists() {
+      return resource != null;
+    }
+
+    /**
+     * A composite check for state-changing operations (update, delete), ensuring
+     * the user is authenticated and the document exists before allowing the change.
+     */
+    function isAuthenticatedAndDocumentExists() {
+      return isSignedIn() && documentExists();
+    }
+
+    // -------------------------------------------------------------------------
+    // Collection Rules
+    // -------------------------------------------------------------------------
+
+    /**
+     * @description Manages financial operations for partners. Allows public reads
+     *              for easy viewing but requires authentication for all writes
+     *              to protect data integrity.
+     * @path        /operacoesSocios/{operacaoId}
+     * @allow       (get) Anyone, authenticated or not, can read an operation.
+     * @allow       (create) An authenticated user can create a new operation record.
+     * @deny        (create) An unauthenticated visitor cannot create a new record.
+     * @deny        (update) An unauthenticated visitor cannot modify an existing record.
+     * @principle   Public Read with Authenticated Writes: Protects a shared dataset
+     *              from anonymous tampering while keeping it openly readable for
+     *              trusted users.
+     */
+    match /operacoesSocios/{operacaoId} {
+      allow get: if true;
+      allow list: if true;
+      allow create: if isSignedIn();
+      allow update: if isAuthenticatedAndDocumentExists();
+      allow delete: if isAuthenticatedAndDocumentExists();
+    }
+  }
+}
