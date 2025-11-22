@@ -81,12 +81,21 @@ const OperationsTable = ({
             onChange={(e) => setSearchTerm(e.target.value)}
             className="w-full md:w-1/3"
           />
-          <Select value={selectedMonth} onValueChange={setSelectedMonth}>
+          <Select
+            value={selectedMonth}
+            onValueChange={(value) => {
+              if (value === 'all') {
+                setSelectedMonth('');
+              } else {
+                setSelectedMonth(value);
+              }
+            }}
+          >
             <SelectTrigger className="w-full md:w-[180px]">
               <SelectValue placeholder="Filtrar por mês..." />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="">Todos os meses</SelectItem>
+              <SelectItem value="all">Todos os meses</SelectItem>
               {availableMonths.map(month => (
                 <SelectItem key={month} value={month}>
                   {format(new Date(`${month}-02`), 'MMMM yyyy')}
