@@ -20,6 +20,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+import { Separator } from '../ui/separator';
 
 export type Urgency = 'Baixa' | 'Média' | 'Alta' | 'Crítica';
 export type TaskStatus = 'A Fazer' | 'Em Progresso' | 'Concluído';
@@ -35,6 +36,7 @@ export interface Task {
 }
 
 const columnOrder: TaskStatus[] = ['A Fazer', 'Em Progresso', 'Concluído'];
+const assignees: Assignee[] = ['Cabral', 'Biel', 'Soares'];
 
 const TasksBoard = () => {
   const firestore = useFirestore();
@@ -117,16 +119,24 @@ const TasksBoard = () => {
         </Sheet>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
-        {columnOrder.map((status) => (
-          <TaskColumn
-            key={status}
-            status={status}
-            tasks={tasks?.filter((task) => task.status === status) || []}
-            onStatusChange={handleStatusChange}
-            onDeleteTask={(taskId) => setItemToDelete(taskId)}
-            onEditTask={handleEdit}
-          />
+      <div className="flex flex-col gap-10">
+        {assignees.map((assignee, index) => (
+          <div key={assignee}>
+            <h3 className="text-xl font-bold mb-4">{assignee}</h3>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
+              {columnOrder.map((status) => (
+                <TaskColumn
+                  key={status}
+                  status={status}
+                  tasks={tasks?.filter((task) => task.assignee === assignee && task.status === status) || []}
+                  onStatusChange={handleStatusChange}
+                  onDeleteTask={(taskId) => setItemToDelete(taskId)}
+                  onEditTask={handleEdit}
+                />
+              ))}
+            </div>
+            {index < assignees.length - 1 && <Separator className="mt-8" />}
+          </div>
         ))}
       </div>
       
