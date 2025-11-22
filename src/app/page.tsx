@@ -20,6 +20,7 @@ import { DateRangePicker } from '@/components/ui/date-range-picker';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Loader2 } from 'lucide-react';
 
 
 export interface Operacao {
@@ -89,10 +90,13 @@ export default function Home() {
 
   if (isUserLoading) {
     return (
-      <div className="flex items-center justify-center min-h-screen bg-background text-foreground">
-        <div className="relative w-full h-full bg-black">
-          <div className="absolute inset-0 bg-gradient-to-r from-background to-background/50 z-10"></div>
-          Carregando...
+      <div className="flex flex-col items-center justify-center min-h-screen bg-background text-foreground">
+        <div className="absolute top-0 left-0 w-full h-full bg-black -z-10">
+          <div className="absolute inset-0 bg-radial-gradient(ellipse_at_center,rgba(20,20,20,1)_0%,rgba(0,0,0,1)_100%)"></div>
+        </div>
+        <div className="flex flex-col items-center gap-4">
+            <Loader2 className="w-8 h-8 animate-spin text-primary" />
+            <p className="text-muted-foreground animate-pulse">Carregando...</p>
         </div>
       </div>
     );
