@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useCallback } from 'react';
 import { useFirestore, useCollection } from '@/firebase';
 import { collection, doc, query, updateDoc, writeBatch } from 'firebase/firestore';
 import { useMemoFirebase } from '@/firebase/provider';
@@ -22,8 +22,8 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Separator } from '../ui/separator';
 import { UserProfile } from './ProfileCard';
-import { DndContext, closestCenter, DragEndEvent, DragOverEvent, UniqueIdentifier, DragOverlay, Active, DragStartEvent } from '@dnd-kit/core';
-import { arrayMove, SortableContext } from '@dnd-kit/sortable';
+import { DndContext, closestCenter, DragEndEvent, DragOverlay, Active, DragStartEvent, UniqueIdentifier, KeyboardSensor, PointerSensor, useSensor, useSensors } from '@dnd-kit/core';
+import { arrayMove, SortableContext, sortableKeyboardCoordinates } from '@dnd-kit/sortable';
 import TaskCard from './TaskCard';
 
 export type Urgency = 'Baixa' | 'Média' | 'Alta' | 'Crítica';
@@ -63,6 +63,35 @@ const TasksBoard = () => {
   const { data: tasks, isLoading: isLoadingTasks } = useCollection<Task>(tasksQuery);
   const { data: profiles, isLoading: isLoadingProfiles } = useCollection<UserProfile>(profilesQuery);
 
+  const sensors = useSensors(
+    useSensor(PointerSensor),
+    useSensor(KeyboardSensor, {
+      coordinateGetter: sortableKeyboardCoordinates,
+    })
+  );
+
+  const tasksByColumn = useMemo(() => {
+    const grouped: { [key in Assignee]?: { [key in TaskStatus]?: Task[] } } = {};
+    if (tasks) {
+      tasks.forEach(task => {
+        if (!grouped[task.assignee]) {
+          grouped[task.assignee] = {};
+        }
+        if (!grouped[task.assignee]![task.status]) {
+          grouped[task.assignee]![task.status] = [];
+        }
+        grouped[task.assignee]![task.status]!.push(task);
+      });
+
+      for (const assignee in grouped) {
+        for (const status in grouped[assignee as Assignee]) {
+          grouped[assignee as Assignee]![status as TaskStatus]!.sort((a, b) => a.order - b.order);
+        }
+      }
+    }
+    return grouped;
+  }, [tasks]);
+
   const profilesByName = useMemo(() => {
     if (!profiles) return {};
     return profiles.reduce((acc, profile) => {
@@ -82,7 +111,7 @@ const TasksBoard = () => {
     } else {
         const tasksRef = collection(firestore, 'tarefas');
         const tasksInColumn = tasks?.filter(t => t.status === 'A Fazer' && t.assignee === taskData.assignee) || [];
-        const maxOrder = tasksInColumn.reduce((max, t) => Math.max(max, t.order), 0);
+        const maxOrder = tasksInColumn.reduce((max, t) => Math.max(max, t.order), -1);
         addDocumentNonBlocking(tasksRef, { ...taskData, status: 'A Fazer', order: maxOrder + 1 });
     }
 
@@ -97,7 +126,7 @@ const TasksBoard = () => {
     if (!taskToMove) return;
 
     const tasksInNewColumn = tasks.filter(t => t.status === newStatus && t.assignee === taskToMove.assignee);
-    const maxOrder = tasksInNewColumn.reduce((max, t) => Math.max(max, t.order || 0), 0);
+    const maxOrder = tasksInNewColumn.reduce((max, t) => Math.max(max, t.order || 0), -1);
 
     const taskRef = doc(firestore, 'tarefas', taskId);
     updateDoc(taskRef, { status: newStatus, order: maxOrder + 1 });
@@ -132,80 +161,67 @@ const TasksBoard = () => {
       setActiveDragTask(task);
     }
   };
+
+  const findContainer = (id: UniqueIdentifier): TaskStatus | null => {
+    if (columnOrder.includes(id as TaskStatus)) {
+      return id as TaskStatus;
+    }
+    const task = tasks?.find(t => t.id === id);
+    return task?.status || null;
+  };
   
   const handleDragEnd = async (event: DragEndEvent) => {
     const { active, over } = event;
-  
-    if (!firestore || !tasks || !over) {
-      setActiveDragTask(null);
+    setActiveDragTask(null);
+
+    if (!over || !firestore) {
       return;
     }
   
-    const activeId = active.id.toString();
-    const overId = over.id.toString();
-    const activeTask = tasks.find(t => t.id === activeId);
+    const activeId = active.id;
+    const overId = over.id;
   
-    if (!activeTask) {
-      setActiveDragTask(null);
+    if (activeId === overId) {
       return;
     }
   
-    // Find the containers
-    const activeContainer = activeTask.status;
-    let overContainerId: string | null = null;
-  
-    // Check if `over` is a column
-    if (columnOrder.includes(overId as TaskStatus)) {
-      overContainerId = overId;
-    } else {
-      // `over` is another task
-      const overTask = tasks.find(t => t.id === overId);
-      if (overTask) {
-        overContainerId = overTask.status;
-      }
-    }
-  
-    if (!overContainerId || activeId === overId) {
-      setActiveDragTask(null);
+    const activeContainer = findContainer(activeId);
+    const overContainer = findContainer(overId);
+    const activeTask = tasks?.find(t => t.id === activeId);
+    
+    if (!activeTask || !activeContainer || !overContainer) {
       return;
     }
-  
-    // Handling drop in a new column
-    if (activeContainer !== overContainerId) {
-      handleStatusChange(activeId, overContainerId as TaskStatus);
+    
+    // Moving to a new column
+    if (activeContainer !== overContainer) {
+      handleStatusChange(activeId as string, overContainer);
     }
-    // Handling reordering within the same column
+    // Reordering within the same column
     else {
-      const overTask = tasks.find(t => t.id === overId);
+      const overTask = tasks?.find(t => t.id === overId);
       if (!overTask || activeTask.assignee !== overTask.assignee) {
-        setActiveDragTask(null);
-        return; // Cannot reorder across different assignees
-      }
-  
-      const tasksInColumn = tasks
-        .filter(t => t.status === activeContainer && t.assignee === activeTask.assignee)
-        .sort((a, b) => a.order - b.order);
-  
-      const oldIndex = tasksInColumn.findIndex(t => t.id === activeId);
-      const newIndex = tasksInColumn.findIndex(t => t.id === overId);
-  
-      if (oldIndex === -1 || newIndex === -1) {
-        setActiveDragTask(null);
         return;
       }
-  
+      
+      const tasksInColumn = tasksByColumn[activeTask.assignee]?.[activeContainer] || [];
+      const oldIndex = tasksInColumn.findIndex(t => t.id === activeId);
+      const newIndex = tasksInColumn.findIndex(t => t.id === overId);
+
+      if (oldIndex === -1 || newIndex === -1) {
+        return;
+      }
+
       const newOrderedTasks = arrayMove(tasksInColumn, oldIndex, newIndex);
-  
+      
       const batch = writeBatch(firestore);
       newOrderedTasks.forEach((task, index) => {
         const taskRef = doc(firestore, 'tarefas', task.id);
         batch.update(taskRef, { order: index });
       });
-  
+
       await batch.commit();
     }
-  
-    setActiveDragTask(null);
   };
   
   if (isLoadingTasks || isLoadingProfiles) {
@@ -214,6 +230,7 @@ const TasksBoard = () => {
 
   return (
     <DndContext 
+        sensors={sensors}
         collisionDetection={closestCenter} 
         onDragStart={handleDragStart}
         onDragEnd={handleDragEnd}
@@ -246,7 +263,7 @@ const TasksBoard = () => {
                         <TaskColumn
                         key={status}
                         status={status}
-                        tasks={tasks?.filter((task) => task.assignee === assignee && task.status === status).sort((a,b) => a.order - b.order) || []}
+                        tasks={tasksByColumn[assignee]?.[status] || []}
                         profilesByName={profilesByName}
                         onStatusChange={handleStatusChange}
                         onDeleteTask={(taskId) => setItemToDelete(taskId)}
