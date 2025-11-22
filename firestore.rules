@@ -110,7 +110,13 @@ service cloud.firestore {
       allow get, list: if true;
       allow create, update, delete: if isSignedIn();
     }
+
+    /**
+     * @description Manages insights.
+     */
+    match /insights/{insightId} {
+      allow get, list: if true;
+      allow create, update, delete: if isSignedIn();
+    }
   }
 }
-
-    

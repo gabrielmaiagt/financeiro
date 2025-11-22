@@ -18,6 +18,7 @@ import CreativesBoard from '@/components/dashboard/CreativesBoard';
 import NotesBoard from '@/components/dashboard/NotesBoard';
 import GoalsBoard from '@/components/dashboard/GoalsBoard';
 import OfertasEscaladasBoard from '@/components/dashboard/OfertasEscaladasBoard';
+import InsightsBoard from '@/components/dashboard/InsightsBoard';
 import { DateRangePicker } from '@/components/ui/date-range-picker';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -147,6 +148,7 @@ export default function Home() {
                   <TabsTrigger value="anotacoes">Anotações</TabsTrigger>
                   <TabsTrigger value="metas">Metas</TabsTrigger>
                   <TabsTrigger value="ofertas">Ofertas Escaladas</TabsTrigger>
+                  <TabsTrigger value="insights">Insights</TabsTrigger>
               </TabsList>
               <div className="hidden sm:block">
                   <DateRangePicker date={dateRange} onDateChange={setDateRange} />
@@ -184,9 +186,10 @@ export default function Home() {
           <TabsContent value="ofertas">
             <OfertasEscaladasBoard />
           </TabsContent>
+          <TabsContent value="insights">
+            <InsightsBoard />
+          </TabsContent>
         </Tabs>
     </div>
   );
 }
-
-    
