@@ -7,18 +7,12 @@ import { UserProfile } from './ProfileCard';
 import { Skeleton } from '@/components/ui/skeleton';
 import QuoteOfTheDay from './QuoteOfTheDay';
 import NotificationBell from './NotificationBell';
-import { InstallPWAButton } from './InstallPWAButton';
 
 const getInitials = (name: string) => {
   return name.split(' ').map(n => n[0]).join('');
 };
 
-interface HeaderProps {
-  installable: boolean;
-  handleInstall: () => void;
-}
-
-const Header = ({ installable, handleInstall }: HeaderProps) => {
+const Header = () => {
   const firestore = useFirestore();
   const profilesQuery = useMemoFirebase(
     () => (firestore ? collection(firestore, 'perfis') : null),
@@ -55,7 +49,6 @@ const Header = ({ installable, handleInstall }: HeaderProps) => {
       <div className="flex gap-2 w-[196px] justify-end items-center">
         <QuoteOfTheDay />
         <NotificationBell />
-        <InstallPWAButton isVisible={installable} handleInstall={handleInstall} />
       </div>
     </header>
   );

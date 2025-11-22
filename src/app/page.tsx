@@ -181,7 +181,7 @@ export default function Home() {
       <div className="absolute top-0 left-0 w-full h-full bg-black -z-10">
          <div className="absolute inset-0 bg-radial-gradient(ellipse_at_center,rgba(20,20,20,1)_0%,rgba(0,0,0,1)_100%)"></div>
       </div>
-        <Header installable={!!installEvent} handleInstall={handleInstallClick} />
+        <Header />
         
         <Tabs defaultValue="lancamentos" className="w-full">
           <div className="flex justify-between items-center mb-4">
@@ -241,7 +241,7 @@ export default function Home() {
             <InsightsBoard />
           </TabsContent>
           <TabsContent value="perfis">
-            <ProfilesBoard />
+            <ProfilesBoard installable={!!installEvent} handleInstall={handleInstallClick} />
           </TabsContent>
           <TabsContent value="frases">
             <QuotesBoard />

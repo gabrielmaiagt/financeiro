@@ -8,6 +8,9 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } f
 import ProfileForm from './ProfileForm';
 import SoundSettings from './SoundSettings';
 import { addDocumentNonBlocking } from '@/firebase/non-blocking-updates';
+import { InstallPWAButton } from './InstallPWAButton';
+import { Button } from '../ui/button';
+import { Download } from 'lucide-react';
 
 const initialProfiles: Omit<UserProfile, 'id'>[] = [
   { name: 'Cabral', role: 'Gestor de Tráfego & Estrategista', photoUrl: 'https://i.pravatar.cc/150?u=cabral' },
@@ -15,7 +18,12 @@ const initialProfiles: Omit<UserProfile, 'id'>[] = [
   { name: 'Soares', role: 'Editor de Vídeo & Designer', photoUrl: 'https://i.pravatar.cc/150?u=soares' }
 ];
 
-const ProfilesBoard = () => {
+interface ProfilesBoardProps {
+  installable: boolean;
+  handleInstall: () => void;
+}
+
+const ProfilesBoard = ({ installable, handleInstall }: ProfilesBoardProps) => {
   const firestore = useFirestore();
   const [isProfileDialogOpen, setIsProfileDialogOpen] = useState(false);
   const [isSoundDialogOpen, setIsSoundDialogOpen] = useState(false);
@@ -86,6 +94,12 @@ const ProfilesBoard = () => {
     <div className="flex flex-col gap-6">
       <div className="flex justify-between items-center">
         <h2 className="text-2xl font-bold">Perfis dos Sócios</h2>
+        {installable && (
+          <Button onClick={handleInstall} variant="outline">
+            <Download className="mr-2 h-4 w-4" />
+            Instalar Aplicativo
+          </Button>
+        )}
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
