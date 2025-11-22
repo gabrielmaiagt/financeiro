@@ -13,9 +13,13 @@ import { Timestamp } from 'firebase/firestore';
 const formSchema = z.object({
   title: z.string().min(1, 'O título é obrigatório.'),
   description: z.string().optional(),
-  salesPageLink: z.string().url({ message: 'Por favor, insira uma URL válida para a página de vendas.' }),
+  salesPageLink: z.string().url({ message: 'URL inválida.' }).optional().or(z.literal('')),
   adLibraryLink: z.string().url({ message: 'URL inválida.' }).optional().or(z.literal('')),
+}).refine(data => data.salesPageLink || data.adLibraryLink, {
+    message: "É necessário preencher pelo menos um dos links (Página de Vendas ou Biblioteca de Anúncios).",
+    path: ["salesPageLink"], // You can assign the error to a specific field
 });
+
 
 type FormData = z.infer<typeof formSchema>;
 
@@ -55,7 +59,7 @@ const OfertaEscaladaForm = ({ onSave, onClose }: OfertaEscaladaFormProps) => {
           </div>
           
            <div className="space-y-2">
-            <Label htmlFor="salesPageLink">Link da Página de Vendas</Label>
+            <Label htmlFor="salesPageLink">Link da Página de Vendas (Opcional)</Label>
             <Controller name="salesPageLink" control={control} render={({ field }) => <Input id="salesPageLink" placeholder="https://" {...field} />} />
             {errors.salesPageLink && <p className="text-sm text-red-500">{errors.salesPageLink.message}</p>}
           </div>

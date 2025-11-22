@@ -13,7 +13,7 @@ export interface OfertaEscalada {
   title: string;
   description?: string;
   adLibraryLink?: string;
-  salesPageLink: string;
+  salesPageLink?: string;
   createdAt: Timestamp;
 }
 
@@ -57,9 +57,11 @@ const OfertaEscaladaCard = ({ oferta, onDelete }: OfertaEscaladaCardProps) => {
             <p className="text-sm text-muted-foreground">{oferta.description}</p>
         )}
         <div className="flex flex-col space-y-2">
-            <LinkPreview href={oferta.salesPageLink}>
-                Página de Vendas
-            </LinkPreview>
+            {oferta.salesPageLink && (
+              <LinkPreview href={oferta.salesPageLink}>
+                  Página de Vendas
+              </LinkPreview>
+            )}
             {oferta.adLibraryLink && (
                 <LinkPreview href={oferta.adLibraryLink}>
                     Biblioteca de Anúncios

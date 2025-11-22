@@ -146,7 +146,7 @@
         "salesPageLink": { "type": "string", "format": "uri", "description": "Link to the sales page." },
         "createdAt": { "type": "string", "format": "date-time", "description": "The date the offer was added." }
       },
-      "required": ["id", "title", "salesPageLink", "createdAt"]
+      "required": ["id", "title", "createdAt"]
     },
     "Insight": {
       "title": "Insight",
