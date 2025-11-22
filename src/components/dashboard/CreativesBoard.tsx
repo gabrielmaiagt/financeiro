@@ -22,6 +22,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog"
+import { Label } from '@/components/ui/label';
 
 export interface LevaCriativos {
   id: string;
