@@ -94,7 +94,7 @@ export function DateRangePicker({
             )}
           </Button>
         </PopoverTrigger>
-        <PopoverContent className="w-auto p-0 bg-background border" align="start">
+        <PopoverContent className="w-auto p-0" align="start">
           <div className="flex bg-neutral-900">
             <div className="w-[180px] p-2 border-r border-neutral-800">
                 <h4 className="text-sm font-medium px-2 py-1.5">Períodos</h4>
