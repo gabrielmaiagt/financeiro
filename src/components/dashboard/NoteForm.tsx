@@ -1,4 +1,5 @@
 'use client';
+import { useEffect } from 'react';
 import { useForm, Controller } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
@@ -9,6 +10,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { DialogFooter, DialogClose } from '@/components/ui/dialog';
 import { Timestamp } from 'firebase/firestore';
+import type { Anotacao } from './NoteCard';
 
 const formSchema = z.object({
   title: z.string().min(1, 'O título é obrigatório.'),
@@ -20,23 +22,34 @@ type FormData = z.infer<typeof formSchema>;
 interface NoteFormProps {
   onSave: (data: any) => void;
   onClose: () => void;
+  existingNote: Omit<Anotacao, 'id'> | null;
 }
 
-const NoteForm = ({ onSave, onClose }: NoteFormProps) => {
+const NoteForm = ({ onSave, onClose, existingNote }: NoteFormProps) => {
   const { control, handleSubmit, reset, formState: { errors } } = useForm<FormData>({
     resolver: zodResolver(formSchema),
-    defaultValues: {
+    defaultValues: existingNote || {
       title: '',
       content: '',
     },
   });
 
+  useEffect(() => {
+    if (existingNote) {
+      reset(existingNote);
+    } else {
+      reset({
+        title: '',
+        content: '',
+      });
+    }
+  }, [existingNote, reset]);
+
   const onSubmit = (data: FormData) => {
     onSave({
       ...data,
-      createdAt: Timestamp.now(),
+      createdAt: existingNote?.createdAt || Timestamp.now(),
     });
-    reset();
     onClose();
   };
 
@@ -65,7 +78,7 @@ const NoteForm = ({ onSave, onClose }: NoteFormProps) => {
         <DialogClose asChild>
           <Button variant="outline">Cancelar</Button>
         </DialogClose>
-        <Button type="submit">Salvar Anotação</Button>
+        <Button type="submit">{existingNote ? 'Salvar Alterações' : 'Salvar Anotação'}</Button>
       </DialogFooter>
     </form>
   );
