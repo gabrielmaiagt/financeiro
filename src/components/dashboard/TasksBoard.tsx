@@ -22,7 +22,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Separator } from '../ui/separator';
 import { UserProfile } from './ProfileCard';
-import { DndContext, closestCenter, DragEndEvent, DragOverEvent, UniqueIdentifier, DragOverlay, Active } from '@dnd-kit/core';
+import { DndContext, closestCenter, DragEndEvent, DragOverEvent, UniqueIdentifier, DragOverlay, Active, DragStartEvent } from '@dnd-kit/core';
 import { arrayMove, SortableContext } from '@dnd-kit/sortable';
 import TaskCard from './TaskCard';
 
@@ -49,7 +49,7 @@ const TasksBoard = () => {
   const [itemToDelete, setItemToDelete] = useState<string | null>(null);
   const [editingTask, setEditingTask] = useState<Task | null>(null);
   const [activeDragTask, setActiveDragTask] = useState<Task | null>(null);
-
+  
   const tasksQuery = useMemoFirebase(
     () => (firestore ? query(collection(firestore, 'tarefas')) : null),
     [firestore]
@@ -66,7 +66,9 @@ const TasksBoard = () => {
   const profilesByName = useMemo(() => {
     if (!profiles) return {};
     return profiles.reduce((acc, profile) => {
-        acc[profile.name] = profile;
+        if(profile.name) {
+          acc[profile.name] = profile;
+        }
         return acc;
     }, {} as { [key: string]: UserProfile });
   }, [profiles]);
@@ -123,62 +125,89 @@ const TasksBoard = () => {
     setIsSheetOpen(open);
   }
   
-  const handleDragStart = (event: { active: Active; }) => {
+  const handleDragStart = (event: DragStartEvent) => {
     const { active } = event;
     const task = tasks?.find(t => t.id === active.id);
     if (task) {
       setActiveDragTask(task);
     }
   };
-
-
+  
   const handleDragEnd = async (event: DragEndEvent) => {
-    setActiveDragTask(null);
     const { active, over } = event;
-    
+  
     if (!firestore || !tasks || !over) {
-        return;
+      setActiveDragTask(null);
+      return;
     }
-
+  
     const activeId = active.id.toString();
     const overId = over.id.toString();
-    
     const activeTask = tasks.find(t => t.id === activeId);
-    if (!activeTask) return;
-
-    // This handles dropping a card onto a different column (droppable area)
-    const overIsColumn = columnOrder.includes(overId as TaskStatus);
-    if (overIsColumn && activeTask.status !== overId) {
-        handleStatusChange(activeId, overId as TaskStatus);
+  
+    if (!activeTask) {
+      setActiveDragTask(null);
+      return;
+    }
+  
+    // Find the containers
+    const activeContainer = activeTask.status;
+    let overContainerId: string | null = null;
+  
+    // Check if `over` is a column
+    if (columnOrder.includes(overId as TaskStatus)) {
+      overContainerId = overId;
+    } else {
+      // `over` is another task
+      const overTask = tasks.find(t => t.id === overId);
+      if (overTask) {
+        overContainerId = overTask.status;
+      }
+    }
+  
+    if (!overContainerId || activeId === overId) {
+      setActiveDragTask(null);
+      return;
+    }
+  
+    // Handling drop in a new column
+    if (activeContainer !== overContainerId) {
+      handleStatusChange(activeId, overContainerId as TaskStatus);
+    }
+    // Handling reordering within the same column
+    else {
+      const overTask = tasks.find(t => t.id === overId);
+      if (!overTask || activeTask.assignee !== overTask.assignee) {
+        setActiveDragTask(null);
+        return; // Cannot reorder across different assignees
+      }
+  
+      const tasksInColumn = tasks
+        .filter(t => t.status === activeContainer && t.assignee === activeTask.assignee)
+        .sort((a, b) => a.order - b.order);
+  
+      const oldIndex = tasksInColumn.findIndex(t => t.id === activeId);
+      const newIndex = tasksInColumn.findIndex(t => t.id === overId);
+  
+      if (oldIndex === -1 || newIndex === -1) {
+        setActiveDragTask(null);
         return;
+      }
+  
+      const newOrderedTasks = arrayMove(tasksInColumn, oldIndex, newIndex);
+  
+      const batch = writeBatch(firestore);
+      newOrderedTasks.forEach((task, index) => {
+        const taskRef = doc(firestore, 'tarefas', task.id);
+        batch.update(taskRef, { order: index });
+      });
+  
+      await batch.commit();
     }
-
-    const overTask = tasks.find(t => t.id === overId);
-    if (!overTask || activeId === overId) return;
-
-    // This handles reordering within the same column
-    if (activeTask.status === overTask.status && activeTask.assignee === overTask.assignee) {
-        const tasksInColumn = tasks
-            .filter(t => t.status === activeTask.status && t.assignee === activeTask.assignee)
-            .sort((a, b) => a.order - b.order);
-
-        const oldIndex = tasksInColumn.findIndex(t => t.id === activeId);
-        const newIndex = tasksInColumn.findIndex(t => t.id === overId);
-
-        if (oldIndex === -1 || newIndex === -1) return;
-
-        const newOrderedTasks = arrayMove(tasksInColumn, oldIndex, newIndex);
-
-        const batch = writeBatch(firestore);
-        newOrderedTasks.forEach((task, index) => {
-            const taskRef = doc(firestore, 'tarefas', task.id);
-            batch.update(taskRef, { order: index });
-        });
-
-        await batch.commit();
-    }
+  
+    setActiveDragTask(null);
   };
-
+  
   if (isLoadingTasks || isLoadingProfiles) {
     return <div>Carregando tarefas...</div>;
   }
