@@ -26,6 +26,8 @@ import { DndContext, closestCenter, DragEndEvent, DragOverlay, Active, DragStart
 import { arrayMove, SortableContext, sortableKeyboardCoordinates } from '@dnd-kit/sortable';
 import TaskCard from './TaskCard';
 import { useSound } from '@/hooks/use-sound';
+import TaskLeaderboard from './TaskLeaderboard';
+
 
 export type Urgency = 'Baixa' | 'Média' | 'Alta' | 'Crítica';
 export type TaskStatus = 'A Fazer' | 'Em Progresso' | 'Concluído';
@@ -256,6 +258,8 @@ const TasksBoard = () => {
                 </DialogContent>
                 </Dialog>
             </div>
+
+            <TaskLeaderboard tasks={tasks || []} profiles={profiles || []} />
 
             <div className="flex flex-col gap-10">
                 {assignees.map((assignee, index) => (
