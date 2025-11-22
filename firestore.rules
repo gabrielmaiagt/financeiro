@@ -143,5 +143,14 @@ service cloud.firestore {
       allow get, list: if true;
       allow create, update, delete: if isSignedIn();
     }
+
+    /**
+     * @description Manages real-time notifications.
+     */
+    match /notificacoes/{notificacaoId} {
+      allow get, list: if true;
+      allow create, update: if isSignedIn();
+      allow delete: if false; // Prevent clients from deleting notifications
+    }
   }
 }

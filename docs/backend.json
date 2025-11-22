@@ -225,6 +225,19 @@
         "categoria": { "type": "string", "description": "Category of the expense (e.g., Ferramenta, Assinatura)." }
       },
       "required": ["id", "descricao", "valor", "data", "categoria"]
+    },
+     "Notificacao": {
+      "title": "Notificacao",
+      "type": "object",
+      "description": "Represents a real-time notification in the system.",
+      "properties": {
+        "id": { "type": "string", "description": "Unique identifier for the notification." },
+        "message": { "type": "string", "description": "The content of the notification message." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "The timestamp when the notification was created." },
+        "read": { "type": "boolean", "description": "A flag indicating if the notification has been read." },
+        "type": { "type": "string", "description": "The type of event that triggered the notification (e.g., 'goal_completed')." }
+      },
+      "required": ["id", "message", "createdAt", "read", "type"]
     }
   },
   "auth": {
@@ -377,6 +390,20 @@
             {
               "name": "despesaId",
               "description": "Unique identifier for the expense document."
+            }
+          ]
+        }
+      },
+      {
+        "path": "notificacoes/{notificacaoId}",
+        "definition": {
+          "entityName": "Notificacao",
+          "schema": { "$ref": "#/backend/entities/Notificacao" },
+          "description": "Stores real-time notifications for all users.",
+          "params": [
+            {
+              "name": "notificacaoId",
+              "description": "Unique identifier for the notification document."
             }
           ]
         }

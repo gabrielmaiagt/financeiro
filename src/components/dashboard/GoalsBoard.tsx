@@ -1,11 +1,11 @@
 'use client';
 import { useState } from 'react';
 import { useFirestore, useCollection } from '@/firebase';
-import { collection, query, orderBy, doc, updateDoc } from 'firebase/firestore';
+import { collection, query, orderBy, doc, updateDoc, Timestamp } from 'firebase/firestore';
 import { useMemoFirebase, useUser } from '@/firebase/provider';
 import { Button } from '@/components/ui/button';
 import { PlusCircle, Award } from 'lucide-react';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogTrigger } from '@/components/ui/dialog';
 import GoalForm from './GoalForm';
 import { addDocumentNonBlocking, deleteDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 import GoalCard from './GoalCard';
@@ -92,6 +92,13 @@ const GoalsBoard = () => {
             if(userProfile?.sounds?.goalCompleted) {
                 play(userProfile.sounds.goalCompleted);
             }
+             const notificationsRef = collection(firestore, 'notificacoes');
+              addDocumentNonBlocking(notificationsRef, {
+                message: `A meta "${goal.title}" foi alcançada!`,
+                createdAt: Timestamp.now(),
+                read: false,
+                type: 'goal_completed'
+              });
           }
           await updateDoc(goalRef, { currentValue: newCurrentValue, completed: isNowCompleted });
       }
@@ -146,9 +153,11 @@ const GoalsBoard = () => {
       <div className="flex justify-between items-center">
         <h2 className="text-2xl font-bold">Painel de Metas</h2>
         <Dialog open={isGoalDialogOpen} onOpenChange={handleGoalDialogChange}>
-          <Button onClick={handleOpenNew}>
-            <PlusCircle className="mr-2 h-4 w-4" /> Nova Meta
-          </Button>
+          <DialogTrigger asChild>
+            <Button onClick={handleOpenNew}>
+              <PlusCircle className="mr-2 h-4 w-4" /> Nova Meta
+            </Button>
+          </DialogTrigger>
           <DialogContent className="sm:max-w-lg p-0 flex flex-col">
             <DialogHeader className="p-6 pb-0">
               <DialogTitle>{editingGoal ? 'Editar Meta' : 'Adicionar Nova Meta'}</DialogTitle>
