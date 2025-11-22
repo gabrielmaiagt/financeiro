@@ -92,5 +92,15 @@ service cloud.firestore {
       allow get, list: if true;
       allow create, update, delete: if isSignedIn();
     }
+
+     /**
+     * @description Manages goals.
+     */
+    match /metas/{metaId} {
+      allow get, list: if true;
+      allow create, update, delete: if isSignedIn();
+    }
   }
 }
+
+    

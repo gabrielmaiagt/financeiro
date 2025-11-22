@@ -118,6 +118,20 @@
         "createdAt": { "type": "string", "format": "date-time", "description": "The date the note was created." }
       },
       "required": ["id", "title", "content", "createdAt"]
+    },
+    "Meta": {
+      "title": "Meta",
+      "type": "object",
+      "description": "Represents a goal with progress tracking.",
+      "properties": {
+        "id": { "type": "string", "description": "Unique identifier for the goal." },
+        "title": { "type": "string", "description": "The title or description of the goal." },
+        "currentValue": { "type": "number", "description": "The current progress value of the goal." },
+        "targetValue": { "type": "number", "description": "The target value to complete the goal." },
+        "unit": { "type": "string", "description": "The unit of measurement for the values (e.g., 'R$', 'dias')." },
+        "completed": { "type": "boolean", "description": "Whether the goal has been achieved." }
+      },
+      "required": ["id", "title", "currentValue", "targetValue", "completed"]
     }
   },
   "auth": {
@@ -185,8 +199,23 @@
             }
           ]
         }
+      },
+      {
+        "path": "metas/{metaId}",
+        "definition": {
+          "entityName": "Meta",
+          "schema": { "$ref": "#/backend/entities/Meta" },
+          "description": "Stores user-defined goals with progress tracking.",
+          "params": [
+            {
+              "name": "metaId",
+              "description": "Unique identifier for the goal document."
+            }
+          ]
+        }
       }
     ],
-    "reasoning": "The Firestore data structure is designed for a multi-purpose internal dashboard. It includes collections for financial operations (`operacoesSocios`), task management (`tarefas`), creative asset tracking (`criativos`), and general notes (`anotacoes`). The structure for each is a flat collection to maintain simplicity and ease of querying, as there is no complex, user-specific ownership of data. All authenticated users are treated as trusted partners with equal access to create, read, and modify data within these collections. This approach supports the collaborative nature of the dashboard."
+    "reasoning": "The Firestore data structure is designed for a multi-purpose internal dashboard. It includes collections for financial operations (`operacoesSocios`), task management (`tarefas`), creative asset tracking (`criativos`), general notes (`anotacoes`), and goal tracking (`metas`). The structure for each is a flat collection to maintain simplicity and ease of querying, as there is no complex, user-specific ownership of data. All authenticated users are treated as trusted partners with equal access to create, read, and modify data within these collections. This approach supports the collaborative nature of the dashboard."
   }
 }
+    
