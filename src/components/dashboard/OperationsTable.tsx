@@ -6,7 +6,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow, TableFoo
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { PlusCircle, MoreHorizontal } from 'lucide-react';
+import { PlusCircle, MoreHorizontal, BarChart2 } from 'lucide-react';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import {
@@ -20,8 +20,9 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import OperationForm from './OperationForm';
+import AnalyticsModal from './AnalyticsModal';
 import { addDocumentNonBlocking, updateDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 import { collection, doc, Timestamp } from 'firebase/firestore';
 import { useFirestore, useUser } from '@/firebase';
@@ -54,7 +55,8 @@ const OperationsTable = ({
   searchTerm,
   setSearchTerm,
 }: OperationsTableProps) => {
-  const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [isFormOpen, setIsFormOpen] = useState(false);
+  const [isAnalyticsOpen, setIsAnalyticsOpen] = useState(false);
   const firestore = useFirestore();
   const { user } = useUser();
   const { play } = useSound();
@@ -85,24 +87,24 @@ const OperationsTable = ({
       addDocumentNonBlocking(operacoesRef, operation);
     }
     
-    handleDialogChange(false);
+    handleFormDialogChange(false);
   };
 
   const handleEdit = (op: Operacao) => {
     setEditingOperation(op);
-    setIsDialogOpen(true);
+    setIsFormOpen(true);
   };
 
   const handleOpenNew = () => {
     setEditingOperation(null);
-    setIsDialogOpen(true);
+    setIsFormOpen(true);
   }
 
-  const handleDialogChange = (open: boolean) => {
+  const handleFormDialogChange = (open: boolean) => {
     if (!open) {
       setEditingOperation(null);
     }
-    setIsDialogOpen(open);
+    setIsFormOpen(open);
   }
 
 
@@ -138,7 +140,16 @@ const OperationsTable = ({
               onChange={(e) => setSearchTerm(e.target.value)}
               className="w-full sm:w-[250px]"
             />
-             <Dialog open={isDialogOpen} onOpenChange={handleDialogChange}>
+            <Button variant="outline" onClick={() => setIsAnalyticsOpen(true)}>
+                <BarChart2 className="mr-2 h-4 w-4" /> Ver Gráficos
+            </Button>
+            <Dialog open={isAnalyticsOpen} onOpenChange={setIsAnalyticsOpen}>
+                <DialogContent className="max-w-4xl p-0">
+                    <AnalyticsModal operacoes={operacoes} />
+                </DialogContent>
+            </Dialog>
+
+             <Dialog open={isFormOpen} onOpenChange={handleFormDialogChange}>
                 <Button onClick={handleOpenNew}>
                   <PlusCircle className="mr-2 h-4 w-4" /> Novo Lançamento
                 </Button>
@@ -149,7 +160,7 @@ const OperationsTable = ({
                     {editingOperation ? 'Ajuste os dados da operação.' : 'Preencha os dados da operação para calcular a divisão.'}
                   </DialogDescription>
                 </DialogHeader>
-                <OperationForm onSave={handleSaveOperation} onClose={() => handleDialogChange(false)} existingOperation={editingOperation} />
+                <OperationForm onSave={handleSaveOperation} onClose={() => handleFormDialogChange(false)} existingOperation={editingOperation} />
               </DialogContent>
             </Dialog>
           </div>
@@ -254,3 +265,5 @@ const OperationsTable = ({
 };
 
 export default OperationsTable;
+
+    
