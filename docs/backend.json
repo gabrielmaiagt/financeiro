@@ -159,6 +159,18 @@
         "createdAt": { "type": "string", "format": "date-time", "description": "The date the insight was created." }
       },
       "required": ["id", "title", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "type": "object",
+      "description": "Represents a user profile for a partner.",
+      "properties": {
+        "id": { "type": "string", "description": "Unique identifier for the profile, usually the auth UID." },
+        "name": { "type": "string", "description": "The name of the partner." },
+        "role": { "type": "string", "description": "The partner's role or title in the team." },
+        "photoUrl": { "type": "string", "format": "uri", "description": "URL of the partner's profile picture." }
+      },
+      "required": ["id", "name", "role", "photoUrl"]
     }
   },
   "auth": {
@@ -268,8 +280,22 @@
             }
           ]
         }
+      },
+      {
+        "path": "perfis/{perfilId}",
+        "definition": {
+          "entityName": "UserProfile",
+          "schema": { "$ref": "#/backend/entities/UserProfile" },
+          "description": "Stores user profile information for each partner.",
+          "params": [
+            {
+              "name": "perfilId",
+              "description": "Unique identifier for the user profile document."
+            }
+          ]
+        }
       }
     ],
-    "reasoning": "The Firestore data structure is designed for a multi-purpose internal dashboard. It includes collections for financial operations (`operacoesSocios`), task management (`tarefas`), creative asset tracking (`criativos`), general notes (`anotacoes`), goal tracking (`metas`), scaled offers (`ofertasEscaladas`), and insights (`insights`). The structure for each is a flat collection to maintain simplicity and ease of querying, as there is no complex, user-specific ownership of data. All authenticated users are treated as trusted partners with equal access to create, read, and modify data within these collections. This approach supports the collaborative nature of the dashboard."
+    "reasoning": "The Firestore data structure is designed for a multi-purpose internal dashboard. It includes collections for financial operations (`operacoesSocios`), task management (`tarefas`), creative asset tracking (`criativos`), general notes (`anotacoes`), goal tracking (`metas`), scaled offers (`ofertasEscaladas`), insights (`insights`), and user profiles (`perfis`). The structure for each is a flat collection to maintain simplicity and ease of querying. All authenticated users are treated as trusted partners with equal access to create, read, and modify data within these collections, supporting the collaborative nature of the dashboard."
   }
 }

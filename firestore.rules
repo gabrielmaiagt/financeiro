@@ -118,5 +118,13 @@ service cloud.firestore {
       allow get, list: if true;
       allow create, update, delete: if isSignedIn();
     }
+    
+    /**
+     * @description Manages user profiles.
+     */
+    match /perfis/{perfilId} {
+      allow get, list: if true;
+      allow create, update, delete: if isSignedIn();
+    }
   }
 }
