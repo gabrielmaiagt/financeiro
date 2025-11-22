@@ -1,14 +1,16 @@
 'use client';
-import { Task, Urgency } from './TasksBoard';
+import { Task, Urgency, TaskStatus } from './TasksBoard';
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from '@/components/ui/dropdown-menu';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuSub, DropdownMenuSubTrigger, DropdownMenuSubContent, DropdownMenuPortal } from '@/components/ui/dropdown-menu';
 import { Button } from '@/components/ui/button';
 import { MoreHorizontal, Calendar, AlertTriangle } from 'lucide-react';
 
 interface TaskCardProps {
   task: Task;
+  onStatusChange: (newStatus: TaskStatus) => void;
+  onDelete: () => void;
 }
 
 const urgencyColors: Record<Urgency, string> = {
@@ -22,7 +24,11 @@ const getInitials = (name: string) => {
     return name.split(' ').map(n => n[0]).join('');
 }
 
-const TaskCard = ({ task }: TaskCardProps) => {
+const allStatuses: TaskStatus[] = ['A Fazer', 'Em Progresso', 'Concluído'];
+
+const TaskCard = ({ task, onStatusChange, onDelete }: TaskCardProps) => {
+  const otherStatuses = allStatuses.filter(s => s !== task.status);
+  
   return (
     <Card className="bg-neutral-900/50 border-neutral-800 hover:border-primary/50 transition-colors">
       <CardHeader className="p-4 flex-row justify-between items-start">
@@ -40,8 +46,20 @@ const TaskCard = ({ task }: TaskCardProps) => {
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
-            <DropdownMenuItem>Editar</DropdownMenuItem>
-            <DropdownMenuItem className="text-destructive">Excluir</DropdownMenuItem>
+             <DropdownMenuSub>
+              <DropdownMenuSubTrigger>Mover para</DropdownMenuSubTrigger>
+              <DropdownMenuPortal>
+                <DropdownMenuSubContent>
+                  {otherStatuses.map(status => (
+                    <DropdownMenuItem key={status} onSelect={() => onStatusChange(status)}>
+                      {status}
+                    </DropdownMenuItem>
+                  ))}
+                </DropdownMenuSubContent>
+              </DropdownMenuPortal>
+            </DropdownMenuSub>
+            <DropdownMenuItem disabled>Editar</DropdownMenuItem>
+            <DropdownMenuItem className="text-destructive" onClick={onDelete}>Excluir</DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       </CardHeader>

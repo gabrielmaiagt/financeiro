@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useFirestore, useCollection } from '@/firebase';
 import { collection, doc, query, updateDoc } from 'firebase/firestore';
 import { useMemoFirebase } from '@/firebase/provider';
@@ -9,7 +9,17 @@ import { Button } from '@/components/ui/button';
 import { PlusCircle } from 'lucide-react';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription, SheetTrigger } from '@/components/ui/sheet';
 import TaskForm from './TaskForm';
-import { addDocumentNonBlocking } from '@/firebase/non-blocking-updates';
+import { addDocumentNonBlocking, deleteDocumentNonBlocking } from '@/firebase/non-blocking-updates';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 
 export type Urgency = 'Baixa' | 'Média' | 'Alta' | 'Crítica';
 export type TaskStatus = 'A Fazer' | 'Em Progresso' | 'Concluído';
@@ -29,6 +39,7 @@ const columnOrder: TaskStatus[] = ['A Fazer', 'Em Progresso', 'Concluído'];
 const TasksBoard = () => {
   const firestore = useFirestore();
   const [isSheetOpen, setIsSheetOpen] = useState(false);
+  const [itemToDelete, setItemToDelete] = useState<string | null>(null);
 
   const tasksQuery = useMemoFirebase(
     () => (firestore ? query(collection(firestore, 'tarefas')) : null),
@@ -48,6 +59,11 @@ const TasksBoard = () => {
     if (!firestore) return;
     const taskRef = doc(firestore, 'tarefas', taskId);
     updateDoc(taskRef, { status: newStatus });
+  };
+  
+  const handleDeleteTask = (taskId: string) => {
+    if (!firestore) return;
+    deleteDocumentNonBlocking(doc(firestore, 'tarefas', taskId));
   };
 
 
@@ -84,9 +100,30 @@ const TasksBoard = () => {
             status={status}
             tasks={tasks?.filter((task) => task.status === status) || []}
             onStatusChange={handleStatusChange}
+            onDeleteTask={(taskId) => setItemToDelete(taskId)}
           />
         ))}
       </div>
+      
+      <AlertDialog open={!!itemToDelete} onOpenChange={(isOpen) => !isOpen && setItemToDelete(null)}>
+            <AlertDialogContent>
+                <AlertDialogHeader>
+                <AlertDialogTitle>Você tem certeza?</AlertDialogTitle>
+                <AlertDialogDescription>
+                    Essa ação não pode ser desfeita e excluirá permanentemente esta tarefa.
+                </AlertDialogDescription>
+                </AlertDialogHeader>
+                <AlertDialogFooter>
+                <AlertDialogCancel onClick={() => setItemToDelete(null)}>Cancelar</AlertDialogCancel>
+                <AlertDialogAction onClick={() => {
+                    if (itemToDelete) {
+                        handleDeleteTask(itemToDelete);
+                    }
+                    setItemToDelete(null);
+                }} className="bg-red-600 hover:bg-red-700">Excluir</AlertDialogAction>
+                </AlertDialogFooter>
+            </AlertDialogContent>
+        </AlertDialog>
     </div>
   );
 };

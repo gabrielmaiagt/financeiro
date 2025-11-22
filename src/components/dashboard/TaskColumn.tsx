@@ -7,9 +7,10 @@ interface TaskColumnProps {
   status: TaskStatus;
   tasks: Task[];
   onStatusChange: (taskId: string, newStatus: TaskStatus) => void;
+  onDeleteTask: (taskId: string) => void;
 }
 
-const TaskColumn = ({ status, tasks }: TaskColumnProps) => {
+const TaskColumn = ({ status, tasks, onStatusChange, onDeleteTask }: TaskColumnProps) => {
   return (
     <Card className="border-neutral-800 bg-transparent h-full">
       <CardHeader>
@@ -22,7 +23,12 @@ const TaskColumn = ({ status, tasks }: TaskColumnProps) => {
       </CardHeader>
       <CardContent className="flex flex-col gap-4 min-h-[300px]">
         {tasks.map((task) => (
-          <TaskCard key={task.id} task={task} />
+          <TaskCard 
+            key={task.id} 
+            task={task} 
+            onStatusChange={(newStatus) => onStatusChange(task.id, newStatus)}
+            onDelete={() => onDeleteTask(task.id)}
+          />
         ))}
       </CardContent>
     </Card>
