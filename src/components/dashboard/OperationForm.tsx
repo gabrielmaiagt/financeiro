@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useEffect } from 'react';
+import { useMemo } from 'react';
 import { useForm, Controller } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
@@ -18,7 +18,7 @@ import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { useToast } from '@/hooks/use-toast';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { DialogFooter } from '@/components/ui/dialog';
+import { DialogFooter, DialogClose } from '@/components/ui/dialog';
 import type { Operacao } from '@/app/page';
 
 const formSchema = z.object({
@@ -50,6 +50,26 @@ const formatCurrency = (value: number) => {
 
 const OperationForm = ({ onSave, onClose, existingOperation }: OperationFormProps) => {
   const { toast } = useToast();
+  
+  const defaultValues = useMemo(() => {
+    if (existingOperation) {
+      return {
+        ...existingOperation,
+        data: existingOperation.data.toDate(),
+      };
+    }
+    return {
+      data: new Date(),
+      descricao: '',
+      faturamentoLiquido: 0,
+      gastoAnuncio: 0,
+      taxaGateway: 4.0,
+      percentualCabral: 65,
+      percentualBiel: 25,
+      percentualSoares: 10,
+    };
+  }, [existingOperation]);
+
   const {
     control,
     handleSubmit,
@@ -58,27 +78,8 @@ const OperationForm = ({ onSave, onClose, existingOperation }: OperationFormProp
     formState: { errors },
   } = useForm<FormData>({
     resolver: zodResolver(formSchema),
+    defaultValues,
   });
-
-  useEffect(() => {
-    if (existingOperation) {
-      reset({
-        ...existingOperation,
-        data: existingOperation.data.toDate(),
-      });
-    } else {
-      reset({
-        data: new Date(),
-        descricao: '',
-        faturamentoLiquido: 0,
-        gastoAnuncio: 0,
-        taxaGateway: 4.0,
-        percentualCabral: 65,
-        percentualBiel: 25,
-        percentualSoares: 10,
-      });
-    }
-  }, [existingOperation, reset]);
 
   const [faturamentoLiquido, gastoAnuncio, taxaGateway, percentualCabral, percentualBiel, percentualSoares] = watch([
     'faturamentoLiquido',
@@ -280,7 +281,9 @@ const OperationForm = ({ onSave, onClose, existingOperation }: OperationFormProp
         </div>
       </ScrollArea>
       <DialogFooter className="p-6 pt-0 sm:justify-end border-t mt-auto">
-        <Button type="button" variant="outline" onClick={onClose}>Cancelar</Button>
+        <DialogClose asChild>
+            <Button type="button" variant="outline" onClick={onClose}>Cancelar</Button>
+        </DialogClose>
         <Button type="submit">
           {existingOperation ? 'Atualizar Lançamento' : 'Salvar Lançamento'}
         </Button>
