@@ -30,7 +30,8 @@ export const metadata: Metadata = {
     telephone: false,
   },
   icons: {
-    icon: "https://i.postimg.cc/pXNP3jg0/logo-pix-icone-1024.png",
+    icon: "/favicon.ico",
+    apple: "/icon-192x192.png",
   },
 };
 
