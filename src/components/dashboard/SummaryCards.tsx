@@ -1,8 +1,10 @@
 'use client';
 
 import { Operacao } from '@/app/page';
-import StatCard from '@/components/ui/stat-card';
 import { useMemo } from 'react';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { DollarSign, TrendingDown, TrendingUp, PiggyBank, Briefcase, User } from 'lucide-react';
+
 
 const formatCurrency = (value: number) => {
   return new Intl.NumberFormat('pt-BR', {
@@ -10,6 +12,18 @@ const formatCurrency = (value: number) => {
     currency: 'BRL',
   }).format(value);
 };
+
+const MetricCard = ({ title, value, icon: Icon }: { title: string, value: string, icon: React.ElementType }) => (
+    <Card className="bg-neutral-900/50 border-neutral-800 w-full">
+        <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle className="text-sm font-medium text-neutral-400">{title}</CardTitle>
+            <Icon className="h-4 w-4 text-muted-foreground" />
+        </CardHeader>
+        <CardContent>
+            <div className="text-2xl font-bold">{value}</div>
+        </CardContent>
+    </Card>
+);
 
 
 const SummaryCards = ({ operacoes }: { operacoes: Operacao[] }) => {
@@ -36,30 +50,36 @@ const SummaryCards = ({ operacoes }: { operacoes: Operacao[] }) => {
   }, [operacoes]);
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      <StatCard
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      <MetricCard
+        title="Total Faturado (Líquido)"
         value={formatCurrency(totals.faturamentoLiquido)}
-        label="Total Faturado (Líquido)"
+        icon={DollarSign}
       />
-      <StatCard
+      <MetricCard
+        title="Total Gasto em Anúncios"
         value={formatCurrency(totals.gastoAnuncio)}
-        label="Total Gasto em Anúncios"
+        icon={TrendingDown}
       />
-       <StatCard
+       <MetricCard
+        title="Lucro Líquido Total"
         value={formatCurrency(totals.lucroLiquido)}
-        label="Lucro Líquido Total"
+        icon={TrendingUp}
       />
-       <StatCard
+       <MetricCard
+        title="Cabral – Total a Receber"
         value={formatCurrency(totals.totalCabral)}
-        label="Cabral – Total a Receber"
+        icon={Briefcase}
       />
-       <StatCard
+       <MetricCard
+        title="Biel – Lucro Total"
         value={formatCurrency(totals.valorBiel)}
-        label="Biel – Lucro Total"
+        icon={User}
       />
-       <StatCard
+       <MetricCard
+        title="Soares – Lucro Total"
         value={formatCurrency(totals.valorSoares)}
-        label="Soares – Lucro Total"
+        icon={User}
       />
     </div>
   );
