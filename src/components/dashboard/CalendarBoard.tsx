@@ -20,34 +20,37 @@ const urgencyColors: Record<Urgency, string> = {
 
 const DayWithTasks = ({ date, tasks }: { date: Date, tasks: Task[] }) => {
     if (tasks.length === 0) {
-        return <div>{format(date, 'd')}</div>;
+        return <div className="p-1 h-full w-full">{format(date, 'd')}</div>;
     }
 
     return (
         <Popover>
             <PopoverTrigger asChild>
-                <div className="w-full h-full flex flex-col items-center justify-start cursor-pointer">
+                <div className="w-full h-full flex flex-col items-center justify-start cursor-pointer p-1 rounded-md hover:bg-accent/80 transition-colors">
                     <span>{format(date, 'd')}</span>
                     <div className="flex flex-wrap gap-1 justify-center mt-1">
                         {tasks.slice(0, 3).map(task => (
                              <div key={task.id} className={`w-1.5 h-1.5 rounded-full ${urgencyColors[task.urgency].split(' ')[0]}`}></div>
                         ))}
+                         {tasks.length > 3 && <span className="text-xs text-muted-foreground">+...</span>}
                     </div>
                 </div>
             </PopoverTrigger>
             <PopoverContent className="w-80">
                 <div className="grid gap-4">
                     <div className="space-y-2">
-                        <h4 className="font-medium leading-none">Tarefas para {format(date, 'dd/MM/yyyy')}</h4>
+                        <h4 className="font-medium leading-none">Tarefas para {format(date, "EEEE, dd 'de' MMMM", { locale: ptBR })}</h4>
                     </div>
-                    <div className="grid gap-2">
+                    <div className="grid gap-4 max-h-60 overflow-y-auto">
                         {tasks.map(task => (
-                            <div key={task.id} className="grid grid-cols-[25px_1fr] items-start pb-2 last:pb-0 last:border-b-0 border-b border-neutral-800">
+                            <div key={task.id} className="grid grid-cols-[25px_1fr] items-start pb-4 last:pb-0 last:border-b-0 border-b border-neutral-800">
                                 <span className="flex h-2 w-2 translate-y-1 rounded-full bg-primary" />
-                                <div className="grid gap-1">
+                                <div className="grid gap-1.5">
                                     <p className="text-sm font-medium leading-none">{task.title}</p>
-                                    <p className="text-sm text-muted-foreground">Responsável: {task.assignee}</p>
-                                    <Badge variant="outline" className={`${urgencyColors[task.urgency]}`}>{task.urgency}</Badge>
+                                    <div className="flex items-center gap-4">
+                                        <p className="text-sm text-muted-foreground">Responsável: {task.assignee}</p>
+                                        <Badge variant="outline" className={`${urgencyColors[task.urgency]}`}>{task.urgency}</Badge>
+                                    </div>
                                 </div>
                             </div>
                         ))}
@@ -89,7 +92,9 @@ const CalendarBoard = () => {
 
 
     if (isLoading) {
-        return <div>Carregando calendário...</div>;
+        return <div className="flex justify-center items-center h-64">
+            <p className="text-muted-foreground">Carregando calendário...</p>
+        </div>;
     }
 
     return (
@@ -100,22 +105,22 @@ const CalendarBoard = () => {
             <CardContent>
                 <Calendar
                     mode="single"
-                    selected={new Date()}
-                    onMonthChange={setMonth}
                     month={month}
+                    onMonthChange={setMonth}
                     locale={ptBR}
                     className="p-0"
                     classNames={{
                         months: "flex flex-col sm:flex-row space-y-4 sm:space-x-4 sm:space-y-0",
                         month: "space-y-4 w-full",
+                        caption_label: "text-lg font-bold",
                         table: "w-full border-collapse space-y-1",
                         head_row: "flex",
                         head_cell: "text-muted-foreground rounded-md w-full font-normal text-[0.8rem]",
                         row: "flex w-full mt-2",
-                        cell: "h-24 w-full text-center text-sm p-1 relative [&:has([aria-selected].day-range-end)]:rounded-r-md [&:has([aria-selected].day-outside)]:bg-accent/50 first:[&:has([aria-selected])]:rounded-l-md last:[&:has([aria-selected])]:rounded-r-md focus-within:relative focus-within:z-20",
+                        cell: "h-28 w-full text-left text-sm p-0 relative [&:has([aria-selected].day-range-end)]:rounded-r-md [&:has([aria-selected].day-outside)]:bg-accent/50 first:[&:has([aria-selected])]:rounded-l-md last:[&:has([aria-selected])]:rounded-r-md focus-within:relative focus-within:z-20",
                         day: "h-full w-full p-0 font-normal aria-selected:opacity-100",
                         day_selected: "bg-accent text-accent-foreground",
-                        day_today: "bg-accent/50 text-accent-foreground rounded-md",
+                        day_today: "bg-primary/20 text-primary-foreground",
                         day_outside: "text-muted-foreground opacity-50",
                     }}
                     components={{
