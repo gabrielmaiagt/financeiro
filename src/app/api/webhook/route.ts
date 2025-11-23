@@ -1,6 +1,8 @@
 import { NextResponse } from 'next/server';
 import { initializeFirebase } from '@/firebase/server-admin'; // Usando o Admin SDK
 import { Timestamp } from 'firebase-admin/firestore';
+import { sendPushNotification } from '@/lib/notifications';
+
 
 const formatCurrency = (value: number | null | undefined) => {
   if (value === null || value === undefined) return 'valor não informado';
@@ -9,24 +11,6 @@ const formatCurrency = (value: number | null | undefined) => {
     currency: 'BRL',
   }).format(value);
 };
-
-async function sendPushNotification(message: string, title: string) {
-    // We don't have access to the full request URL here, so we assume the base URL
-    // In a real production scenario, this should come from an environment variable
-    const pushApiUrl = process.env.NODE_ENV === 'production' 
-        ? `${process.env.NEXT_PUBLIC_BASE_URL}/api/send-push` 
-        : 'http://localhost:9002/api/send-push';
-
-    try {
-        await fetch(pushApiUrl, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ message, title }),
-        });
-    } catch (error) {
-        console.error("Failed to call send-push API from webhook:", error);
-    }
-}
 
 
 /**
@@ -88,7 +72,7 @@ export async function POST(request: Request) {
     
     // --- SEND PUSH NOTIFICATION ---
     // We call this without awaiting to not block the response to the webhook provider
-    sendPushNotification(notificationMessage, notificationTitle);
+    sendPushNotification(notificationMessage, notificationTitle, '/vendas');
     // --- END PUSH NOTIFICATION ---
 
     // Return a success response

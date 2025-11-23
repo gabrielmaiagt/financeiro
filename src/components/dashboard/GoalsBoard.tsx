@@ -25,6 +25,7 @@ import {
 import Confetti from '@/components/ui/Confetti';
 import { useSound } from '@/hooks/use-sound';
 import { UserProfile } from './ProfileCard';
+import { sendPushNotification } from '@/lib/notifications';
 
 
 export interface Meta {
@@ -36,20 +37,6 @@ export interface Meta {
   completed: boolean;
   proofImageUrls?: string[];
 }
-
-const sendPushNotification = async (message: string, title: string) => {
-    try {
-        await fetch('/api/send-push', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({ message, title }),
-        });
-    } catch (error) {
-        console.error("Failed to send push notification:", error);
-    }
-};
 
 const GoalsBoard = () => {
   const firestore = useFirestore();
@@ -117,7 +104,7 @@ const GoalsBoard = () => {
               });
               
               // Send push notification
-              sendPushNotification(notificationMessage, notificationTitle);
+              sendPushNotification(notificationMessage, notificationTitle, '/metas');
           }
           await updateDoc(goalRef, { currentValue: newCurrentValue, completed: isNowCompleted });
       }

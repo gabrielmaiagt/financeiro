@@ -27,6 +27,7 @@ import { arrayMove, SortableContext, sortableKeyboardCoordinates } from '@dnd-ki
 import TaskCard from './TaskCard';
 import { useSound } from '@/hooks/use-sound';
 import TaskLeaderboard from './TaskLeaderboard';
+import { sendPushNotification } from '@/lib/notifications';
 
 
 export type Urgency = 'Baixa' | 'Média' | 'Alta' | 'Crítica';
@@ -43,20 +44,6 @@ export interface Task {
   dueDate?: string;
   order: number;
 }
-
-const sendPushNotification = async (message: string, title: string) => {
-    try {
-        await fetch('/api/send-push', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({ message, title }),
-        });
-    } catch (error) {
-        console.error("Failed to send push notification:", error);
-    }
-};
 
 const columnOrder: TaskStatus[] = ['A Fazer', 'Em Progresso', 'Concluído'];
 const assignees: Assignee[] = ['Cabral', 'Biel', 'Soares', 'Geral'];
@@ -160,7 +147,7 @@ const TasksBoard = () => {
       });
 
       // Send push notification
-      sendPushNotification(notificationMessage, notificationTitle);
+      sendPushNotification(notificationMessage, notificationTitle, '/tarefas');
     }
 
     const tasksInNewColumn = tasks.filter(t => t.status === newStatus && t.assignee === taskToMove.assignee);

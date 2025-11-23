@@ -32,6 +32,7 @@ import { useCollection } from '@/firebase';
 import { useMemoFirebase } from '@/firebase/provider';
 import { cn } from '@/lib/utils';
 import { usePrivacy } from '@/providers/PrivacyProvider';
+import { sendPushNotification } from '@/lib/notifications';
 
 interface OperationsTableProps {
   operacoes: Operacao[];
@@ -46,20 +47,6 @@ const formatCurrency = (value: number) => {
     style: 'currency',
     currency: 'BRL',
   }).format(value);
-};
-
-const sendPushNotification = async (message: string, title: string) => {
-    try {
-        await fetch('/api/send-push', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({ message, title }),
-        });
-    } catch (error) {
-        console.error("Failed to send push notification:", error);
-    }
 };
 
 const RECORD_FATURAMENTO = 828.40;
@@ -107,7 +94,7 @@ const OperationsTable = ({
         });
 
         // Send push notification
-        sendPushNotification(notificationMessage, notificationTitle);
+        sendPushNotification(notificationMessage, notificationTitle, '/');
     }
 
     if (editingOperation) {
