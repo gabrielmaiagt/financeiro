@@ -253,6 +253,20 @@
         "createdAt": { "type": "string", "format": "date-time", "description": "The date the login was added." }
       },
       "required": ["id", "title", "username", "password", "createdAt"]
+    },
+    "Venda": {
+      "title": "Venda",
+      "type": "object",
+      "description": "Represents a sale event received from a webhook.",
+      "properties": {
+        "id": { "type": "string", "description": "Unique identifier for the sale event." },
+        "status": { "type": "string", "description": "Status of the sale (e.g., 'pix gerado', 'pix pago')." },
+        "customerName": { "type": "string", "description": "Name of the customer." },
+        "value": { "type": "number", "description": "Value of the sale." },
+        "receivedAt": { "type": "string", "format": "date-time", "description": "Timestamp when the webhook was received." },
+        "payload": { "type": "object", "description": "The full, raw payload from the webhook." }
+      },
+      "required": ["id", "status", "receivedAt", "payload"]
     }
   },
   "auth": {
@@ -436,8 +450,25 @@
             }
           ]
         }
+      },
+      {
+        "path": "vendas/{vendaId}",
+        "definition": {
+          "entityName": "Venda",
+          "schema": {
+            "$ref": "#/backend/entities/Venda"
+          },
+          "description": "Stores sales events received from webhooks.",
+          "params": [
+            {
+              "name": "vendaId",
+              "description": "Unique identifier for the sale document."
+            }
+          ]
+        }
       }
     ],
     "reasoning": "The Firestore data structure is designed for a multi-purpose internal dashboard. It includes collections for financial operations (`operacoesSocios`), task management (`tarefas`), creative asset tracking (`criativos`), general notes (`anotacoes`), goal tracking (`metas`), scaled offers (`ofertasEscaladas`), insights (`insights`), user profiles (`perfis`), expenses (`despesas`), and a new collection for service credentials (`logins`). The structure for each is a flat collection to maintain simplicity and ease of querying. All authenticated users are treated as trusted partners with equal access to create, read, and modify data within these collections, supporting the collaborative nature of the dashboard."
   }
 }
+    

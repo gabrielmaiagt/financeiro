@@ -24,6 +24,7 @@ import QuotesBoard from '@/components/dashboard/QuotesBoard';
 import ExpensesBoard from '@/components/dashboard/ExpensesBoard';
 import LoginsBoard from '@/components/dashboard/LoginsBoard';
 import CalendarBoard from '@/components/dashboard/CalendarBoard';
+import VendasBoard from '@/components/dashboard/VendasBoard';
 import { DateRangePicker } from '@/components/ui/date-range-picker';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -189,6 +190,7 @@ export default function Home() {
           <div className="flex justify-between items-center mb-4 flex-wrap gap-4">
               <TabsList className="h-auto flex-wrap justify-start">
                   <TabsTrigger value="lancamentos">Lançamentos</TabsTrigger>
+                  <TabsTrigger value="vendas">Vendas</TabsTrigger>
                   <TabsTrigger value="despesas">Despesas</TabsTrigger>
                   <TabsTrigger value="tarefas">Tarefas</TabsTrigger>
                   <TabsTrigger value="calendario">Calendário</TabsTrigger>
@@ -222,7 +224,10 @@ export default function Home() {
                   />
               </div>
           </TabsContent>
-          
+
+          <TabsContent value="vendas">
+            <VendasBoard />
+          </TabsContent>
           <TabsContent value="despesas">
             <ExpensesBoard />
           </TabsContent>
@@ -260,3 +265,5 @@ export default function Home() {
     </div>
   );
 }
+
+    

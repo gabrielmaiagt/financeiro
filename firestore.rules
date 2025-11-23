@@ -18,6 +18,7 @@
  * - /ofertasEscaladas/{ofertaId}: Contains scaled offer links.
  * - /despesas/{despesaId}: Contains business expenses.
  * - /logins/{loginId}: Contains service login credentials.
+ * - /vendas/{vendaId}: Contains sales events from webhooks.
  *
  * ## Key Security Decisions
  * - **Public Read Access**: Anyone with access to the application can read all
@@ -161,5 +162,19 @@ service cloud.firestore {
       allow get, list: if true;
       allow create, update, delete: if isSignedIn();
     }
+
+     /**
+     * @description Manages sales events from webhooks.
+     * Allow public writes for the webhook, but only authenticated reads.
+     */
+    match /vendas/{vendaId} {
+      allow get, list: if isSignedIn();
+      // Allow create by anyone, as the webhook is unauthenticated.
+      // Restrict update/delete to authenticated users for data integrity.
+      allow create: if true;
+      allow update, delete: if isSignedIn();
+    }
   }
 }
+
+    
