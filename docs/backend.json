@@ -458,7 +458,7 @@
           "schema": {
             "$ref": "#/backend/entities/Venda"
           },
-          "description": "Stores sales events received from webhooks.",
+          "description": "Stores sales events from webhooks.",
           "params": [
             {
               "name": "vendaId",
@@ -471,4 +471,3 @@
     "reasoning": "The Firestore data structure is designed for a multi-purpose internal dashboard. It includes collections for financial operations (`operacoesSocios`), task management (`tarefas`), creative asset tracking (`criativos`), general notes (`anotacoes`), goal tracking (`metas`), scaled offers (`ofertasEscaladas`), insights (`insights`), user profiles (`perfis`), expenses (`despesas`), and a new collection for service credentials (`logins`). The structure for each is a flat collection to maintain simplicity and ease of querying. All authenticated users are treated as trusted partners with equal access to create, read, and modify data within these collections, supporting the collaborative nature of the dashboard."
   }
 }
-    
