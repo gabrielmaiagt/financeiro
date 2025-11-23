@@ -1,5 +1,19 @@
 {
   "entities": {
+    "ErrorLog": {
+      "title": "ErrorLog",
+      "type": "object",
+      "description": "Represents an error log entry for debugging.",
+      "properties": {
+        "id": { "type": "string", "description": "Unique identifier for the error log." },
+        "timestamp": { "type": "string", "format": "date-time", "description": "When the error occurred." },
+        "message": { "type": "string", "description": "The error message." },
+        "stack": { "type": "string", "description": "The stack trace of the error." },
+        "context": { "type": "string", "description": "The context where the error occurred (e.g., 'send-push-api')." },
+        "details": { "type": "object", "description": "Any other relevant details." }
+      },
+      "required": ["id", "timestamp", "message", "context"]
+    },
     "OperacaoSocios": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "title": "OperacaoSocios",
@@ -471,8 +485,26 @@
             }
           ]
         }
+      },
+      {
+        "path": "errorLogs/{logId}",
+        "definition": {
+          "entityName": "ErrorLog",
+          "schema": {
+            "$ref": "#/backend/entities/ErrorLog"
+          },
+          "description": "Stores error logs from both client and server for debugging.",
+          "params": [
+            {
+              "name": "logId",
+              "description": "Unique identifier for the error log document."
+            }
+          ]
+        }
       }
     ],
     "reasoning": "The Firestore data structure is designed for a multi-purpose internal dashboard. It includes collections for financial operations (`operacoesSocios`), task management (`tarefas`), creative asset tracking (`criativos`), general notes (`anotacoes`), goal tracking (`metas`), scaled offers (`ofertasEscaladas`), insights (`insights`), user profiles (`perfis`), expenses (`despesas`), and a new collection for service credentials (`logins`). The structure for each is a flat collection to maintain simplicity and ease of querying. All authenticated users are treated as trusted partners with equal access to create, read, and modify data within these collections, supporting the collaborative nature of the dashboard."
   }
 }
+
+    

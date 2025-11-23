@@ -2,10 +2,33 @@
 import { NextResponse } from 'next/server';
 import { initializeFirebase } from '@/firebase/server-admin'; // Usando o Admin SDK
 import type { Message } from 'firebase-admin/messaging';
+import { Timestamp } from 'firebase-admin/firestore';
+
+// Função para logar erros no Firestore
+async function logError(firestore: any, error: any, context: string, details?: any) {
+  try {
+    const errorLog = {
+      timestamp: Timestamp.now(),
+      message: error.message,
+      stack: error.stack,
+      context: context,
+      details: details || {},
+    };
+    await firestore.collection('errorLogs').add(errorLog);
+    console.error(`[${context}] Error logged to Firestore:`, error.message);
+  } catch (logErr) {
+    console.error(`[${context}] Failed to log error to Firestore:`, logErr);
+    console.error(`[${context}] Original error:`, error.message);
+  }
+}
 
 export async function POST(request: Request) {
+  let firestore: any;
   try {
-    const { firestore, messaging } = initializeFirebase();
+    const adminServices = initializeFirebase();
+    firestore = adminServices.firestore;
+    const messaging = adminServices.messaging;
+
     const { message, title, link = '/' } = await request.json();
 
     if (!message || !title) {
@@ -16,12 +39,12 @@ export async function POST(request: Request) {
     const profilesSnapshot = await firestore.collection("perfis").get();
     if (profilesSnapshot.empty) {
       console.log("No user profiles found to send notifications to.");
-      return NextResponse.json({ message: 'No user profiles found.' }, { status: 200 });
+      return NextResponse.json({ message: 'No user profiles found.' }, { status: 200, successCount: 0, failureCount: 0 });
     }
 
     // 2. Collect all unique FCM tokens
     const tokens: string[] = [];
-    profilesSnapshot.forEach((doc) => {
+    profilesSnapshot.forEach((doc: any) => {
       const user = doc.data();
       if (user.fcmTokens && Array.isArray(user.fcmTokens)) {
         user.fcmTokens.forEach((token: string) => {
@@ -34,12 +57,12 @@ export async function POST(request: Request) {
 
     if (tokens.length === 0) {
       console.log("No FCM tokens found across all profiles.");
-      return NextResponse.json({ message: 'No FCM tokens found to send notifications to.' }, { status: 200 });
+      return NextResponse.json({ message: 'No FCM tokens found to send notifications to.', successCount: 0, failureCount: 0 }, { status: 200 });
     }
 
     console.log(`Found ${tokens.length} tokens. Preparing to send push notifications.`);
 
-    // 3. Construct the push notification payload using the Admin SDK's type
+    // 3. Construct the push notification payload
     const payload: Message = {
       notification: {
         title: title,
@@ -53,12 +76,11 @@ export async function POST(request: Request) {
           link: link, 
         },
       },
-      tokens: tokens, // Use 'tokens' for multicast with the Admin SDK
+      tokens: tokens,
     };
 
     // 4. Send the message to all collected tokens
-    // The Admin SDK uses sendEachForMulticast for this
-    const response = await messaging.sendEachForMulticast(payload as any); // Cast because of some type mismatches in admin SDK
+    const response = await messaging.sendEachForMulticast(payload as any);
     console.log(`Successfully sent ${response.successCount} push notifications.`);
 
     if (response.failureCount > 0) {
@@ -68,9 +90,14 @@ export async function POST(request: Request) {
 
     return NextResponse.json({ message: 'Push notifications sent successfully!', successCount: response.successCount, failureCount: response.failureCount }, { status: 200 });
 
-  } catch (error) {
+  } catch (error: any) {
     console.error('Error sending push notifications:', error);
+    if(firestore) {
+        await logError(firestore, error, 'send-push-api', { body: await request.text() });
+    }
     const errorMessage = error instanceof Error ? error.message : 'Unknown error';
     return NextResponse.json({ message: 'Error sending push notifications.', error: errorMessage }, { status: 500 });
   }
 }
+
+    

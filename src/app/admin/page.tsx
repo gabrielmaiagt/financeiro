@@ -8,6 +8,9 @@ import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 import { Loader2, Send } from 'lucide-react';
 import Link from 'next/link';
+import ErrorLogViewer from '@/components/admin/ErrorLogViewer';
+import { Separator } from '@/components/ui/separator';
+
 
 export default function AdminPage() {
   const [title, setTitle] = useState('🔔 Notificação de Teste');
@@ -52,65 +55,76 @@ export default function AdminPage() {
   };
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen bg-background text-foreground p-4">
+    <div className="flex flex-col items-center min-h-screen bg-background text-foreground p-4 md:p-8">
         <div className="absolute top-0 left-0 w-full h-full bg-black -z-10">
          <div className="absolute inset-0 bg-radial-gradient(ellipse_at_center,rgba(20,20,20,1)_0%,rgba(0,0,0,1)_100%)"></div>
       </div>
-      <Card className="w-full max-w-lg">
-        <CardHeader>
-          <CardTitle>Painel de Teste de Notificações Push</CardTitle>
-          <CardDescription>
-            Use este painel para enviar uma mensagem de teste para todos os dispositivos que permitiram as notificações.
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-6">
-          <div className="space-y-2">
-            <Label htmlFor="title">Título da Notificação</Label>
-            <Input
-              id="title"
-              value={title}
-              onChange={(e) => setTitle(e.target.value)}
-              placeholder="Título da sua notificação"
-              disabled={isLoading}
-            />
-          </div>
-          <div className="space-y-2">
-            <Label htmlFor="message">Mensagem</Label>
-            <Input
-              id="message"
-              value={message}
-              onChange={(e) => setMessage(e.target.value)}
-              placeholder="Conteúdo da sua mensagem"
-              disabled={isLoading}
-            />
-          </div>
-           <div className="space-y-2">
-            <Label htmlFor="link">Link (Opcional)</Label>
-            <Input
-              id="link"
-              value={link}
-              onChange={(e) => setLink(e.target.value)}
-              placeholder="Ex: /tarefas"
-              disabled={isLoading}
-            />
-          </div>
-          <Button
-            onClick={handleSendNotification}
-            disabled={isLoading || !title || !message}
-            className="w-full"
-          >
-            {isLoading ? (
-              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-            ) : (
-              <Send className="mr-2 h-4 w-4" />
-            )}
-            Enviar Notificação
-          </Button>
-        </CardContent>
-      </Card>
-      <Button asChild variant="link" className="mt-4">
-          <Link href="/">Voltar ao Painel Principal</Link>
-      </Button>
+      <div className="w-full max-w-4xl space-y-8">
+        <Card className="w-full">
+            <CardHeader>
+            <CardTitle>Painel de Teste de Notificações Push</CardTitle>
+            <CardDescription>
+                Use este painel para enviar uma mensagem de teste para todos os dispositivos que permitiram as notificações.
+            </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-6">
+            <div className="space-y-2">
+                <Label htmlFor="title">Título da Notificação</Label>
+                <Input
+                id="title"
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+                placeholder="Título da sua notificação"
+                disabled={isLoading}
+                />
+            </div>
+            <div className="space-y-2">
+                <Label htmlFor="message">Mensagem</Label>
+                <Input
+                id="message"
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
+                placeholder="Conteúdo da sua mensagem"
+                disabled={isLoading}
+                />
+            </div>
+            <div className="space-y-2">
+                <Label htmlFor="link">Link (Opcional)</Label>
+                <Input
+                id="link"
+                value={link}
+                onChange={(e) => setLink(e.target.value)}
+                placeholder="Ex: /tarefas"
+                disabled={isLoading}
+                />
+            </div>
+            <Button
+                onClick={handleSendNotification}
+                disabled={isLoading || !title || !message}
+                className="w-full"
+            >
+                {isLoading ? (
+                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                ) : (
+                <Send className="mr-2 h-4 w-4" />
+                )}
+                Enviar Notificação
+            </Button>
+            </CardContent>
+        </Card>
+        
+        <Separator />
+        
+        <ErrorLogViewer />
+
+        <div className="text-center mt-8">
+            <Button asChild variant="link">
+                <Link href="/">Voltar ao Painel Principal</Link>
+            </Button>
+        </div>
+      </div>
     </div>
   );
 }
+
+    

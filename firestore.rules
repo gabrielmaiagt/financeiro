@@ -19,6 +19,7 @@
  * - /despesas/{despesaId}: Contains business expenses.
  * - /logins/{loginId}: Contains service login credentials.
  * - /vendas/{vendaId}: Contains sales events from webhooks.
+ * - /errorLogs/{logId}: Contains error logs for debugging.
  *
  * ## Key Security Decisions
  * - **Public Read Access**: Anyone with access to the application can read all
@@ -174,5 +175,15 @@ service cloud.firestore {
       allow create: if true;
       allow update, delete: if isSignedIn();
     }
+
+    /**
+     * @description Manages error logs for debugging.
+     */
+    match /errorLogs/{logId} {
+      allow get, list: if isSignedIn();
+      allow create, update, delete: if isSignedIn();
+    }
   }
 }
+
+    
