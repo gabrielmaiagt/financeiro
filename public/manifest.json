@@ -1,11 +1,6 @@
 {
   "name": "Painel Financeiro",
   "short_name": "Painel",
-  "description": "Divisão automática de lucro entre sócios.",
-  "start_url": "/",
-  "display": "standalone",
-  "background_color": "#18181b",
-  "theme_color": "#26224A",
   "icons": [
     {
       "src": "/icon-192x192.png",
@@ -13,19 +8,14 @@
       "type": "image/png"
     },
     {
-      "src": "/icon-256x256.png",
-      "sizes": "256x256",
-      "type": "image/png"
-    },
-    {
-      "src": "/icon-384x384.png",
-      "sizes": "384x384",
-      "type": "image/png"
-    },
-    {
       "src": "/icon-512x512.png",
       "sizes": "512x512",
       "type": "image/png"
     }
-  ]
+  ],
+  "theme_color": "#26224A",
+  "background_color": "#0A0A0A",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait"
 }
