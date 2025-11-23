@@ -10,9 +10,11 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { DialogFooter, DialogClose } from '@/components/ui/dialog';
 import { Assignee, Urgency, Task } from './TasksBoard';
+import { Textarea } from '../ui/textarea';
 
 const formSchema = z.object({
   title: z.string().min(1, 'O título é obrigatório.'),
+  description: z.string().optional(),
   assignee: z.enum(['Cabral', 'Biel', 'Soares', 'Geral'], { required_error: 'Selecione um responsável.' }),
   urgency: z.enum(['Baixa', 'Média', 'Alta', 'Crítica'], { required_error: 'Defina a urgência.' }),
   dueDate: z.string().optional(),
@@ -31,6 +33,7 @@ const TaskForm = ({ onSave, onClose, existingTask }: TaskFormProps) => {
     resolver: zodResolver(formSchema),
     defaultValues: {
         title: '',
+        description: '',
         assignee: undefined,
         urgency: 'Média',
         dueDate: '',
@@ -41,11 +44,13 @@ const TaskForm = ({ onSave, onClose, existingTask }: TaskFormProps) => {
     if (existingTask) {
       reset({
         ...existingTask,
+        description: existingTask.description || '',
         dueDate: existingTask.dueDate || '',
       });
     } else {
       reset({
         title: '',
+        description: '',
         assignee: undefined,
         urgency: 'Média',
         dueDate: '',
@@ -67,6 +72,11 @@ const TaskForm = ({ onSave, onClose, existingTask }: TaskFormProps) => {
             <Label htmlFor="title">Título da Tarefa</Label>
             <Controller name="title" control={control} render={({ field }) => <Input id="title" {...field} />} />
             {errors.title && <p className="text-sm text-red-500">{errors.title.message}</p>}
+          </div>
+
+          <div className="space-y-2">
+            <Label htmlFor="description">Descrição (Opcional)</Label>
+            <Controller name="description" control={control} render={({ field }) => <Textarea id="description" placeholder="Adicione mais detalhes sobre a tarefa..." {...field} />} />
           </div>
 
           <div className="grid grid-cols-2 gap-4">

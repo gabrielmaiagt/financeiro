@@ -36,6 +36,7 @@ export type Assignee = 'Cabral' | 'Biel' | 'Soares' | 'Geral';
 export interface Task {
   id: string;
   title: string;
+  description?: string;
   assignee: Assignee;
   urgency: Urgency;
   status: TaskStatus;
