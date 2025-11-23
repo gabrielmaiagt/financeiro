@@ -6,7 +6,7 @@ import { useToast } from '@/hooks/use-toast';
 import { doc, updateDoc, arrayUnion, getFirestore, collection, getDocs, query, where } from 'firebase/firestore';
 import { getAuth } from 'firebase/auth';
 
-const VAPID_KEY = 'BDrkF0c2p8I32r-k_3sZ8z-Q8yY4c8n8z-Q8yY4c8n8z-Q8yY4c8n8z-Q8yY4c8n8z-Q8';
+const VAPID_KEY = process.env.NEXT_PUBLIC_FIREBASE_VAPID_KEY;
 
 async function saveTokenToProfile(token: string) {
     const auth = getAuth();
@@ -18,25 +18,9 @@ async function saveTokenToProfile(token: string) {
         return;
     }
     
-    // We need to find the profile document that corresponds to the logged-in user.
-    // Assuming the user's name is unique and matches a field in the profile.
-    // A better approach would be to link auth UID to profile doc ID.
-    // For now, we find the profile by the currently logged-in user's display name if available,
-    // or by another unique identifier. Let's assume anonymous users are identified by UID
-    // and we need to map that to one of the partner profiles. For this app, we'll find the
-    // profile document associated with the auth user's UID.
-    
-    // This is a simplification. In a real multi-user app, you'd find the profile
-    // document corresponding to the currently logged in auth user.
-    // Since we only have 3 profiles, we'll try to find a match.
-    // In this app, anonymous auth is used, and the user object doesn't have a name.
-    // We'll update the first available profile for this demo.
-    // A more robust solution would be needed for a real multi-user scenario.
-    
+    // In this app, anonymous auth is used. We'll associate the token with all profiles
+    // to ensure notifications are sent, as we don't have a direct user-to-profile mapping.
     const profilesRef = collection(firestore, 'perfis');
-    // A more realistic query would be:
-    // const q = query(profilesRef, where("authUid", "==", user.uid));
-    // Since we don't have this field, let's just get all profiles and update them all for simplicity of this feature
     const querySnapshot = await getDocs(profilesRef);
 
     if (querySnapshot.empty) {
@@ -44,9 +28,14 @@ async function saveTokenToProfile(token: string) {
         return;
     }
 
-    // Update all profiles with the new token for this demo
+    // Update all profiles with the new token.
     const updatePromises = querySnapshot.docs.map(profileDoc => {
         const profileRef = doc(firestore, 'perfis', profileDoc.id);
+        const userProfile = profileDoc.data();
+        // Prevent duplicate tokens
+        if (userProfile.fcmTokens && userProfile.fcmTokens.includes(token)) {
+            return Promise.resolve(); // Token already exists, do nothing.
+        }
         return updateDoc(profileRef, {
             fcmTokens: arrayUnion(token)
         });
@@ -64,6 +53,16 @@ async function saveTokenToProfile(token: string) {
 export async function requestNotificationPermission() {
     const { toast } = useToast();
     console.log('Requesting notification permission...');
+
+    if (!VAPID_KEY) {
+        console.error("VAPID key not configured. Cannot request notification permission.");
+        toast({
+            variant: "destructive",
+            title: "Erro de Configuração",
+            description: "A chave de notificação (VAPID key) não foi configurada.",
+        });
+        return;
+    }
 
     if (typeof window === 'undefined' || !('serviceWorker' in navigator) || !('Notification' in window)) {
         toast({

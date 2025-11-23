@@ -7,8 +7,9 @@ import { getMessaging, Messaging } from 'firebase-admin/messaging';
 
 // This is a placeholder for your service account.
 // In a real production app, this should be loaded securely from environment variables.
-const serviceAccount = process.env.FIREBASE_SERVICE_ACCOUNT
-  ? JSON.parse(atob(process.env.FIREBASE_SERVICE_ACCOUNT))
+const serviceAccountString = process.env.FIREBASE_SERVICE_ACCOUNT;
+const serviceAccount = serviceAccountString 
+  ? JSON.parse(Buffer.from(serviceAccountString, 'base64').toString('utf-8'))
   : null;
 
 interface FirebaseAdminServices {
@@ -26,18 +27,14 @@ export function initializeFirebase(): FirebaseAdminServices {
         return adminServices;
     }
 
+    // Initialize on the server, only if not already initialized.
     if (getApps().length === 0) {
         if (!serviceAccount) {
             // In a local dev environment without the env var, we can't initialize.
             // This is a fallback to prevent crashing. The API route will fail gracefully.
-            console.warn("Service account not found. Firebase Admin SDK not initialized.");
-            // A more robust solution might throw an error or use a mock.
-            // For now, we create a dummy object that will cause runtime errors if used.
-            return {
-                app: {} as App,
-                firestore: {} as Firestore,
-                messaging: {} as Messaging,
-            }
+            console.error("Service account credentials not found in environment variables. Firebase Admin SDK not initialized.");
+            // We throw an error to make it clear that the initialization failed.
+            throw new Error("Firebase Admin SDK failed to initialize. Service account is missing.");
         }
         const app = initializeApp({
             credential: cert(serviceAccount)
