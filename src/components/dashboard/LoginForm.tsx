@@ -26,7 +26,7 @@ interface LoginFormProps {
 }
 
 const LoginForm = ({ onSave, onClose, existingLogin }: LoginFormProps) => {
-  const { control, handleSubmit, reset } = useForm<FormData>({
+  const { control, handleSubmit, reset, formState: { errors } } = useForm<FormData>({
     resolver: zodResolver(formSchema),
     defaultValues: existingLogin || {
       title: '',
@@ -53,21 +53,25 @@ const LoginForm = ({ onSave, onClose, existingLogin }: LoginFormProps) => {
           <div className="space-y-2">
             <Label htmlFor="title">Nome do Serviço</Label>
             <Controller name="title" control={control} render={({ field }) => <Input id="title" placeholder="Ex: provedor de email, plataforma X" {...field} />} />
+            {errors.title && <p className="text-sm text-red-500">{errors.title.message}</p>}
           </div>
 
           <div className="space-y-2">
             <Label htmlFor="websiteUrl">URL do Site (Opcional)</Label>
             <Controller name="websiteUrl" control={control} render={({ field }) => <Input id="websiteUrl" placeholder="https://..." {...field} />} />
+            {errors.websiteUrl && <p className="text-sm text-red-500">{errors.websiteUrl.message}</p>}
           </div>
 
           <div className="space-y-2">
             <Label htmlFor="username">Usuário ou Email</Label>
             <Controller name="username" control={control} render={({ field }) => <Input id="username" {...field} />} />
+            {errors.username && <p className="text-sm text-red-500">{errors.username.message}</p>}
           </div>
 
           <div className="space-y-2">
             <Label htmlFor="password">Senha (Opcional)</Label>
             <Controller name="password" control={control} render={({ field }) => <Input id="password" type="password" {...field} />} />
+            {errors.password && <p className="text-sm text-red-500">{errors.password.message}</p>}
           </div>
 
         </div>
