@@ -1,10 +1,20 @@
 import { NextResponse } from 'next/server';
 import { initializeFirebase } from '@/firebase/server';
-import { collection, addDoc, Timestamp } from 'firebase/firestore';
+import { Timestamp } from 'firebase-admin/firestore';
+
+const formatCurrency = (value: number | null | undefined) => {
+  if (value === null || value === undefined) return 'valor não informado';
+  return new Intl.NumberFormat('pt-BR', {
+    style: 'currency',
+    currency: 'BRL',
+  }).format(value);
+};
 
 /**
  * Handles POST requests to the webhook endpoint.
- * It expects a JSON body, saves it to Firestore, and returns a confirmation.
+ * It expects a JSON body, saves it to the 'vendas' collection,
+ * creates a notification in the 'notificacoes' collection,
+ * and returns a confirmation.
  * @param request The API request object.
  * @returns A JSON response confirming receipt or an error.
  */
@@ -15,8 +25,8 @@ export async function POST(request: Request) {
 
     console.log('Webhook received:', data);
 
-    // --- SAVE TO FIRESTORE ---
-    const vendasRef = collection(firestore, 'vendas');
+    // --- SAVE SALE TO FIRESTORE ---
+    const vendasRef = firestore.collection('vendas');
     
     // Attempt to extract some common fields, but save the whole payload anyway
     const newSale = {
@@ -27,13 +37,37 @@ export async function POST(request: Request) {
       payload: data, // Store the raw payload for future reference
     };
 
-    await addDoc(vendasRef, newSale);
-    // --- END ---
+    await vendasRef.add(newSale);
+    // --- END SAVE SALE ---
 
+
+    // --- CREATE NOTIFICATION ---
+    const notificacoesRef = firestore.collection('notificacoes');
+    let notificationMessage = `Novo evento de webhook recebido: ${newSale.status}`;
+
+    const statusLowerCase = newSale.status.toLowerCase();
+    const customerName = newSale.customerName || 'Cliente anônimo';
+    const saleValue = formatCurrency(newSale.value);
+
+    if (statusLowerCase.includes('pago') || statusLowerCase.includes('paid') || statusLowerCase.includes('approved')) {
+      notificationMessage = `💸 PIX Pago! Venda de ${saleValue} para ${customerName}`;
+    } else if (statusLowerCase.includes('gerado') || statusLowerCase.includes('created') || statusLowerCase.includes('pending')) {
+      notificationMessage = `⏳ PIX Gerado para ${customerName} no valor de ${saleValue}.`;
+    }
+
+    const newNotification = {
+      message: notificationMessage,
+      createdAt: Timestamp.now(),
+      read: false,
+      type: 'webhook_sale'
+    };
+
+    await notificacoesRef.add(newNotification);
+    // --- END CREATE NOTIFICATION ---
 
     // Return a success response
     return NextResponse.json({ 
-      message: 'Webhook recebido e salvo com sucesso!', 
+      message: 'Webhook recebido, salvo e notificação criada com sucesso!', 
       dataRecebida: data 
     }, { status: 200 });
 
@@ -48,5 +82,3 @@ export async function POST(request: Request) {
     }, { status: 400 });
   }
 }
-
-    
