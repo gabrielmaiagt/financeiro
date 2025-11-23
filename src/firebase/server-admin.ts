@@ -5,12 +5,13 @@ import { initializeApp, getApp, getApps, cert, App } from 'firebase-admin/app';
 import { getFirestore, Firestore } from 'firebase-admin/firestore';
 import { getMessaging, Messaging } from 'firebase-admin/messaging';
 
-// This is a placeholder for your service account.
-// In a real production app, this should be loaded securely from environment variables.
-const serviceAccountString = process.env.FIREBASE_SERVICE_ACCOUNT;
-const serviceAccount = serviceAccountString 
-  ? JSON.parse(Buffer.from(serviceAccountString, 'base64').toString('utf-8'))
-  : null;
+// Construct the service account object from environment variables
+const serviceAccount = {
+  projectId: process.env.FIREBASE_PROJECT_ID,
+  clientEmail: process.env.FIREBASE_CLIENT_EMAIL,
+  // The private key needs to be parsed correctly, as it comes with escaped newlines
+  privateKey: process.env.FIREBASE_PRIVATE_KEY?.replace(/\\n/g, '\n'),
+};
 
 interface FirebaseAdminServices {
     app: App;
@@ -27,17 +28,20 @@ export function initializeFirebase(): FirebaseAdminServices {
         return adminServices;
     }
 
+    // Check if all required environment variables are present
+    const hasCredentials = serviceAccount.projectId && serviceAccount.clientEmail && serviceAccount.privateKey;
+
     // Initialize on the server, only if not already initialized.
     if (getApps().length === 0) {
-        if (!serviceAccount) {
+        if (!hasCredentials) {
             // In a local dev environment without the env var, we can't initialize.
             // This is a fallback to prevent crashing. The API route will fail gracefully.
-            console.error("Service account credentials not found in environment variables. Firebase Admin SDK not initialized.");
+            console.error("Firebase Admin credentials not found in environment variables. SDK not initialized.");
             // We throw an error to make it clear that the initialization failed.
-            throw new Error("Firebase Admin SDK failed to initialize. Service account is missing.");
+            throw new Error("Firebase Admin SDK failed to initialize. Service account environment variables are missing.");
         }
         const app = initializeApp({
-            credential: cert(serviceAccount)
+            credential: cert(serviceAccount as any) // Cast as any to satisfy type checking
         });
         adminServices = {
             app,
