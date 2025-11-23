@@ -34,10 +34,8 @@ async function cleanupInvalidTokens(firestore: any, tokensToRemove: string[]) {
         const user = doc.data();
         const userTokens: string[] = user.fcmTokens || [];
         
-        // Filter out the invalid tokens
         const validTokens = userTokens.filter(token => !tokensToRemove.includes(token));
 
-        // If the token list has changed, update the document in the batch
         if (validTokens.length < userTokens.length) {
             console.log(`Removing tokens from profile ${doc.id}`);
             const profileRef = firestore.collection('perfis').doc(doc.id);
@@ -50,7 +48,6 @@ async function cleanupInvalidTokens(firestore: any, tokensToRemove: string[]) {
         console.log("Successfully removed invalid tokens from profiles.");
     } catch (error) {
         console.error("Error cleaning up invalid tokens:", error);
-        // Log this cleanup error, but don't let it fail the main response
         await logError(firestore, error, 'cleanup-invalid-tokens');
     }
 }
@@ -96,16 +93,18 @@ export async function POST(request: Request) {
 
     const multicastMessage: MulticastMessage = {
       tokens: tokens,
-      notification: {
-        title: title,
+      data: {
+        title,
         body: message,
+        link: link || '/',
       },
       webpush: {
-        notification: {
-            icon: "/icon-192x192.png",
-        },
         fcmOptions: {
-          link: link, 
+          link: link || '/',
+        },
+        headers: {
+            // Urgency and Topic are useful for some push services but optional for FCM
+            Urgency: 'high',
         },
       },
     };
@@ -144,8 +143,7 @@ export async function POST(request: Request) {
         await Promise.all(errorPromises);
   
         if (tokensToRemove.length > 0) {
-          // No need to await, let it run in the background
-          cleanupInvalidTokens(firestore, tokensToRemove);
+          await cleanupInvalidTokens(firestore, tokensToRemove);
         }
       }
 
@@ -154,8 +152,7 @@ export async function POST(request: Request) {
   } catch (error: any) {
     console.error('Error sending push notifications:', error);
     if(firestore) {
-        // Log the main catch block error
-        await logError(firestore, error, 'send-push-api-catch-block', { body: await request.text().catch(() => 'Could not read body') });
+        await logError(firestore, error, 'send-push-api-catch-block', { body: 'Could not read request body' });
     }
     const errorMessage = error instanceof Error ? error.message : 'Unknown error';
     return NextResponse.json({ message: 'Error sending push notifications.', error: errorMessage }, { status: 500 });
