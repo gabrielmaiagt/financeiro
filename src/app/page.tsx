@@ -28,6 +28,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Loader2 } from 'lucide-react';
+import { PrivacyToggleButton } from '@/components/dashboard/PrivacyToggleButton';
 
 
 export interface Operacao {
@@ -184,8 +185,8 @@ export default function Home() {
         <Header />
         
         <Tabs defaultValue="lancamentos" className="w-full">
-          <div className="flex justify-between items-center mb-4">
-              <TabsList>
+          <div className="flex justify-between items-center mb-4 flex-wrap gap-4">
+              <TabsList className="h-auto flex-wrap">
                   <TabsTrigger value="lancamentos">Lançamentos</TabsTrigger>
                   <TabsTrigger value="despesas">Despesas</TabsTrigger>
                   <TabsTrigger value="tarefas">Tarefas</TabsTrigger>
@@ -198,16 +199,14 @@ export default function Home() {
                   <TabsTrigger value="frases">Frases</TabsTrigger>
                   <TabsTrigger value="logins">Logins</TabsTrigger>
               </TabsList>
-              <div className="hidden sm:block">
+              <div className="flex items-center gap-2">
+                  <PrivacyToggleButton />
                   <DateRangePicker date={dateRange} onDateChange={setDateRange} />
               </div>
           </div>
           
           <TabsContent value="lancamentos">
               <div className="flex flex-col gap-4 md:gap-8">
-                  <div className="sm:hidden mb-4">
-                      <DateRangePicker date={dateRange} onDateChange={setDateRange} />
-                  </div>
                   <SummaryCards operacoes={filteredOperacoes || []} />
                   <OperationsTable
                     operacoes={filteredOperacoes || []}
