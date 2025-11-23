@@ -1,46 +1,36 @@
 'use client';
 
-import React, { createContext, useState, useCallback, ReactNode, useContext, useEffect } from 'react';
+import { createContext, useContext, useState, ReactNode, useMemo } from 'react';
 
-interface PrivacyContextType {
+type PrivacyContextType = {
   isBlurred: boolean;
   toggleBlur: () => void;
-}
+};
 
-export const PrivacyContext = createContext<PrivacyContextType | undefined>(undefined);
+const PrivacyContext = createContext<PrivacyContextType | undefined>(undefined);
 
-interface PrivacyProviderProps {
-  children: ReactNode;
-}
-
-export const PrivacyProvider = ({ children }: PrivacyProviderProps) => {
+export function PrivacyProvider({ children }: { children: ReactNode }) {
   const [isBlurred, setIsBlurred] = useState(false);
 
-  const toggleBlur = useCallback(() => {
-    setIsBlurred(prev => !prev);
-  }, []);
-
-  useEffect(() => {
-    if (isBlurred) {
-      document.body.classList.add('data-blurred');
-    } else {
-      document.body.classList.remove('data-blurred');
-    }
-  }, [isBlurred]);
-
-  const value = { isBlurred, toggleBlur };
+  const toggleBlur = () => {
+    setIsBlurred((prev) => !prev);
+  };
+  
+  const value = useMemo(() => ({ isBlurred, toggleBlur }), [isBlurred]);
 
   return (
     <PrivacyContext.Provider value={value}>
-      {children}
+      <div className={isBlurred ? 'data-blurred' : ''}>
+        {children}
+      </div>
     </PrivacyContext.Provider>
   );
-};
+}
 
-export const usePrivacy = () => {
-    const context = useContext(PrivacyContext);
-    if (context === undefined) {
-        throw new Error('usePrivacy must be used within a PrivacyProvider');
-    }
-    return context;
-};
+export function usePrivacy() {
+  const context = useContext(PrivacyContext);
+  if (context === undefined) {
+    throw new Error('usePrivacy must be used within a PrivacyProvider');
+  }
+  return context;
+}
