@@ -8,8 +8,9 @@ import { Badge } from '@/components/ui/badge';
 import { Task, Urgency } from './TasksBoard';
 import { Card, CardHeader, CardTitle, CardContent } from '../ui/card';
 import { Popover, PopoverContent, PopoverTrigger } from '../ui/popover';
-import { format, parseISO, isSameDay } from 'date-fns';
+import { format, parseISO } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
+import { cn } from '@/lib/utils';
 
 const urgencyColors: Record<Urgency, string> = {
   Baixa: 'bg-green-500/20 text-green-400 border-green-500/30 hover:bg-green-500/30',
@@ -18,22 +19,51 @@ const urgencyColors: Record<Urgency, string> = {
   Crítica: 'bg-red-500/20 text-red-400 border-red-500/30 hover:bg-red-500/30',
 };
 
+const urgencyRingColors: Record<Urgency, string> = {
+    Crítica: 'ring-red-500',
+    Alta: 'ring-orange-500',
+    Média: 'ring-yellow-500',
+    Baixa: 'ring-green-500',
+};
+
+const getHighestUrgency = (tasks: Task[]): Urgency | null => {
+    if (!tasks || tasks.length === 0) return null;
+    const order: Urgency[] = ['Crítica', 'Alta', 'Média', 'Baixa'];
+    for (const urgency of order) {
+        if (tasks.some(task => task.urgency === urgency)) {
+            return urgency;
+        }
+    }
+    return 'Baixa';
+}
+
 const DayWithTasks = ({ date, tasks }: { date: Date, tasks: Task[] }) => {
+    const highestUrgency = getHighestUrgency(tasks);
+    const dayNumber = format(date, 'd');
+
     if (tasks.length === 0) {
-        return <div className="p-1 h-full w-full">{format(date, 'd')}</div>;
+        return <div className="p-1 h-full w-full flex items-center justify-center">{dayNumber}</div>;
     }
 
     return (
         <Popover>
             <PopoverTrigger asChild>
-                <div className="w-full h-full flex flex-col items-center justify-start cursor-pointer p-1 rounded-md hover:bg-accent/80 transition-colors">
-                    <span>{format(date, 'd')}</span>
-                    <div className="flex flex-wrap gap-1 justify-center mt-1">
-                        {tasks.slice(0, 3).map(task => (
-                             <div key={task.id} className={`w-1.5 h-1.5 rounded-full ${urgencyColors[task.urgency].split(' ')[0]}`}></div>
-                        ))}
-                         {tasks.length > 3 && <span className="text-xs text-muted-foreground">+...</span>}
-                    </div>
+                <div className={cn(
+                    "w-full h-full flex flex-col items-center justify-center cursor-pointer rounded-md hover:bg-accent/80 transition-colors relative bg-accent/50",
+                    highestUrgency && 'pt-4'
+                    )}>
+                     {tasks.length > 0 && (
+                        <span className="absolute top-1 right-1 text-[10px] bg-primary text-primary-foreground rounded-full w-4 h-4 flex items-center justify-center">
+                            {tasks.length}
+                        </span>
+                    )}
+                    <span className={cn(
+                        "flex items-center justify-center w-8 h-8 rounded-full",
+                         highestUrgency && `ring-2 ring-offset-2 ring-offset-neutral-900 ${urgencyRingColors[highestUrgency]}`
+                        )}>
+                        {dayNumber}
+                    </span>
+                   
                 </div>
             </PopoverTrigger>
             <PopoverContent className="w-80">
@@ -79,7 +109,6 @@ const CalendarBoard = () => {
     const tasksByDay = useMemo(() => {
         const grouped: { [key: string]: Task[] } = {};
         tasksWithDueDate.forEach(task => {
-            // Firestore date strings are 'YYYY-MM-DD', which parseISO handles correctly as local time.
             const date = parseISO(task.dueDate!);
             const dayKey = format(date, 'yyyy-MM-dd');
             if (!grouped[dayKey]) {
@@ -117,7 +146,7 @@ const CalendarBoard = () => {
                         head_row: "flex",
                         head_cell: "text-muted-foreground rounded-md w-full font-normal text-[0.8rem]",
                         row: "flex w-full mt-2",
-                        cell: "h-28 w-full text-left text-sm p-0 relative [&:has([aria-selected].day-range-end)]:rounded-r-md [&:has([aria-selected].day-outside)]:bg-accent/50 first:[&:has([aria-selected])]:rounded-l-md last:[&:has([aria-selected])]:rounded-r-md focus-within:relative focus-within:z-20",
+                        cell: "h-28 w-full text-center text-sm p-0 relative [&:has([aria-selected].day-range-end)]:rounded-r-md [&:has([aria-selected].day-outside)]:bg-accent/50 first:[&:has([aria-selected])]:rounded-l-md last:[&:has([aria-selected])]:rounded-r-md focus-within:relative focus-within:z-20 border border-transparent focus-within:border-primary",
                         day: "h-full w-full p-0 font-normal aria-selected:opacity-100",
                         day_selected: "bg-accent text-accent-foreground",
                         day_today: "bg-primary/20 text-primary-foreground",
