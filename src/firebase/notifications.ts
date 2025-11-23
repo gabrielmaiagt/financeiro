@@ -18,34 +18,36 @@ async function saveTokenToProfile(token: string) {
         return;
     }
     
-    // In this app, anonymous auth is used. We'll associate the token with all profiles
-    // to ensure notifications are sent, as we don't have a direct user-to-profile mapping.
+    // In this app, we want every registered device to receive notifications.
+    // So, we'll add the new token to all existing user profiles.
     const profilesRef = collection(firestore, 'perfis');
-    const querySnapshot = await getDocs(profilesRef);
-
-    if (querySnapshot.empty) {
-        console.error("No user profile found to save token to.");
-        return;
-    }
-
-    // Update all profiles with the new token.
-    const updatePromises = querySnapshot.docs.map(profileDoc => {
-        const profileRef = doc(firestore, 'perfis', profileDoc.id);
-        const userProfile = profileDoc.data();
-        // Prevent duplicate tokens
-        if (userProfile.fcmTokens && userProfile.fcmTokens.includes(token)) {
-            return Promise.resolve(); // Token already exists, do nothing.
-        }
-        return updateDoc(profileRef, {
-            fcmTokens: arrayUnion(token)
-        });
-    });
-
+    
     try {
+        const querySnapshot = await getDocs(profilesRef);
+
+        if (querySnapshot.empty) {
+            console.error("No user profiles found to save token to.");
+            return;
+        }
+
+        // Update all profiles with the new token.
+        const updatePromises = querySnapshot.docs.map(profileDoc => {
+            const profileRef = doc(firestore, 'perfis', profileDoc.id);
+            const userProfile = profileDoc.data();
+            // Prevent duplicate tokens
+            if (userProfile.fcmTokens && userProfile.fcmTokens.includes(token)) {
+                console.log(`Token already exists for profile ${profileDoc.id}. Skipping.`);
+                return Promise.resolve(); // Token already exists, do nothing.
+            }
+            return updateDoc(profileRef, {
+                fcmTokens: arrayUnion(token)
+            });
+        });
+
         await Promise.all(updatePromises);
-        console.log('FCM Token saved to user profiles.');
+        console.log('FCM Token successfully saved to all user profiles.');
     } catch (error) {
-        console.error("Error saving FCM token: ", error);
+        console.error("Error saving FCM token across profiles: ", error);
     }
 }
 
