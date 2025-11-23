@@ -1,75 +1,69 @@
-// This file should be in the public folder.
-
-const CACHE_NAME = 'v1_cache';
+// Define um nome e versão para o cache
+const CACHE_NAME = 'painel-financeiro-cache-v1';
+// Lista de URLs para pré-cache (arquivos essenciais do app)
 const urlsToCache = [
   '/',
   '/manifest.json',
-  // Add other important assets here.
-  // Be careful with what you cache, as it can make updates tricky.
+  '/icon-192x192.png',
+  '/icon-512x512.png',
+  '/admin'
+  // Adicione aqui outros assets estáticos importantes que você queira que funcionem offline
 ];
 
-// Install a service worker
+// Instala o Service Worker e faz o pré-cache dos assets
 self.addEventListener('install', event => {
-  // Perform install steps
+  self.skipWaiting();
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then(function(cache) {
-        console.log('Opened cache');
-        // We don't cache chrome-extension URLs
-        const validUrlsToCache = urlsToCache.filter(url => url.startsWith('http') || url.startsWith('/'));
-        return cache.addAll(validUrlsToCache);
+      .then(cache => {
+        console.log('Cache aberto');
+        return cache.addAll(urlsToCache);
       })
   );
 });
 
-// Cache and return requests
+// Intercepta requisições de rede
 self.addEventListener('fetch', event => {
-  // Ignore requests to chrome-extensions
-  if (event.request.url.startsWith('chrome-extension://')) {
-    return;
-  }
-    
-  event.respondWith(
-    caches.match(event.request)
-      .then(function(response) {
-        // Cache hit - return response
-        if (response) {
-          return response;
-        }
-
-        // IMPORTANT: Clone the request. A request is a stream and
-        // can only be consumed once. Since we are consuming this
-        // once by cache and once by fetch, we need to clone the
-        // response.
-        const fetchRequest = event.request.clone();
-
-        return fetch(fetchRequest).then(
-          function(response) {
-            // Check if we received a valid response
-            if(!response || response.status !== 200 || response.type !== 'basic') {
-              return response;
+    // Ignora requisições que não são GET ou que são de extensões
+    if (event.request.method !== 'GET' || !event.request.url.startsWith('http')) {
+        return;
+    }
+  
+    event.respondWith(
+        caches.match(event.request)
+        .then(response => {
+            // Se o recurso estiver no cache, retorna ele
+            if (response) {
+            return response;
             }
 
-            // IMPORTANT: Clone the response. A response is a stream
-            // and because we want the browser to consume the response
-            // as well as the cache consuming the response, we need
-            // to clone it so we have two streams.
-            const responseToCache = response.clone();
+            // Clona a requisição. A requisição é um stream e só pode ser consumida uma vez.
+            const fetchRequest = event.request.clone();
 
-            caches.open(CACHE_NAME)
-              .then(function(cache) {
-                cache.put(event.request, responseToCache);
-              });
+            return fetch(fetchRequest).then(
+            response => {
+                // Verifica se recebemos uma resposta válida
+                if (!response || response.status !== 200 || response.type !== 'basic') {
+                return response;
+                }
 
-            return response;
-          }
-        );
-      })
+                // Clona a resposta. A resposta é um stream e só pode ser consumida uma vez.
+                const responseToCache = response.clone();
+
+                caches.open(CACHE_NAME)
+                .then(cache => {
+                    cache.put(event.request, responseToCache);
+                });
+
+                return response;
+            }
+            );
+        })
     );
 });
 
 
-// Update a service worker
+// Ativa o Service Worker e limpa caches antigos
 self.addEventListener('activate', event => {
   const cacheWhitelist = [CACHE_NAME];
   event.waitUntil(
@@ -86,41 +80,36 @@ self.addEventListener('activate', event => {
 });
 
 
-// --- Firebase Cloud Messaging ---
-// This part is crucial for receiving push notifications.
-// The Firebase SDK will automatically include its messaging logic here.
-// We just need to import it.
-try {
-    importScripts('https://www.gstatic.com/firebasejs/9.0.0/firebase-app-compat.js');
-    importScripts('https://www.gstatic.com/firebasejs/9.0.0/firebase-messaging-compat.js');
+// Importa os scripts do Firebase
+self.importScripts('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js');
+self.importScripts('https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js');
 
-    // Your web app's Firebase configuration
-    // This needs to be accessible to the service worker.
-    const firebaseConfig = {
-        apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
-        authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
-        projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
-        storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET,
-        messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
-        appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
-    };
-    
-    // Initialize Firebase
-    firebase.initializeApp(firebaseConfig);
-    
-    const messaging = firebase.messaging();
+// Configuração do Firebase
+// Os valores são injetados aqui, mas devem ser gerenciados de forma segura
+const firebaseConfig = {
+    apiKey: "AIzaSyBSNeb5NQRxbqRffdxT0UzEgq7ysggB12s",
+    authDomain: "studio-6692153313-b653e.firebaseapp.com",
+    projectId: "studio-6692153313-b653e",
+    storageBucket: "studio-6692153313-b653e.appspot.com",
+    messagingSenderId: "549989476303",
+    appId: "1:549989476303:web:39abb8c2d1cdf27b4954ba",
+};
 
-    messaging.onBackgroundMessage((payload) => {
-        console.log('[firebase-messaging-sw.js] Received background message ', payload);
-        const notificationTitle = payload.notification.title;
-        const notificationOptions = {
-            body: payload.notification.body,
-            icon: '/icon-192x192.png'
-        };
 
-        self.registration.showNotification(notificationTitle, notificationOptions);
-    });
+// Inicializa o Firebase
+firebase.initializeApp(firebaseConfig);
 
-} catch (e) {
-    console.error('Failed to initialize Firebase in service worker:', e);
-}
+// Obtém a instância do Messaging
+const messaging = firebase.messaging();
+
+// Lida com mensagens em segundo plano
+messaging.onBackgroundMessage(payload => {
+  console.log('[firebase-messaging-sw.js] Received background message ', payload);
+  const notificationTitle = payload.notification.title;
+  const notificationOptions = {
+    body: payload.notification.body,
+    icon: '/icon-192x192.png'
+  };
+
+  self.registration.showNotification(notificationTitle, notificationOptions);
+});

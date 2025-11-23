@@ -1,6 +1,7 @@
 {
   "name": "Painel Financeiro",
   "short_name": "Painel",
+  "description": "Divisão automática de lucro entre Cabral, Biel e Soares",
   "icons": [
     {
       "src": "/icon-192x192.png",
@@ -14,7 +15,7 @@
     }
   ],
   "theme_color": "#26224A",
-  "background_color": "#0A0A0A",
+  "background_color": "#0a0a0a",
   "start_url": "/",
   "display": "standalone",
   "orientation": "portrait"
