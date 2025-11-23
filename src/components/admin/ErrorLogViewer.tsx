@@ -5,10 +5,9 @@ import { useMemoFirebase } from '@/firebase/provider';
 import { collection, query, orderBy, Timestamp } from 'firebase/firestore';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { formatDistanceToNow } from 'date-fns';
-import { ptBR } from 'date-fns/locale';
 import { Loader2, ServerCrash, Smartphone } from 'lucide-react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+import TimeAgo from './TimeAgo';
 
 export interface ErrorLog {
   id: string;
@@ -69,7 +68,7 @@ const ErrorLogViewer = () => {
               {errorLogs.map((log) => (
                 <AccordionItem value={log.id} key={log.id} className="border-b-0">
                   <AccordionTrigger className="grid grid-cols-[150px_120px_1fr] items-center text-left p-4 hover:bg-muted/50 hover:no-underline">
-                      <span className="text-sm">{formatDistanceToNow(log.timestamp.toDate(), { addSuffix: true, locale: ptBR })}</span>
+                      <TimeAgo timestamp={log.timestamp} />
                       <span>{getContextBadge(log.context)}</span>
                       <span className="font-mono text-sm truncate">{log.message}</span>
                   </AccordionTrigger>
