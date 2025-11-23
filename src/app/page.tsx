@@ -186,7 +186,7 @@ export default function Home() {
         
         <Tabs defaultValue="lancamentos" className="w-full">
           <div className="flex justify-between items-center mb-4 flex-wrap gap-4">
-              <TabsList className="h-auto flex-wrap">
+              <TabsList className="h-auto flex-wrap justify-start">
                   <TabsTrigger value="lancamentos">Lançamentos</TabsTrigger>
                   <TabsTrigger value="despesas">Despesas</TabsTrigger>
                   <TabsTrigger value="tarefas">Tarefas</TabsTrigger>
