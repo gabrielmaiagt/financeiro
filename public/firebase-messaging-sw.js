@@ -1,32 +1,35 @@
-// Give the service worker access to Firebase Messaging.
-importScripts('https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js');
-importScripts('https://www.gstatic.com/firebasejs/10.9.0/firebase-messaging-compat.js');
+// Importa os scripts do Firebase necessários a partir da CDN
+importScripts('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js');
+importScripts('https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js');
 
-// Initialize the Firebase app in the service worker by passing in
-// your app's Firebase config object.
+// A configuração do seu projeto Firebase (obtida do seu app)
+// É seguro expor essas chaves em um Service Worker
 const firebaseConfig = {
-  apiKey: "AIzaSyBSNeb5NQRxbqRffdxT0UzEgq7ysggB12s",
-  authDomain: "studio-6692153313-b653e.firebaseapp.com",
-  projectId: "studio-6692153313-b653e",
-  messagingSenderId: "549989476303",
-  appId: "1:549989476303:web:39abb8c2d1cdf27b4954ba",
+  "projectId": "studio-6692153313-b653e",
+  "appId": "1:549989476303:web:39abb8c2d1cdf27b4954ba",
+  "apiKey": "AIzaSyBSNeb5NQRxbqRffdxT0UzEgq7ysggB12s",
+  "authDomain": "studio-6692153313-b653e.firebaseapp.com",
+  "measurementId": "",
+  "messagingSenderId": "549989476303"
 };
 
+// Inicializa o app Firebase
 firebase.initializeApp(firebaseConfig);
 
-// Retrieve an instance of Firebase Messaging so that it can handle background
-// messages.
+// Obtém a instância do Messaging
 const messaging = firebase.messaging();
 
+// Adiciona um manipulador para exibir as notificações recebidas em segundo plano
 messaging.onBackgroundMessage((payload) => {
   console.log('[firebase-messaging-sw.js] Received background message ', payload);
-  // Customize notification here
+  
+  // Extrai o título e as opções da notificação do payload
   const notificationTitle = payload.notification.title;
   const notificationOptions = {
     body: payload.notification.body,
-    icon: '/icon-192x192.png'
+    icon: payload.notification.icon || '/icon-192x192.png'
   };
 
-  self.registration.showNotification(notificationTitle,
-    notificationOptions);
+  // Exibe a notificação para o usuário
+  self.registration.showNotification(notificationTitle, notificationOptions);
 });
