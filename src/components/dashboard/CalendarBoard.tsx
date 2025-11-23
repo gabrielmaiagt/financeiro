@@ -1,0 +1,134 @@
+'use client';
+import { useState, useMemo } from 'react';
+import { useFirestore, useCollection } from '@/firebase';
+import { collection, query } from 'firebase/firestore';
+import { useMemoFirebase } from '@/firebase/provider';
+import { Calendar } from '@/components/ui/calendar';
+import { Badge } from '@/components/ui/badge';
+import { Task, Urgency } from './TasksBoard';
+import { Card, CardHeader, CardTitle, CardContent } from '../ui/card';
+import { Popover, PopoverContent, PopoverTrigger } from '../ui/popover';
+import { format, parseISO, isSameDay } from 'date-fns';
+import { ptBR } from 'date-fns/locale';
+
+const urgencyColors: Record<Urgency, string> = {
+  Baixa: 'bg-green-500/20 text-green-400 border-green-500/30 hover:bg-green-500/30',
+  Média: 'bg-yellow-500/20 text-yellow-400 border-yellow-500/30 hover:bg-yellow-500/30',
+  Alta: 'bg-orange-500/20 text-orange-400 border-orange-500/30 hover:bg-orange-500/30',
+  Crítica: 'bg-red-500/20 text-red-400 border-red-500/30 hover:bg-red-500/30',
+};
+
+const DayWithTasks = ({ date, tasks }: { date: Date, tasks: Task[] }) => {
+    if (tasks.length === 0) {
+        return <div>{format(date, 'd')}</div>;
+    }
+
+    return (
+        <Popover>
+            <PopoverTrigger asChild>
+                <div className="w-full h-full flex flex-col items-center justify-start cursor-pointer">
+                    <span>{format(date, 'd')}</span>
+                    <div className="flex flex-wrap gap-1 justify-center mt-1">
+                        {tasks.slice(0, 3).map(task => (
+                             <div key={task.id} className={`w-1.5 h-1.5 rounded-full ${urgencyColors[task.urgency].split(' ')[0]}`}></div>
+                        ))}
+                    </div>
+                </div>
+            </PopoverTrigger>
+            <PopoverContent className="w-80">
+                <div className="grid gap-4">
+                    <div className="space-y-2">
+                        <h4 className="font-medium leading-none">Tarefas para {format(date, 'dd/MM/yyyy')}</h4>
+                    </div>
+                    <div className="grid gap-2">
+                        {tasks.map(task => (
+                            <div key={task.id} className="grid grid-cols-[25px_1fr] items-start pb-2 last:pb-0 last:border-b-0 border-b border-neutral-800">
+                                <span className="flex h-2 w-2 translate-y-1 rounded-full bg-primary" />
+                                <div className="grid gap-1">
+                                    <p className="text-sm font-medium leading-none">{task.title}</p>
+                                    <p className="text-sm text-muted-foreground">Responsável: {task.assignee}</p>
+                                    <Badge variant="outline" className={`${urgencyColors[task.urgency]}`}>{task.urgency}</Badge>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </PopoverContent>
+        </Popover>
+    );
+};
+
+
+const CalendarBoard = () => {
+    const firestore = useFirestore();
+    const [month, setMonth] = useState<Date>(new Date());
+
+    const tasksQuery = useMemoFirebase(
+        () => (firestore ? query(collection(firestore, 'tarefas')) : null),
+        [firestore]
+    );
+    const { data: tasks, isLoading } = useCollection<Task>(tasksQuery);
+    
+    const tasksWithDueDate = useMemo(() => {
+        return tasks?.filter(task => task.dueDate) || [];
+    }, [tasks]);
+
+    const tasksByDay = useMemo(() => {
+        const grouped: { [key: string]: Task[] } = {};
+        tasksWithDueDate.forEach(task => {
+            // Firestore date strings are 'YYYY-MM-DD', which parseISO handles correctly as local time.
+            const date = parseISO(task.dueDate!);
+            const dayKey = format(date, 'yyyy-MM-dd');
+            if (!grouped[dayKey]) {
+                grouped[dayKey] = [];
+            }
+            grouped[dayKey].push(task);
+        });
+        return grouped;
+    }, [tasksWithDueDate]);
+
+
+    if (isLoading) {
+        return <div>Carregando calendário...</div>;
+    }
+
+    return (
+        <Card className="bg-transparent border-neutral-800">
+            <CardHeader>
+                <CardTitle>Calendário de Tarefas</CardTitle>
+            </CardHeader>
+            <CardContent>
+                <Calendar
+                    mode="single"
+                    selected={new Date()}
+                    onMonthChange={setMonth}
+                    month={month}
+                    locale={ptBR}
+                    className="p-0"
+                    classNames={{
+                        months: "flex flex-col sm:flex-row space-y-4 sm:space-x-4 sm:space-y-0",
+                        month: "space-y-4 w-full",
+                        table: "w-full border-collapse space-y-1",
+                        head_row: "flex",
+                        head_cell: "text-muted-foreground rounded-md w-full font-normal text-[0.8rem]",
+                        row: "flex w-full mt-2",
+                        cell: "h-24 w-full text-center text-sm p-1 relative [&:has([aria-selected].day-range-end)]:rounded-r-md [&:has([aria-selected].day-outside)]:bg-accent/50 first:[&:has([aria-selected])]:rounded-l-md last:[&:has([aria-selected])]:rounded-r-md focus-within:relative focus-within:z-20",
+                        day: "h-full w-full p-0 font-normal aria-selected:opacity-100",
+                        day_selected: "bg-accent text-accent-foreground",
+                        day_today: "bg-accent/50 text-accent-foreground rounded-md",
+                        day_outside: "text-muted-foreground opacity-50",
+                    }}
+                    components={{
+                        Day: ({ date }) => {
+                             const dayKey = format(date, 'yyyy-MM-dd');
+                             const dailyTasks = tasksByDay[dayKey] || [];
+                             return <DayWithTasks date={date} tasks={dailyTasks} />;
+                        }
+                    }}
+                />
+            </CardContent>
+        </Card>
+    );
+};
+
+export default CalendarBoard;

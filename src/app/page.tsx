@@ -23,6 +23,7 @@ import ProfilesBoard from '@/components/dashboard/ProfilesBoard';
 import QuotesBoard from '@/components/dashboard/QuotesBoard';
 import ExpensesBoard from '@/components/dashboard/ExpensesBoard';
 import LoginsBoard from '@/components/dashboard/LoginsBoard';
+import CalendarBoard from '@/components/dashboard/CalendarBoard';
 import { DateRangePicker } from '@/components/ui/date-range-picker';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -190,6 +191,7 @@ export default function Home() {
                   <TabsTrigger value="lancamentos">Lançamentos</TabsTrigger>
                   <TabsTrigger value="despesas">Despesas</TabsTrigger>
                   <TabsTrigger value="tarefas">Tarefas</TabsTrigger>
+                  <TabsTrigger value="calendario">Calendário</TabsTrigger>
                   <TabsTrigger value="criativos">Criativos</TabsTrigger>
                   <TabsTrigger value="anotacoes">Anotações</TabsTrigger>
                   <TabsTrigger value="metas">Metas</TabsTrigger>
@@ -223,6 +225,9 @@ export default function Home() {
           </TabsContent>
           <TabsContent value="tarefas">
             <TasksBoard />
+          </TabsContent>
+           <TabsContent value="calendario">
+            <CalendarBoard />
           </TabsContent>
           <TabsContent value="criativos">
             <CreativesBoard />
