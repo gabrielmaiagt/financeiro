@@ -1,7 +1,7 @@
 'use server';
 import { NextResponse } from 'next/server';
 import { initializeFirebase } from '@/firebase/server-admin';
-import type { Message, MessagingPayload } from 'firebase-admin/messaging';
+import type { MulticastMessage } from 'firebase-admin/messaging';
 import { Timestamp } from 'firebase-admin/firestore';
 
 // Função para logar erros no Firestore
@@ -93,12 +93,12 @@ export async function POST(request: Request) {
 
     console.log(`Found ${tokens.length} unique tokens. Preparing to send push notifications.`);
 
-    // 3. Construct the push notification payload
-    const payload: MessagingPayload = {
+    // 3. Construct the multicast message
+    const multicastMessage: MulticastMessage = {
+      tokens: tokens,
       notification: {
         title: title,
         body: message,
-        icon: "/icon-192x192.png",
       },
       webpush: {
         notification: {
@@ -110,15 +110,15 @@ export async function POST(request: Request) {
       },
     };
 
-    // 4. Send the message to all collected tokens
-    const response = await messaging.sendToDevice(tokens, payload);
+    // 4. Send the message to all collected tokens using sendEachForMulticast
+    const response = await messaging.sendEachForMulticast(multicastMessage);
     console.log(`Successfully sent ${response.successCount} push notifications.`);
 
     if (response.failureCount > 0) {
       console.error(`Failed to send ${response.failureCount} push notifications.`);
       
       const tokensToRemove: string[] = [];
-      response.results.forEach((result, index) => {
+      response.responses.forEach((result, index) => {
         const error = result.error;
         if (error) {
           console.error('Failure sending notification to', tokens[index], error);
@@ -133,7 +133,9 @@ export async function POST(request: Request) {
       });
 
       // Asynchronously clean up the invalid tokens from the database
-      await cleanupInvalidTokens(firestore, tokensToRemove);
+      if (tokensToRemove.length > 0) {
+        await cleanupInvalidTokens(firestore, tokensToRemove);
+      }
     }
 
     return NextResponse.json({ message: 'Push notifications sent!', successCount: response.successCount, failureCount: response.failureCount }, { status: 200 });
