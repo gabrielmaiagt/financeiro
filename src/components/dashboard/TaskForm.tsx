@@ -76,7 +76,7 @@ const TaskForm = ({ onSave, onClose, existingTask }: TaskFormProps) => {
 
           <div className="space-y-2">
             <Label htmlFor="description">Descrição (Opcional)</Label>
-            <Controller name="description" control={control} render={({ field }) => <Textarea id="description" placeholder="Adicione mais detalhes sobre a tarefa..." {...field} />} />
+            <Controller name="description" control={control} render={({ field }) => <Textarea id="description" placeholder="Adicione mais detalhes sobre a tarefa..." {...field} value={field.value ?? ''} />} />
           </div>
 
           <div className="grid grid-cols-2 gap-4">
