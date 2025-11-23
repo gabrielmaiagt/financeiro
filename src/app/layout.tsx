@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: "/favicon.ico",
-    apple: "https://www.gstatic.com/mobilesdk/160503_mobilesdk/logo/2x/firebase_192dp.png",
+    apple: "/icon-192x192.png",
   },
 };
 
@@ -49,7 +49,7 @@ export default function RootLayout({
     <html lang="pt-BR" className="dark">
       <head>
         <link rel="manifest" href="/manifest.json" />
-        <link rel="apple-touch-icon" href="https://www.gstatic.com/mobilesdk/160503_mobilesdk/logo/2x/firebase_192dp.png"></link>
+        <link rel="apple-touch-icon" href="/icon-192x192.png"></link>
         <meta name="theme-color" content="#26224A" />
       </head>
       <body className={inter.className}>
