@@ -7,6 +7,8 @@ import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { useState } from 'react';
+import { usePrivacy } from '@/providers/PrivacyProvider';
+
 
 export interface OfertaEscalada {
   id: string;
@@ -44,10 +46,20 @@ const LinkPreview = ({ href, children }: { href: string; children: React.ReactNo
 };
 
 const OfertaEscaladaCard = ({ oferta, onDelete }: OfertaEscaladaCardProps) => {
+    const { isBlurred } = usePrivacy();
+    const sensitiveKeywords = ['Madames Online', 'Minha Coroa'];
+    
+    const getTitleContent = (text: string) => {
+        if (isBlurred && sensitiveKeywords.some(keyword => text.includes(keyword))) {
+            return <span className="sensitive-data">{text}</span>
+        }
+        return text;
+    }
+
   return (
     <Card className="border-neutral-800 bg-transparent h-full flex flex-col">
       <CardHeader className="flex-row justify-between items-start">
-        <CardTitle className="text-lg">{oferta.title}</CardTitle>
+        <CardTitle className="text-lg">{getTitleContent(oferta.title)}</CardTitle>
         <Button variant="ghost" size="icon" className="text-destructive w-8 h-8" onClick={() => onDelete(oferta.id)}>
           <Trash2 className="w-4 h-4" />
         </Button>

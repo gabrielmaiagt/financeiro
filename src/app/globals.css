@@ -55,3 +55,14 @@
     color: hsl(var(--foreground));
   }
 }
+
+@layer components {
+  .sensitive-data {
+    transition: filter 0.3s ease-in-out;
+  }
+  .data-blurred .sensitive-data {
+    filter: blur(5px);
+    pointer-events: none;
+    user-select: none;
+  }
+}

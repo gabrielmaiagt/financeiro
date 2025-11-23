@@ -30,6 +30,8 @@ import { useSound } from '@/hooks/use-sound';
 import { UserProfile } from './ProfileCard';
 import { useCollection } from '@/firebase';
 import { useMemoFirebase } from '@/firebase/provider';
+import { cn } from '@/lib/utils';
+import { usePrivacy } from '@/providers/PrivacyProvider';
 
 interface OperationsTableProps {
   operacoes: Operacao[];
@@ -68,6 +70,8 @@ const OperationsTable = ({
     [firestore]
   );
   const { data: profiles } = useCollection<UserProfile>(profilesQuery);
+  const { isBlurred } = usePrivacy();
+
 
   const handleSaveOperation = (operation: Omit<Operacao, 'id'>) => {
     if (!firestore) return;
@@ -127,6 +131,14 @@ const OperationsTable = ({
       valorSoares: 0,
     }
   );
+
+  const sensitiveKeywords = ['Madames Online', 'Minha Coroa'];
+  const getCellContent = (text: string) => {
+    if (isBlurred && sensitiveKeywords.some(keyword => text.includes(keyword))) {
+        return <span className="sensitive-data">{text}</span>
+    }
+    return text;
+  }
 
   return (
     <Card className="bg-transparent border-neutral-800">
@@ -193,15 +205,15 @@ const OperationsTable = ({
                 operacoes.map((op) => (
                     <TableRow key={op.id} className="hover:bg-muted/50 border-neutral-800">
                     <TableCell>{op.data?.toDate ? format(op.data.toDate(), 'dd/MM/yy') : 'N/A'}</TableCell>
-                    <TableCell className="font-medium max-w-[200px] truncate">{op.descricao}</TableCell>
-                    <TableCell className="text-right">{formatCurrency(op.faturamentoLiquido)}</TableCell>
-                    <TableCell className="text-right">{formatCurrency(op.gastoAnuncio)}</TableCell>
-                    <TableCell className="text-right">{formatCurrency(op.taxaGateway)}</TableCell>
-                    <TableCell className={`text-right font-semibold ${op.lucroLiquido < 0 ? 'text-red-500' : 'text-green-500'}`}>{formatCurrency(op.lucroLiquido)}</TableCell>
-                    <TableCell className="text-right">{formatCurrency(op.valorCabral)}</TableCell>
-                    <TableCell className="text-right">{formatCurrency(op.valorBiel)}</TableCell>
-                    <TableCell className="text-right">{formatCurrency(op.valorSoares)}</TableCell>
-                    <TableCell className="text-right font-bold text-blue-400">{formatCurrency(op.totalCabral)}</TableCell>
+                    <TableCell className="font-medium max-w-[200px] truncate">{getCellContent(op.descricao)}</TableCell>
+                    <TableCell className="text-right sensitive-data">{formatCurrency(op.faturamentoLiquido)}</TableCell>
+                    <TableCell className="text-right sensitive-data">{formatCurrency(op.gastoAnuncio)}</TableCell>
+                    <TableCell className="text-right sensitive-data">{formatCurrency(op.taxaGateway)}</TableCell>
+                    <TableCell className={cn('text-right font-semibold sensitive-data', op.lucroLiquido < 0 ? 'text-red-500' : 'text-green-500')}>{formatCurrency(op.lucroLiquido)}</TableCell>
+                    <TableCell className="text-right sensitive-data">{formatCurrency(op.valorCabral)}</TableCell>
+                    <TableCell className="text-right sensitive-data">{formatCurrency(op.valorBiel)}</TableCell>
+                    <TableCell className="text-right sensitive-data">{formatCurrency(op.valorSoares)}</TableCell>
+                    <TableCell className="text-right font-bold text-blue-400 sensitive-data">{formatCurrency(op.totalCabral)}</TableCell>
                     <TableCell className="text-center">
                        <DropdownMenu>
                         <DropdownMenuTrigger asChild>
@@ -225,14 +237,14 @@ const OperationsTable = ({
                  <TableFooter className="sticky bottom-0 bg-background/95 backdrop-blur-sm border-neutral-800">
                     <TableRow>
                         <TableCell colSpan={2} className="font-bold">Resumo do Período</TableCell>
-                        <TableCell className="text-right font-bold">{formatCurrency(summary.faturamentoLiquido)}</TableCell>
-                        <TableCell className="text-right font-bold">{formatCurrency(summary.gastoAnuncio)}</TableCell>
+                        <TableCell className="text-right font-bold sensitive-data">{formatCurrency(summary.faturamentoLiquido)}</TableCell>
+                        <TableCell className="text-right font-bold sensitive-data">{formatCurrency(summary.gastoAnuncio)}</TableCell>
                         <TableCell></TableCell>
-                        <TableCell className={`text-right font-bold ${summary.lucroLiquido < 0 ? 'text-red-500' : 'text-green-500'}`}>{formatCurrency(summary.lucroLiquido)}</TableCell>
+                        <TableCell className={cn('text-right font-bold sensitive-data', summary.lucroLiquido < 0 ? 'text-red-500' : 'text-green-500')}>{formatCurrency(summary.lucroLiquido)}</TableCell>
                         <TableCell></TableCell>
-                        <TableCell className="text-right font-bold text-green-400">{formatCurrency(summary.valorBiel)}</TableCell>
-                        <TableCell className="text-right font-bold text-yellow-400">{formatCurrency(summary.valorSoares)}</TableCell>
-                        <TableCell className="text-right font-bold text-blue-400">{formatCurrency(summary.totalCabral)}</TableCell>
+                        <TableCell className="text-right font-bold text-green-400 sensitive-data">{formatCurrency(summary.valorBiel)}</TableCell>
+                        <TableCell className="text-right font-bold text-yellow-400 sensitive-data">{formatCurrency(summary.valorSoares)}</TableCell>
+                        <TableCell className="text-right font-bold text-blue-400 sensitive-data">{formatCurrency(summary.totalCabral)}</TableCell>
                         <TableCell></TableCell>
                     </TableRow>
                 </TableFooter>
@@ -265,5 +277,3 @@ const OperationsTable = ({
 };
 
 export default OperationsTable;
-
-    

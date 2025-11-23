@@ -7,6 +7,7 @@ import { UserProfile } from './ProfileCard';
 import { Skeleton } from '@/components/ui/skeleton';
 import QuoteOfTheDay from './QuoteOfTheDay';
 import NotificationBell from './NotificationBell';
+import { PrivacyToggleButton } from './PrivacyToggleButton';
 
 const getInitials = (name: string) => {
   return name.split(' ').map(n => n[0]).join('');
@@ -48,6 +49,7 @@ const Header = () => {
       </div>
       <div className="flex gap-2 w-[196px] justify-end items-center">
         <QuoteOfTheDay />
+        <PrivacyToggleButton />
         <NotificationBell />
       </div>
     </header>

@@ -5,6 +5,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { FirebaseClientProvider } from "@/firebase/client-provider";
 import { SoundProvider } from "@/providers/SoundProvider";
 import Script from "next/script";
+import { PrivacyProvider } from "@/providers/PrivacyProvider";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -54,7 +55,9 @@ export default function RootLayout({
       </head>
       <body className={inter.className}>
         <FirebaseClientProvider>
-          <SoundProvider>{children}</SoundProvider>
+          <PrivacyProvider>
+            <SoundProvider>{children}</SoundProvider>
+          </PrivacyProvider>
         </FirebaseClientProvider>
         <Toaster />
         <Script id="service-worker-registration">
