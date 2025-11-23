@@ -29,6 +29,12 @@ interface TaskFormProps {
 const TaskForm = ({ onSave, onClose, existingTask }: TaskFormProps) => {
   const { control, handleSubmit, reset, formState: { errors } } = useForm<FormData>({
     resolver: zodResolver(formSchema),
+    defaultValues: {
+        title: '',
+        assignee: undefined,
+        urgency: 'Média',
+        dueDate: '',
+    }
   });
 
   useEffect(() => {
