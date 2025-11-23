@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { initializeFirebase } from '@/firebase/server';
+import { initializeFirebase } from '@/firebase/server-admin'; // Using admin SDK
 import { Timestamp } from 'firebase-admin/firestore';
 
 const formatCurrency = (value: number | null | undefined) => {
@@ -9,6 +9,25 @@ const formatCurrency = (value: number | null | undefined) => {
     currency: 'BRL',
   }).format(value);
 };
+
+async function sendPushNotification(message: string, title: string) {
+    // We don't have access to the full request URL here, so we assume the base URL
+    // In a real production scenario, this should come from an environment variable
+    const pushApiUrl = process.env.NODE_ENV === 'production' 
+        ? `${process.env.NEXT_PUBLIC_BASE_URL}/api/send-push` 
+        : 'http://localhost:9002/api/send-push';
+
+    try {
+        await fetch(pushApiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ message, title }),
+        });
+    } catch (error) {
+        console.error("Failed to call send-push API from webhook:", error);
+    }
+}
+
 
 /**
  * Handles POST requests to the webhook endpoint.
@@ -44,15 +63,18 @@ export async function POST(request: Request) {
     // --- CREATE NOTIFICATION ---
     const notificacoesRef = firestore.collection('notificacoes');
     let notificationMessage = `Novo evento de webhook recebido: ${newSale.status}`;
+    let notificationTitle = "Novo Evento de Venda";
 
     const statusLowerCase = newSale.status.toLowerCase();
     const customerName = newSale.customerName || 'Cliente anônimo';
     const saleValue = formatCurrency(newSale.value);
 
     if (statusLowerCase.includes('pago') || statusLowerCase.includes('paid') || statusLowerCase.includes('approved')) {
-      notificationMessage = `💸 PIX Pago! Venda de ${saleValue} para ${customerName}`;
+      notificationTitle = "💸 PIX Pago!";
+      notificationMessage = `Venda de ${saleValue} para ${customerName}`;
     } else if (statusLowerCase.includes('gerado') || statusLowerCase.includes('created') || statusLowerCase.includes('pending')) {
-      notificationMessage = `⏳ PIX Gerado para ${customerName} no valor de ${saleValue}.`;
+       notificationTitle = "⏳ PIX Gerado";
+       notificationMessage = `Para ${customerName} no valor de ${saleValue}.`;
     }
 
     const newNotification = {
@@ -63,7 +85,11 @@ export async function POST(request: Request) {
     };
 
     await notificacoesRef.add(newNotification);
-    // --- END CREATE NOTIFICATION ---
+    
+    // --- SEND PUSH NOTIFICATION ---
+    // We call this without awaiting to not block the response to the webhook provider
+    sendPushNotification(notificationMessage, notificationTitle);
+    // --- END PUSH NOTIFICATION ---
 
     // Return a success response
     return NextResponse.json({ 

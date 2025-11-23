@@ -3,6 +3,8 @@
 
 import { initializeApp, getApp, getApps, cert } from 'firebase-admin/app';
 import { getFirestore } from 'firebase-admin/firestore';
+import { getMessaging } from 'firebase-admin/messaging';
+
 
 // IMPORTANT: In a real production environment, use environment variables
 // to store your service account key, don't hardcode it.
@@ -37,7 +39,6 @@ export function initializeFirebase() {
   // If already initialized, just return the SDKs
   return {
     firestore: getFirestore(),
+    messaging: getMessaging(),
   };
 }
-
-    

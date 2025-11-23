@@ -44,6 +44,20 @@ export interface Task {
   order: number;
 }
 
+const sendPushNotification = async (message: string, title: string) => {
+    try {
+        await fetch('/api/send-push', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ message, title }),
+        });
+    } catch (error) {
+        console.error("Failed to send push notification:", error);
+    }
+};
+
 const columnOrder: TaskStatus[] = ['A Fazer', 'Em Progresso', 'Concluído'];
 const assignees: Assignee[] = ['Cabral', 'Biel', 'Soares', 'Geral'];
 
@@ -136,12 +150,17 @@ const TasksBoard = () => {
           play(userProfile.sounds.taskCompleted);
       }
       const notificationsRef = collection(firestore, 'notificacoes');
+      const notificationMessage = `A tarefa "${taskToMove.title}" foi concluída!`;
+      const notificationTitle = '✅ Tarefa Concluída!';
       addDocumentNonBlocking(notificationsRef, {
-        message: `A tarefa "${taskToMove.title}" foi concluída!`,
+        message: notificationMessage,
         createdAt: Timestamp.now(),
         read: false,
         type: 'task_completed'
       });
+
+      // Send push notification
+      sendPushNotification(notificationMessage, notificationTitle);
     }
 
     const tasksInNewColumn = tasks.filter(t => t.status === newStatus && t.assignee === taskToMove.assignee);

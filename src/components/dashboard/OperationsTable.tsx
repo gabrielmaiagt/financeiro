@@ -48,6 +48,20 @@ const formatCurrency = (value: number) => {
   }).format(value);
 };
 
+const sendPushNotification = async (message: string, title: string) => {
+    try {
+        await fetch('/api/send-push', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ message, title }),
+        });
+    } catch (error) {
+        console.error("Failed to send push notification:", error);
+    }
+};
+
 const RECORD_FATURAMENTO = 828.40;
 
 const OperationsTable = ({
@@ -82,12 +96,18 @@ const OperationsTable = ({
             play(userProfile.sounds.recordBroken);
         }
         const notificationsRef = collection(firestore, 'notificacoes');
+        const notificationMessage = `Novo valor: ${formatCurrency(operation.faturamentoLiquido)}`;
+        const notificationTitle = `🎉 Recorde de faturamento quebrado!`;
+
         addDocumentNonBlocking(notificationsRef, {
-            message: `🎉 Recorde de faturamento quebrado! Novo valor: ${formatCurrency(operation.faturamentoLiquido)}`,
+            message: notificationMessage,
             createdAt: Timestamp.now(),
             read: false,
             type: 'record_broken'
         });
+
+        // Send push notification
+        sendPushNotification(notificationMessage, notificationTitle);
     }
 
     if (editingOperation) {
@@ -284,5 +304,3 @@ const OperationsTable = ({
 };
 
 export default OperationsTable;
-
-    

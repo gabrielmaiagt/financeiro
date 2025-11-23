@@ -37,6 +37,20 @@ export interface Meta {
   proofImageUrls?: string[];
 }
 
+const sendPushNotification = async (message: string, title: string) => {
+    try {
+        await fetch('/api/send-push', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ message, title }),
+        });
+    } catch (error) {
+        console.error("Failed to send push notification:", error);
+    }
+};
+
 const GoalsBoard = () => {
   const firestore = useFirestore();
   const { user } = useUser();
@@ -93,12 +107,17 @@ const GoalsBoard = () => {
                 play(userProfile.sounds.goalCompleted);
             }
              const notificationsRef = collection(firestore, 'notificacoes');
+             const notificationMessage = `A meta "${goal.title}" foi alcançada!`;
+             const notificationTitle = '🏆 Meta Alcançada!';
               addDocumentNonBlocking(notificationsRef, {
-                message: `A meta "${goal.title}" foi alcançada!`,
+                message: notificationMessage,
                 createdAt: Timestamp.now(),
                 read: false,
                 type: 'goal_completed'
               });
+              
+              // Send push notification
+              sendPushNotification(notificationMessage, notificationTitle);
           }
           await updateDoc(goalRef, { currentValue: newCurrentValue, completed: isNowCompleted });
       }
