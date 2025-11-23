@@ -93,20 +93,26 @@ export async function POST(request: Request) {
 
     const multicastMessage: MulticastMessage = {
       tokens: tokens,
-      data: {
+      notification: {
         title,
         body: message,
-        link: link || '/',
       },
       webpush: {
         fcmOptions: {
           link: link || '/',
         },
+        notification: {
+            icon: '/icon-192x192.png'
+        },
         headers: {
-            // Urgency and Topic are useful for some push services but optional for FCM
             Urgency: 'high',
         },
       },
+      data: {
+        title,
+        body: message,
+        link: link || '/',
+      }
     };
 
     const response = await messaging.sendEachForMulticast(multicastMessage);
