@@ -8,9 +8,9 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } f
 import ProfileForm from './ProfileForm';
 import SoundSettings from './SoundSettings';
 import { addDocumentNonBlocking } from '@/firebase/non-blocking-updates';
-import { InstallPWAButton } from './InstallPWAButton';
 import { Button } from '../ui/button';
-import { Download } from 'lucide-react';
+import { Download, Bell } from 'lucide-react';
+import NotificationButton from './NotificationButton';
 
 const initialProfiles: Omit<UserProfile, 'id'>[] = [
   { name: 'Cabral', role: 'Gestor de Tráfego & Estrategista', photoUrl: 'https://i.pravatar.cc/150?u=cabral' },
@@ -92,14 +92,17 @@ const ProfilesBoard = ({ installable, handleInstall }: ProfilesBoardProps) => {
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex justify-between items-center">
-        <h2 className="text-2xl font-bold">Perfis dos Sócios</h2>
-        {installable && (
-          <Button onClick={handleInstall} variant="outline">
-            <Download className="mr-2 h-4 w-4" />
-            Instalar Aplicativo
-          </Button>
-        )}
+      <div className="flex justify-between items-center flex-wrap gap-2">
+        <h2 className="text-2xl font-bold">Perfis & Configurações</h2>
+        <div className="flex items-center gap-2">
+            <NotificationButton />
+            {installable && (
+            <Button onClick={handleInstall} variant="outline">
+                <Download className="mr-2 h-4 w-4" />
+                Instalar App
+            </Button>
+            )}
+        </div>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">

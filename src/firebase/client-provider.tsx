@@ -15,31 +15,6 @@ export function FirebaseClientProvider({ children }: FirebaseClientProviderProps
     return initializeFirebase();
   }, []); // Empty dependency array ensures this runs only once on mount
 
-  useEffect(() => {
-    if (typeof window !== 'undefined' && 'serviceWorker' in navigator && firebaseServices.firebaseApp) {
-      const messaging = getMessaging(firebaseServices.firebaseApp);
-
-      Notification.requestPermission().then((permission) => {
-        if (permission === 'granted') {
-          console.log('Notification permission granted.');
-          // Get the token
-          getToken(messaging, { vapidKey: 'YOUR_VAPID_KEY_HERE' }).then((currentToken) => {
-            if (currentToken) {
-              console.log('FCM Token:', currentToken);
-              // Here you would send the token to your server to subscribe the user
-            } else {
-              console.log('No registration token available. Request permission to generate one.');
-            }
-          }).catch((err) => {
-            console.log('An error occurred while retrieving token. ', err);
-          });
-        } else {
-          console.log('Unable to get permission to notify.');
-        }
-      });
-    }
-  }, [firebaseServices.firebaseApp]);
-
   return (
     <FirebaseProvider
       firebaseApp={firebaseServices.firebaseApp}
