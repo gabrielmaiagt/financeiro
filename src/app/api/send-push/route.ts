@@ -115,28 +115,38 @@ export async function POST(request: Request) {
     console.log(`Successfully sent ${response.successCount} push notifications.`);
 
     if (response.failureCount > 0) {
-      console.error(`Failed to send ${response.failureCount} push notifications.`);
-      
-      const tokensToRemove: string[] = [];
-      response.responses.forEach((result, index) => {
-        const error = result.error;
-        if (error) {
-          console.error('Failure sending notification to', tokens[index], error);
-          // Check for the specific error code indicating an invalid or unregistered token
-          if (
-            error.code === 'messaging/invalid-registration-token' ||
-            error.code === 'messaging/registration-token-not-registered'
-          ) {
-            tokensToRemove.push(tokens[index]);
+        console.error(`Failed to send ${response.failureCount} push notifications.`);
+        
+        const tokensToRemove: string[] = [];
+        const errorPromises = response.responses.map(async (result, index) => {
+          const error = result.error;
+          if (error) {
+            const errorDetails = {
+              fcmToken: tokens[index],
+              errorCode: error.code,
+              errorMessage: error.message,
+            };
+            // Log each individual failure to Firestore
+            await logError(firestore, error, 'send-push-api-failure', errorDetails);
+            
+            // Check for the specific error code indicating an invalid or unregistered token
+            if (
+              error.code === 'messaging/invalid-registration-token' ||
+              error.code === 'messaging/registration-token-not-registered'
+            ) {
+              tokensToRemove.push(tokens[index]);
+            }
           }
+        });
+  
+        // Wait for all error logging to complete
+        await Promise.all(errorPromises);
+  
+        // Asynchronously clean up the invalid tokens from the database
+        if (tokensToRemove.length > 0) {
+          await cleanupInvalidTokens(firestore, tokensToRemove);
         }
-      });
-
-      // Asynchronously clean up the invalid tokens from the database
-      if (tokensToRemove.length > 0) {
-        await cleanupInvalidTokens(firestore, tokensToRemove);
       }
-    }
 
     return NextResponse.json({ message: 'Push notifications sent!', successCount: response.successCount, failureCount: response.failureCount }, { status: 200 });
 
