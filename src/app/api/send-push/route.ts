@@ -1,7 +1,7 @@
 'use server';
 import { NextResponse } from 'next/server';
-import { initializeFirebase } from '@/firebase/server-admin'; // Usando o Admin SDK
-import type { Message } from 'firebase-admin/messaging';
+import { initializeFirebase } from '@/firebase/server-admin';
+import type { Message, MessagingPayload } from 'firebase-admin/messaging';
 import { Timestamp } from 'firebase-admin/firestore';
 
 // Função para logar erros no Firestore
@@ -22,6 +22,37 @@ async function logError(firestore: any, error: any, context: string, details?: a
   }
 }
 
+async function cleanupInvalidTokens(firestore: any, tokensToRemove: string[]) {
+    if (tokensToRemove.length === 0) return;
+
+    console.log(`Cleaning up ${tokensToRemove.length} invalid tokens.`);
+    const profilesSnapshot = await firestore.collection('perfis').get();
+
+    const batch = firestore.batch();
+
+    profilesSnapshot.forEach((doc: any) => {
+        const user = doc.data();
+        const userTokens: string[] = user.fcmTokens || [];
+        
+        const validTokens = userTokens.filter(token => !tokensToRemove.includes(token));
+
+        // If the token list has changed, update the document
+        if (validTokens.length < userTokens.length) {
+            const profileRef = firestore.collection('perfis').doc(doc.id);
+            batch.update(profileRef, { fcmTokens: validTokens });
+        }
+    });
+
+    try {
+        await batch.commit();
+        console.log("Successfully removed invalid tokens from profiles.");
+    } catch (error) {
+        console.error("Error cleaning up invalid tokens:", error);
+        await logError(firestore, error, 'cleanup-invalid-tokens');
+    }
+}
+
+
 export async function POST(request: Request) {
   let firestore: any;
   try {
@@ -39,7 +70,7 @@ export async function POST(request: Request) {
     const profilesSnapshot = await firestore.collection("perfis").get();
     if (profilesSnapshot.empty) {
       console.log("No user profiles found to send notifications to.");
-      return NextResponse.json({ message: 'No user profiles found.' }, { status: 200, successCount: 0, failureCount: 0 });
+      return NextResponse.json({ message: 'No user profiles found.', successCount: 0, failureCount: 0 }, { status: 200 });
     }
 
     // 2. Collect all unique FCM tokens
@@ -48,7 +79,7 @@ export async function POST(request: Request) {
       const user = doc.data();
       if (user.fcmTokens && Array.isArray(user.fcmTokens)) {
         user.fcmTokens.forEach((token: string) => {
-          if (!tokens.includes(token)) {
+          if (token && !tokens.includes(token)) { // Ensure token is not null/empty
             tokens.push(token);
           }
         });
@@ -60,13 +91,14 @@ export async function POST(request: Request) {
       return NextResponse.json({ message: 'No FCM tokens found to send notifications to.', successCount: 0, failureCount: 0 }, { status: 200 });
     }
 
-    console.log(`Found ${tokens.length} tokens. Preparing to send push notifications.`);
+    console.log(`Found ${tokens.length} unique tokens. Preparing to send push notifications.`);
 
     // 3. Construct the push notification payload
-    const payload: Message = {
+    const payload: MessagingPayload = {
       notification: {
         title: title,
         body: message,
+        icon: "/icon-192x192.png",
       },
       webpush: {
         notification: {
@@ -76,28 +108,42 @@ export async function POST(request: Request) {
           link: link, 
         },
       },
-      tokens: tokens,
     };
 
     // 4. Send the message to all collected tokens
-    const response = await messaging.sendEachForMulticast(payload as any);
+    const response = await messaging.sendToDevice(tokens, payload);
     console.log(`Successfully sent ${response.successCount} push notifications.`);
 
     if (response.failureCount > 0) {
       console.error(`Failed to send ${response.failureCount} push notifications.`);
-      // Optional: Add logic to handle and clean up invalid tokens
+      
+      const tokensToRemove: string[] = [];
+      response.results.forEach((result, index) => {
+        const error = result.error;
+        if (error) {
+          console.error('Failure sending notification to', tokens[index], error);
+          // Check for the specific error code indicating an invalid or unregistered token
+          if (
+            error.code === 'messaging/invalid-registration-token' ||
+            error.code === 'messaging/registration-token-not-registered'
+          ) {
+            tokensToRemove.push(tokens[index]);
+          }
+        }
+      });
+
+      // Asynchronously clean up the invalid tokens from the database
+      await cleanupInvalidTokens(firestore, tokensToRemove);
     }
 
-    return NextResponse.json({ message: 'Push notifications sent successfully!', successCount: response.successCount, failureCount: response.failureCount }, { status: 200 });
+    return NextResponse.json({ message: 'Push notifications sent!', successCount: response.successCount, failureCount: response.failureCount }, { status: 200 });
 
   } catch (error: any) {
     console.error('Error sending push notifications:', error);
     if(firestore) {
-        await logError(firestore, error, 'send-push-api', { body: await request.text() });
+        await logError(firestore, error, 'send-push-api', { body: await request.text().catch(() => 'Could not read body') });
     }
     const errorMessage = error instanceof Error ? error.message : 'Unknown error';
     return NextResponse.json({ message: 'Error sending push notifications.', error: errorMessage }, { status: 500 });
   }
 }
-
-    
