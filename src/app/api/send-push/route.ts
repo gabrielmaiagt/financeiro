@@ -1,6 +1,6 @@
 'use server';
 import { NextResponse } from 'next/server';
-import { initializeFirebase } from '@/firebase/server-admin'; // Using admin SDK
+import { initializeFirebase } from '@/firebase/server-admin'; // Usando o Admin SDK
 import type { Message } from 'firebase-admin/messaging';
 
 export async function POST(request: Request) {
@@ -39,7 +39,7 @@ export async function POST(request: Request) {
 
     console.log(`Found ${tokens.length} tokens. Preparing to send push notifications.`);
 
-    // 3. Construct the push notification payload
+    // 3. Construct the push notification payload using the Admin SDK's type
     const payload: Message = {
       notification: {
         title: title,
@@ -53,10 +53,11 @@ export async function POST(request: Request) {
           link: link, 
         },
       },
-      tokens: tokens, // Use 'tokens' for multicast
+      tokens: tokens, // Use 'tokens' for multicast with the Admin SDK
     };
 
     // 4. Send the message to all collected tokens
+    // The Admin SDK uses sendEachForMulticast for this
     const response = await messaging.sendEachForMulticast(payload as any); // Cast because of some type mismatches in admin SDK
     console.log(`Successfully sent ${response.successCount} push notifications.`);
 

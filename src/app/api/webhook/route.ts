@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { initializeFirebase } from '@/firebase/server-admin'; // Using admin SDK
+import { initializeFirebase } from '@/firebase/server-admin'; // Usando o Admin SDK
 import { Timestamp } from 'firebase-admin/firestore';
 
 const formatCurrency = (value: number | null | undefined) => {
@@ -33,7 +33,7 @@ async function sendPushNotification(message: string, title: string) {
  * Handles POST requests to the webhook endpoint.
  * It expects a JSON body, saves it to the 'vendas' collection,
  * creates a notification in the 'notificacoes' collection,
- * and returns a confirmation.
+ * and triggers a push notification.
  * @param request The API request object.
  * @returns A JSON response confirming receipt or an error.
  */
