@@ -10,6 +10,8 @@ import { Loader2, Send } from 'lucide-react';
 import Link from 'next/link';
 import ErrorLogViewer from '@/components/admin/ErrorLogViewer';
 import { Separator } from '@/components/ui/separator';
+import { useAuth, useUser } from '@/firebase';
+import { initiateAnonymousSignIn } from '@/firebase/non-blocking-login';
 
 
 export default function AdminPage() {
@@ -18,6 +20,10 @@ export default function AdminPage() {
   const [link, setLink] = useState('/');
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
+  
+  const { isUserLoading, user } = useUser();
+  const auth = useAuth();
+
 
   const handleSendNotification = async () => {
     setIsLoading(true);
@@ -53,6 +59,42 @@ export default function AdminPage() {
       setIsLoading(false);
     }
   };
+
+  if (isUserLoading) {
+    return (
+      <div className="flex flex-col items-center justify-center min-h-screen bg-background text-foreground">
+        <div className="absolute top-0 left-0 w-full h-full bg-black -z-10">
+          <div className="absolute inset-0 bg-radial-gradient(ellipse_at_center,rgba(20,20,20,1)_0%,rgba(0,0,0,1)_100%)"></div>
+        </div>
+        <div className="flex flex-col items-center gap-4">
+            <Loader2 className="w-8 h-8 animate-spin text-primary" />
+            <p className="text-muted-foreground animate-pulse">Carregando...</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (!user) {
+    return (
+      <div className="flex flex-col items-center justify-center min-h-screen bg-background">
+        <div className="relative w-full h-full bg-black">
+          <div className="absolute inset-0 bg-gradient-to-r from-background to-background/50 z-10"></div>
+        </div>
+        <Card className="w-full max-w-md p-8 text-center z-20">
+          <CardContent className="pt-6">
+            <h2 className="text-2xl font-bold mb-4 text-primary">Acesso ao Painel de Admin</h2>
+            <p className="mb-6 text-muted-foreground">
+              Para garantir a segurança dos dados, o acesso anônimo é necessário.
+            </p>
+            <Button onClick={() => auth && initiateAnonymousSignIn(auth)}>
+              Entrar no Painel
+            </Button>
+          </CardContent>
+        </Card>
+      </div>
+    );
+  }
+
 
   return (
     <div className="flex flex-col items-center min-h-screen bg-background text-foreground p-4 md:p-8">
@@ -126,5 +168,3 @@ export default function AdminPage() {
     </div>
   );
 }
-
-    

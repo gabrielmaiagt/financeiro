@@ -180,10 +180,8 @@ service cloud.firestore {
      * @description Manages error logs for debugging.
      */
     match /errorLogs/{logId} {
-      allow get, list: if isSignedIn();
+      allow get, list: if true;
       allow create, update, delete: if isSignedIn();
     }
   }
 }
-
-    
