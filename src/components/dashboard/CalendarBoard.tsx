@@ -6,11 +6,13 @@ import { useMemoFirebase } from '@/firebase/provider';
 import { Calendar } from '@/components/ui/calendar';
 import { Badge } from '@/components/ui/badge';
 import { Task, Urgency } from './TasksBoard';
+import { Operacao } from '@/app/page';
 import { Card, CardHeader, CardTitle, CardContent } from '../ui/card';
 import { Popover, PopoverContent, PopoverTrigger } from '../ui/popover';
 import { format, parseISO } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { cn } from '@/lib/utils';
+import { Loader2, TrendingDown, TrendingUp } from 'lucide-react';
 
 const urgencyColors: Record<Urgency, string> = {
   Baixa: 'bg-green-500/20 text-green-400 border-green-500/30 hover:bg-green-500/30',
@@ -37,55 +39,98 @@ const getHighestUrgency = (tasks: Task[]): Urgency | null => {
     return 'Baixa';
 }
 
-const DayWithTasks = ({ date, tasks }: { date: Date, tasks: Task[] }) => {
+const formatCurrency = (value: number) => {
+  return new Intl.NumberFormat('pt-BR', {
+    style: 'currency',
+    currency: 'BRL',
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 0,
+  }).format(value);
+};
+
+
+const CalendarDayCell = ({ date, tasks, dailyRevenue }: { date: Date, tasks: Task[], dailyRevenue: number | null }) => {
     const highestUrgency = getHighestUrgency(tasks);
     const dayNumber = format(date, 'd');
+    const hasContent = tasks.length > 0 || dailyRevenue !== null;
 
-    if (tasks.length === 0) {
+    const PopoverContentComponent = () => (
+      <div className="grid gap-4">
+        <div className="space-y-2">
+            <h4 className="font-medium leading-none">Resumo de {format(date, "EEEE, dd 'de' MMMM", { locale: ptBR })}</h4>
+        </div>
+        {dailyRevenue !== null && (
+          <div className={cn(
+            "flex items-center justify-between p-2 rounded-md",
+            dailyRevenue > 0 && "bg-green-500/20 text-green-400",
+            dailyRevenue < 0 && "bg-red-500/20 text-red-400",
+            dailyRevenue === 0 && "bg-neutral-500/20 text-neutral-400"
+          )}>
+            <div className="flex items-center gap-2">
+              {dailyRevenue > 0 ? <TrendingUp className="w-4 h-4" /> : <TrendingDown className="w-4 h-4" />}
+              <span className="font-semibold">Lucro do Dia</span>
+            </div>
+            <span className="font-bold">{formatCurrency(dailyRevenue)}</span>
+          </div>
+        )}
+        {tasks.length > 0 && (
+          <div className="grid gap-4 max-h-60 overflow-y-auto">
+              {tasks.map(task => (
+                  <div key={task.id} className="grid grid-cols-[25px_1fr] items-start pb-4 last:pb-0 last:border-b-0 border-b border-neutral-800">
+                      <span className="flex h-2 w-2 translate-y-1 rounded-full bg-primary" />
+                      <div className="grid gap-1.5">
+                          <p className="text-sm font-medium leading-none">{task.title}</p>
+                          <div className="flex items-center gap-4">
+                              <p className="text-sm text-muted-foreground">Responsável: {task.assignee}</p>
+                              <Badge variant="outline" className={`${urgencyColors[task.urgency]}`}>{task.urgency}</Badge>
+                          </div>
+                      </div>
+                  </div>
+              ))}
+          </div>
+        )}
+      </div>
+    );
+
+    const DayContent = () => (
+      <div className={cn(
+          "w-full h-full flex flex-col items-center justify-center cursor-pointer rounded-md hover:bg-accent/80 transition-colors relative",
+          hasContent && 'bg-accent/50',
+          )}>
+            {tasks.length > 0 && (
+              <span className="absolute top-1 right-1 text-[10px] bg-primary text-primary-foreground rounded-full w-4 h-4 flex items-center justify-center z-10">
+                  {tasks.length}
+              </span>
+          )}
+          <span className={cn(
+              "flex items-center justify-center w-8 h-8 rounded-full",
+              highestUrgency && `ring-2 ring-offset-2 ring-offset-neutral-900 ${urgencyRingColors[highestUrgency]}`
+              )}>
+              {dayNumber}
+          </span>
+          {dailyRevenue !== null && (
+            <div className={cn(
+              "absolute bottom-1 text-[10px] font-bold px-1 rounded-full",
+              dailyRevenue > 0 && "text-green-400",
+              dailyRevenue < 0 && "text-red-400"
+            )}>
+              {formatCurrency(dailyRevenue)}
+            </div>
+          )}
+      </div>
+    );
+
+    if (!hasContent) {
         return <div className="p-1 h-full w-full flex items-center justify-center">{dayNumber}</div>;
     }
 
     return (
         <Popover>
             <PopoverTrigger asChild>
-                <div className={cn(
-                    "w-full h-full flex flex-col items-center justify-center cursor-pointer rounded-md hover:bg-accent/80 transition-colors relative bg-accent/50",
-                    highestUrgency && 'pt-4'
-                    )}>
-                     {tasks.length > 0 && (
-                        <span className="absolute top-1 right-1 text-[10px] bg-primary text-primary-foreground rounded-full w-4 h-4 flex items-center justify-center">
-                            {tasks.length}
-                        </span>
-                    )}
-                    <span className={cn(
-                        "flex items-center justify-center w-8 h-8 rounded-full",
-                         highestUrgency && `ring-2 ring-offset-2 ring-offset-neutral-900 ${urgencyRingColors[highestUrgency]}`
-                        )}>
-                        {dayNumber}
-                    </span>
-                   
-                </div>
+              <DayContent />
             </PopoverTrigger>
             <PopoverContent className="w-80">
-                <div className="grid gap-4">
-                    <div className="space-y-2">
-                        <h4 className="font-medium leading-none">Tarefas para {format(date, "EEEE, dd 'de' MMMM", { locale: ptBR })}</h4>
-                    </div>
-                    <div className="grid gap-4 max-h-60 overflow-y-auto">
-                        {tasks.map(task => (
-                            <div key={task.id} className="grid grid-cols-[25px_1fr] items-start pb-4 last:pb-0 last:border-b-0 border-b border-neutral-800">
-                                <span className="flex h-2 w-2 translate-y-1 rounded-full bg-primary" />
-                                <div className="grid gap-1.5">
-                                    <p className="text-sm font-medium leading-none">{task.title}</p>
-                                    <div className="flex items-center gap-4">
-                                        <p className="text-sm text-muted-foreground">Responsável: {task.assignee}</p>
-                                        <Badge variant="outline" className={`${urgencyColors[task.urgency]}`}>{task.urgency}</Badge>
-                                    </div>
-                                </div>
-                            </div>
-                        ))}
-                    </div>
-                </div>
+                <PopoverContentComponent />
             </PopoverContent>
         </Popover>
     );
@@ -100,7 +145,14 @@ const CalendarBoard = () => {
         () => (firestore ? query(collection(firestore, 'tarefas')) : null),
         [firestore]
     );
-    const { data: tasks, isLoading } = useCollection<Task>(tasksQuery);
+
+    const operacoesQuery = useMemoFirebase(
+      () => (firestore ? query(collection(firestore, 'operacoesSocios')) : null),
+      [firestore]
+    );
+
+    const { data: tasks, isLoading: isLoadingTasks } = useCollection<Task>(tasksQuery);
+    const { data: operacoes, isLoading: isLoadingOperacoes } = useCollection<Operacao>(operacoesQuery);
     
     const tasksWithDueDate = useMemo(() => {
         return tasks?.filter(task => task.dueDate) || [];
@@ -119,9 +171,23 @@ const CalendarBoard = () => {
         return grouped;
     }, [tasksWithDueDate]);
 
+    const revenueByDay = useMemo(() => {
+      const grouped: { [key: string]: number } = {};
+      operacoes?.forEach(op => {
+        const date = op.data.toDate();
+        const dayKey = format(date, 'yyyy-MM-dd');
+        if (!grouped[dayKey]) {
+          grouped[dayKey] = 0;
+        }
+        grouped[dayKey] += op.lucroLiquido;
+      });
+      return grouped;
+    }, [operacoes]);
 
-    if (isLoading) {
+
+    if (isLoadingTasks || isLoadingOperacoes) {
         return <div className="flex justify-center items-center h-64">
+            <Loader2 className="w-6 h-6 animate-spin mr-2" />
             <p className="text-muted-foreground">Carregando calendário...</p>
         </div>;
     }
@@ -129,7 +195,7 @@ const CalendarBoard = () => {
     return (
         <Card className="bg-transparent border-neutral-800">
             <CardHeader>
-                <CardTitle>Calendário de Tarefas</CardTitle>
+                <CardTitle>Calendário de Tarefas e Financeiro</CardTitle>
             </CardHeader>
             <CardContent>
                 <Calendar
@@ -156,7 +222,8 @@ const CalendarBoard = () => {
                         Day: ({ date }) => {
                              const dayKey = format(date, 'yyyy-MM-dd');
                              const dailyTasks = tasksByDay[dayKey] || [];
-                             return <DayWithTasks date={date} tasks={dailyTasks} />;
+                             const dailyRevenue = revenueByDay[dayKey] ?? null;
+                             return <CalendarDayCell date={date} tasks={dailyTasks} dailyRevenue={dailyRevenue} />;
                         }
                     }}
                 />

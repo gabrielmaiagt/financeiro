@@ -203,11 +203,14 @@ export default function Home() {
               </TabsList>
               <div className="flex items-center gap-2">
                   <PrivacyToggleButton />
-                  <DateRangePicker date={dateRange} onDateChange={setDateRange} />
+                  {/* The date range picker is conditionally rendered based on the active tab */}
               </div>
           </div>
           
           <TabsContent value="lancamentos">
+            <div className="mb-4 flex justify-end">
+              <DateRangePicker date={dateRange} onDateChange={setDateRange} />
+            </div>
               <div className="flex flex-col gap-4 md:gap-8">
                   <SummaryCards operacoes={filteredOperacoes || []} />
                   <OperationsTable
