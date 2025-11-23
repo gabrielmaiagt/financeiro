@@ -2,7 +2,7 @@
 
 import { useState, useMemo, useCallback } from 'react';
 import { useFirestore, useCollection } from '@/firebase';
-import { collection, doc, query, updateDoc, writeBatch } from 'firebase/firestore';
+import { collection, doc, query, updateDoc, writeBatch, Timestamp } from 'firebase/firestore';
 import { useMemoFirebase, useUser } from '@/firebase/provider';
 import TaskColumn from './TaskColumn';
 import { Button } from '@/components/ui/button';
@@ -135,6 +135,13 @@ const TasksBoard = () => {
       if(userProfile?.sounds?.taskCompleted) {
           play(userProfile.sounds.taskCompleted);
       }
+      const notificationsRef = collection(firestore, 'notificacoes');
+      addDocumentNonBlocking(notificationsRef, {
+        message: `A tarefa "${taskToMove.title}" foi concluída!`,
+        createdAt: Timestamp.now(),
+        read: false,
+        type: 'task_completed'
+      });
     }
 
     const tasksInNewColumn = tasks.filter(t => t.status === newStatus && t.assignee === taskToMove.assignee);
