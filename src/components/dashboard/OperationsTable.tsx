@@ -81,6 +81,13 @@ const OperationsTable = ({
         if(userProfile?.sounds?.recordBroken) {
             play(userProfile.sounds.recordBroken);
         }
+        const notificationsRef = collection(firestore, 'notificacoes');
+        addDocumentNonBlocking(notificationsRef, {
+            message: `🎉 Recorde de faturamento quebrado! Novo valor: ${formatCurrency(operation.faturamentoLiquido)}`,
+            createdAt: Timestamp.now(),
+            read: false,
+            type: 'record_broken'
+        });
     }
 
     if (editingOperation) {
@@ -277,3 +284,5 @@ const OperationsTable = ({
 };
 
 export default OperationsTable;
+
+    
